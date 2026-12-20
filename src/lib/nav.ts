@@ -115,6 +115,34 @@ export function isCurrent(path: string, href: string): boolean {
   return norm(path) === norm(href)
 }
 
+/** True when `path` is inside the section `g` (any of its pages or sub-pages). */
+export function inSection(path: string, g: NavGroup): boolean {
+  const p = norm(path)
+  return g.groups.some((sg) => sg.links.some((l) => p.startsWith(norm(l.href)) || (l.sub ?? []).some((s) => p.startsWith(norm(s.href)))))
+}
+
+export type SidebarItem = { label: string; href: string }
+export type SidebarGroup = { label: string; items: SidebarItem[]; collapsible: true; open: boolean }
+
+/**
+ * Kit sidebar groups: one group per section (Work, Library, Me, Connect) that opens and closes. The section that
+ * holds the current page starts open (Work on the home page). Sub-pages show only inside their parent page.
+ */
+export function sidebarGroups(path: string): SidebarGroup[] {
+  const p = norm(path)
+  return NAV_GROUPS.map((g) => ({
+    label: g.label,
+    collapsible: true,
+    open: inSection(p, g) || (g.label === 'Work' && p === '/'),
+    items: g.groups.flatMap((sg) =>
+      sg.links.flatMap((l) => [
+        { label: l.label, href: l.href },
+        ...(l.sub && p.startsWith(norm(l.href)) ? l.sub.map((s) => ({ label: `${l.label}: ${s.label}`, href: s.href })) : []),
+      ]),
+    ),
+  }))
+}
+
 /** Flat list for the Ctrl+K palette. */
 export const ALL_LINKS: readonly NavLink[] = NAV_GROUPS.flatMap((g) =>
   g.groups.flatMap((sg) =>

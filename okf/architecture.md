@@ -17,9 +17,14 @@ generated: {by: claude-code, at: 2026-12-20}
 - `astro.config.mjs`: `site: https://chirag127.com`, `base: /`, static output, PWA with scope `/`. It clears
   `ORIZ_PATH_PREFIX`, so the kit BaseLayout never prefixes canonical URLs. It maps the
   `NEXT_PUBLIC_*` names that oriz-site CI uses to the `PUBLIC_*` names this site reads.
-- Layout: `src/layouts/Layout.astro` wraps the kit `BaseLayout` (theme head script), kit `Header` (Light, Dark, System menu, Ctrl+K), `MeNav.astro` (three levels: section, group, page with sub-pages; a "Browse all pages" disclosure on phones) and kit `Footer`.
-  `src/lib/nav.ts` holds every link. `src/styles/global.css` imports the kit theme and maps the old class
-  colour names to kit tokens.
+- Layout: `src/layouts/Layout.astro` wraps the kit `PageFrame` (kit `Header` with Light, Dark, System menu
+  and Ctrl+K; kit `Sidebar`; kit `Footer` with the AGPL-3.0-or-later line and Privacy, Terms, Cookies links).
+  The sidebar (`aria-label="All pages"`) has one collapsible group per section (Work, Library, Me, Connect)
+  from `sidebarGroups()` in `src/lib/nav.ts`; sub-pages show inside their parent page. On phones the groups
+  move into the header menu. `public/_redirects` sends `/legal/*` to the shared oriz.in legal pages.
+  `src/lib/nav.ts` holds every link. `src/styles/global.css` imports the kit theme and `shell.css` and maps
+  the old class colour names to kit tokens. It must not restyle the header, sidebar or cards.
+  Hub link lists (`/work/`, `/connect/`, `/library/`, `/media/`, `/profile/`) use the kit `CardGrid`.
 - Analytics (owner, 2026-12-20): only the cookieless Cloudflare beacon, rendered by `Layout.astro` from
   `PUBLIC_ME_CF_BEACON` (`src/lib/beacon.ts`), on public pages only, never on `/account*` or `/networth*`.
   No consent banner, no GA4, Clarity, PostHog or Sentry; `@chirag127/consent` and `@chirag127/errors` are gone.

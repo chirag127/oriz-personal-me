@@ -2,8 +2,7 @@
    The legacy component classes below keep the 70+ pages working. Their old
    colour names now point at the kit tokens, so they follow the theme. */
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
-@source '../../node_modules/@chirag127/oriz-shell/dist';
+@import '@chirag127/oriz-shell/shell.css';
 
 :root {
   --void: var(--background); --panel: var(--card); --panel-2: var(--muted); --panel-3: var(--accent);
@@ -37,17 +36,8 @@
 /* Light amber is used as small badge text on an amber tint; #92400e keeps it above 4.5:1. */
 :root:not(.dark) { --amber: #92400e; --amber-dim: #78350f; }
 
-/* The kit header is static from 1024px and its backdrop-blur makes it a stacking context, so its
-   menus fell behind later positioned content. Keep it positioned above the page at every width. */
-[data-oriz-header] { position: relative; z-index: 40; }
-@media (max-width: 1023px) { [data-oriz-header] { position: sticky; top: 0; } }
-
+/* The header, sidebar, cards and footer are the kit shell (shell.css). Do not restyle them here. */
 :focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
-[data-oriz-header] nav[aria-label="Sections"] a { border-radius: 6px 6px 0 0; background: transparent; border-bottom: 2px solid transparent; color: var(--muted-foreground); }
-[data-oriz-header] nav[aria-label="Sections"] a:hover { color: var(--foreground); background: var(--muted); }
-[data-oriz-header] nav[aria-label="Sections"] a[aria-current="page"] { background: transparent; color: var(--foreground); font-weight: 600; border-bottom-color: var(--foreground); }
-[data-oriz-header] .ml-auto > button, [data-oriz-header] .ml-auto > details > summary { min-width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 6px; background: transparent; }
-details[data-oriz-menu]:not([open]) > nav { display: none; }
 main p a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
 /* Print: only the page content. Used by /resume/print/ and any page a visitor prints. */
 @media print {

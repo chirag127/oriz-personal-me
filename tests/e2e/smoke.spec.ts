@@ -61,6 +61,26 @@ test('public pages render no banner and no Google tag', async ({ page }) => {
   expect(google).toEqual([])
 })
 
+// Owner decision 2026-12-20: one Oriz shell. Plain ghost header buttons (no pills), nothing sticky, the kit
+// sidebar down the left edge, and the kit footer with the AGPL-3.0-or-later line and a "Cookies" legal link.
+test('pages use the kit shell: plain header, kit sidebar, AGPL footer', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  for (const path of ['/', '/library/movies/']) {
+    await page.goto(path)
+    const header = page.locator('header[data-oriz-header]')
+    expect(await header.innerHTML(), path).not.toMatch(/rounded-full/)
+    expect(await header.evaluate((h) => getComputedStyle(h).position), path).not.toBe('sticky')
+    const side = page.locator('nav[aria-label="All pages"]')
+    await expect(side, path).toHaveClass(/\bw-56\b/)
+    await expect(side.locator('a[aria-current="page"]'), path).toHaveClass(/\bbg-muted\b/)
+    const footer = page.locator('footer').last()
+    await expect(footer, path).toContainText('AGPL-3.0-or-later')
+    await expect(footer.getByRole('link', { name: 'Cookies', exact: true }), path).toHaveCount(1)
+    expect(await footer.innerText(), path).not.toMatch(/\bMIT\b|Cookie policy/)
+    await expect(page.getByText('Browse all pages'), path).toHaveCount(0)
+  }
+})
+
 test('the Cloudflare beacon never loads on owner pages', async ({ request }) => {
   for (const path of ['/account/', '/networth/']) {
     const html = await (await request.get(path)).text()

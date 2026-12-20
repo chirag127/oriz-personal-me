@@ -1,4 +1,5 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
 ---
 <Layout title="Work" description="Chirag Singhal — software engineering career, projects and skills">
@@ -31,19 +32,16 @@ import Layout from '~/layouts/Layout.astro'
     </div>
 
     <!-- Page links -->
-    <div style="display:flex;flex-direction:column;gap:4px;">
-      {[
-        { href: '/work/career',         label: 'Career',          desc: 'TCS + QRsay timeline' },
-        { href: '/work/projects',       label: 'Projects',        desc: 'open-source repos' },
-        { href: '/work/skills',         label: 'Skills',          desc: 'Tech stack by category' },
-        { href: '/work/education',      label: 'Education',       desc: 'Degree + class rank' },
-        { href: '/work/certifications', label: 'Certifications',  desc: 'Claude cert + Udemy' },
-      ].map(l => (
-        <a href={l.href} style="display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);text-decoration:none;">
-          <span style="font-size:13px;color: var(--foreground);">{l.label}</span>
-          <span style="font-size:12px;color:var(--t-muted);">{l.desc} →</span>
-        </a>
-      ))}
-    </div>
+    <CardGrid
+      cols={2}
+      label="Work pages"
+      items={[
+        { href: '/work/career/', title: 'Career', description: 'TCS and QRsay timeline.', arrow: true },
+        { href: '/work/projects/', title: 'Projects', description: 'Open-source repos and what they do.', arrow: true },
+        { href: '/work/skills/', title: 'Skills', description: 'Tech stack by category.', arrow: true },
+        { href: '/work/education/', title: 'Education', description: 'Degree and class rank.', arrow: true },
+        { href: '/work/certifications/', title: 'Certifications', description: 'Claude certification and Udemy courses.', arrow: true },
+      ]}
+    />
   </div>
 </Layout>

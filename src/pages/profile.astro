@@ -1,4 +1,5 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
 
 const INTERESTS = [
@@ -64,16 +65,14 @@ const INTERESTS = [
     </section>
 
     <section class="section">
-      <div class="nav-grid">
-        <a href="/philosophy" class="card card-glow nav-card">
-          <div class="nav-card-title">Philosophy →</div>
-          <p class="nav-card-desc">7 engineering principles I live by</p>
-        </a>
-        <a href="/gear" class="card card-glow nav-card">
-          <div class="nav-card-title">Gear →</div>
-          <p class="nav-card-desc">Hardware & software setup</p>
-        </a>
-      </div>
+      <CardGrid
+        cols={2}
+        label="More about me"
+        items={[
+          { title: 'Philosophy', href: '/philosophy/', description: '7 engineering principles I live by.', arrow: true },
+          { title: 'Gear', href: '/gear/', description: 'Hardware and software setup.', arrow: true },
+        ]}
+      />
     </section>
 
   </div>
@@ -176,41 +175,8 @@ const INTERESTS = [
     gap: 6px;
   }
 
-  /* Nav cards */
-  .nav-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .nav-card {
-    text-decoration: none;
-    display: block;
-    transition: transform 0.2s ease;
-  }
-
-  .nav-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .nav-card-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--t-1);
-    margin-bottom: 4px;
-  }
-
-  .nav-card-desc {
-    font-size: 13px;
-    color: var(--t-2);
-    margin: 0;
-    line-height: 1.5;
-  }
-
   @media (max-width: 480px) {
-    .edu-grid,
-    .nav-grid {
+    .edu-grid {
       grid-template-columns: 1fr;
     }
     .identity-row {

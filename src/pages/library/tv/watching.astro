@@ -1,4 +1,5 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
 import { readFileSync } from 'fs'
 import { join } from 'path'
@@ -52,10 +53,12 @@ const shows = [...unique.values()].slice(0, 20)
     </div>
   )}
 
-  <nav class="sub-nav" style="margin-top:1.5rem">
-    <a href="/library/tv/">← All Shows</a>
-    <a href="/library/tv/completed/">Completed →</a>
-  </nav>
+  <div style="margin-top:1.5rem">
+    <CardGrid cols={2} label="More pages" items={[
+      { title: 'All shows', href: '/library/tv/', description: 'Every show logged on Trakt.', arrow: true },
+      { title: 'Completed', href: '/library/tv/completed/', description: 'Shows watched to the end.', arrow: true },
+    ]} />
+  </div>
 </Layout>
 
 <style>
@@ -73,7 +76,4 @@ const shows = [...unique.values()].slice(0, 20)
   .poster-year { font-size: 0.65rem; color: var(--muted-foreground); }
   .poster-ep { font-size: 0.65rem; color: var(--muted-foreground); font-family: var(--font-mono, monospace); }
   .empty-state { padding: 2rem; background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.06); border-radius: 8px; font-size: 0.875rem; color: var(--muted-foreground); }
-  .sub-nav { display: flex; flex-direction: column; gap: 6px; }
-  .sub-nav a { font-size: 0.875rem; color: var(--muted-foreground); text-decoration: none; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); transition: background 120ms; }
-  .sub-nav a:hover { background: rgba(255,255,255,0.04); color: var(--foreground); }
 </style>

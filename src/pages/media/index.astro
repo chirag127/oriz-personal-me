@@ -1,4 +1,5 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
 
 const hubs = [
@@ -19,28 +20,5 @@ const hubs = [
     What I watch, listen to, and read — tracked automatically.
   </p>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem">
-    {hubs.map(h => (
-      <a
-        href={h.href}
-        style="background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:1.25rem 1.5rem;text-decoration:none;display:flex;flex-direction:column;gap:0.5rem"
-        class="hub-card"
-      >
-        <span style="font-size:1.5rem;line-height:1">{h.icon}</span>
-        <span style="font-family:var(--font-display);font-weight:600;font-size:0.95rem;color:var(--fg);letter-spacing:-0.01em">{h.label}</span>
-        <span style="font-family:var(--font-ui);font-size:0.7rem;color:var(--muted-foreground)">{h.desc}</span>
-      </a>
-    ))}
-  </div>
+  <CardGrid label="Media sections" items={hubs.map((h) => ({ title: h.label, href: h.href, description: `${h.desc}.`, arrow: true }))} />
 </Layout>
-
-<style>
-.hub-card:hover {
-  border-color: var(--primary);
-  color: inherit;
-  text-decoration: none;
-}
-.hub-card:hover span:last-child {
-  color: var(--primary);
-}
-</style>

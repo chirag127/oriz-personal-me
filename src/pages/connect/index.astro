@@ -1,4 +1,5 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
 
 const LINKS = [
@@ -15,13 +16,8 @@ const LINKS = [
     <h1 class="page-title">Connect</h1>
     <p class="page-sub">Links and contact.</p>
 
-    <div style="display:flex;flex-direction:column;gap:4px;margin-top:1rem;">
-      {LINKS.map(l => (
-        <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);text-decoration:none;">
-          <span style="font-size:13px;color: var(--foreground);">{l.label}</span>
-          <span style="font-size:12px;color:var(--t-muted);">{l.desc} ↗</span>
-        </a>
-      ))}
+    <div style="margin-top:1rem;">
+      <CardGrid cols={2} label="Links" items={LINKS.map((l) => ({ title: l.label, href: l.url, description: l.desc, arrow: true }))} />
     </div>
 
     <div style="margin-top:1.5rem;">

@@ -1,6 +1,7 @@
 ---
 import { readFileSync } from 'fs'
 import { join } from 'path'
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
 
 function readData(filename: string): any[] {
@@ -59,10 +60,12 @@ function getCover(item: any) { return isJikan ? item?.entry?.images?.jpg?.image_
     </div>
   )}
 
-  <nav class="sub-nav">
-    <a href="/library/manga/completed/">Completed ({completed.length}) →</a>
-    <a href="/library/manga/plan-to-read/">Plan to Read ({planToRead.length}) →</a>
-  </nav>
+  <div style="margin-top:1.5rem">
+    <CardGrid cols={2} label="More pages" items={[
+      { title: 'Completed', href: '/library/manga/completed/', description: 'Manga read to the end.', badge: completed.length, arrow: true },
+      { title: 'Plan to read', href: '/library/manga/plan-to-read/', description: 'Manga saved for later.', badge: planToRead.length, arrow: true },
+    ]} />
+  </div>
 </Layout>
 
 <style>
@@ -81,7 +84,4 @@ function getCover(item: any) { return isJikan ? item?.entry?.images?.jpg?.image_
   .subject-name { flex: 1; font-size: 0.8125rem; color: var(--foreground); }
   .subject-meta { font-size: 0.75rem; color: var(--muted-foreground); font-family: var(--font-mono, monospace); }
   .empty-state { padding: 2rem; background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.06); border-radius: 8px; font-size: 0.875rem; color: var(--muted-foreground); }
-  .sub-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .sub-nav a { font-size: 0.8rem; color: var(--muted-foreground); text-decoration: none; }
-  .sub-nav a:hover { color: var(--foreground); }
 </style>

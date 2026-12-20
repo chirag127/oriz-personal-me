@@ -6,6 +6,7 @@
  * Data pre-fetched to: public/data/hardcover-*.json
  * Hardcover profile: https://hardcover.app/@chirag127
  */
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
 import { readFileSync } from 'fs'
 import { join } from 'path'
@@ -58,10 +59,12 @@ if (!reading.length) {
     <p class="muted" style="margin-bottom:1.5rem">No books in progress · <a href="https://hardcover.app/@chirag127" target="_blank" rel="noopener">Add on Hardcover ↗</a></p>
   )}
 
-  <nav class="sub-nav">
-    <a href="/library/books/read/">Read ({read.length}) →</a>
-    <a href="/library/books/want-to-read/">Want to Read ({wantToRead.length}) →</a>
-  </nav>
+  <div style="margin-top:1.5rem">
+    <CardGrid cols={2} label="More pages" items={[
+      { title: 'Read', href: '/library/books/read/', description: 'Books finished.', badge: read.length, arrow: true },
+      { title: 'Want to read', href: '/library/books/want-to-read/', description: 'Books saved for later.', badge: wantToRead.length, arrow: true },
+    ]} />
+  </div>
 </Layout>
 
 <style>
@@ -77,8 +80,5 @@ if (!reading.length) {
   .book-cover { width: 36px; height: 54px; border-radius: 3px; object-fit: cover; flex-shrink: 0; }
   .book-title { font-size: 0.875rem; color: var(--foreground); }
   .book-author { font-size: 0.75rem; color: var(--muted-foreground); margin-top: 1px; }
-  .sub-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .sub-nav a { font-size: 0.8rem; color: var(--muted-foreground); text-decoration: none; }
-  .sub-nav a:hover { color: var(--foreground); }
   .muted { color: var(--muted-foreground); font-size: 0.85rem; }
 </style>

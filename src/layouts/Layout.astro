@@ -1,16 +1,14 @@
 ---
-// chirag127.com layout: the oriz-kit shell (shadcn/ui, Tailwind v4, Light/Dark/System theme with a
-// no-flash head script), a grouped sidebar on desktop, a page list on phones. Analytics: only the cookieless
-// Cloudflare beacon on public pages, no consent banner and no Google tag (owner, 2026-12-20).
+// chirag127.com layout: the oriz-kit shell (PageFrame: kit header, kit sidebar, kit footer, shadcn/ui, Tailwind v4,
+// Light/Dark/System theme with a no-flash head script). On phones the sidebar groups move into the header menu.
+// Analytics: only the cookieless Cloudflare beacon on public pages, no consent banner and no Google tag
+// (owner, 2026-12-20).
 import '../styles/global.css'
-import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro'
 import TwinWidget from '../components/TwinChat'
 import HireMe from '../components/HireMe.astro'
-import MeNav from '../components/MeNav.astro'
 import { beaconToken, CF_BEACON_SRC } from '../lib/beacon'
-import { TOP_NAV } from '../lib/nav'
+import { ALL_LINKS, sidebarGroups, TOP_NAV } from '../lib/nav'
 import { SITE, DEFAULT_DESCRIPTION, GITHUB_URL, LINKEDIN_URL } from '../lib/site'
 
 interface Props {
@@ -37,14 +35,29 @@ const person = {
   worksFor: { '@type': 'Organization', name: SITE.employer },
   sameAs: [GITHUB_URL, LINKEDIN_URL],
 }
-const footerMore = [
-  { label: 'Privacy', href: 'https://oriz.in/legal/privacy/' },
-  { label: 'Terms', href: 'https://oriz.in/legal/terms/' },
-  { label: 'Source', href: 'https://github.com/chirag127/oriz-personal-me' },
-]
+const SOURCE_URL = 'https://github.com/chirag127/oriz-personal-me'
+const nav = TOP_NAV.map((n) => ({ label: n.label, href: n.href }))
+const header = {
+  name: 'Oriz Me',
+  homeHref: '/',
+  section: 'Me',
+  nav,
+  navLabel: 'Sections',
+  allLabel: 'Home',
+  searchItems: ALL_LINKS.map((l) => ({ label: l.label, href: l.href, group: 'All pages' })),
+}
+// The kit footer adds the Legal column (Privacy policy, Terms of use, Cookies); public/_redirects sends /legal/* to oriz.in.
+const footer = {
+  name: 'Oriz Me',
+  blurb: `${SITE.name}: work, library and life stats. Part of oriz.in.`,
+  sectionTitle: 'Sections',
+  links: nav,
+  more: [{ label: 'Source code', href: SOURCE_URL }],
+  sourceHref: SOURCE_URL,
+}
 ---
 
-<BaseLayout
+<PageFrame
   title={fullTitle}
   description={description}
   siteName="Oriz"
@@ -52,6 +65,9 @@ const footerMore = [
   jsonLd={[person]}
   noindex={noindex}
   ogImage="/og.png"
+  header={header}
+  sidebar={{ label: 'All pages', items: [{ label: 'Home', href: '/' }], groups: sidebarGroups(path) }}
+  footer={footer}
 >
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -60,28 +76,10 @@ const footerMore = [
     <link rel="manifest" href="/manifest.webmanifest" />
   </Fragment>
 
-  <Header slot="header" name="Oriz Me" homeHref="/" section="Me" nav={TOP_NAV} navLabel="Sections" allLabel="Home" />
-
-  <MeNav slot="sidebar" />
-
-  <div class="mx-auto w-full max-w-5xl pb-24">
-    <details class="no-print mb-6 rounded-lg border md:hidden">
-      <summary class="cursor-pointer list-none px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">Browse all pages</summary>
-      <MeNav mobile />
-    </details>
+  <div class="pb-24">
     <slot />
     {SITE.hireMe && <HireMe compact={path.startsWith('/account') || path.startsWith('/resume')} />}
   </div>
-
-  <Footer
-    slot="footer"
-    name="Oriz Me"
-    blurb={`${SITE.name}: work, library and life stats. Part of oriz.in.`}
-    sectionTitle="Sections"
-    links={TOP_NAV.map((n) => ({ label: n.label, href: n.href }))}
-    more={footerMore}
-    credit="AGPL-3.0-or-later open source."
-  />
 
   <Fragment slot="body-end">
     <TwinWidget client:only="react" />
@@ -92,4 +90,4 @@ const footerMore = [
       }
     </script>
   </Fragment>
-</BaseLayout>
+</PageFrame>

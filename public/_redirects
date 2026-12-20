@@ -10,3 +10,6 @@
 # Old chirag127.com route that has a new home here.
 /experience/ /work/career/ 301
 /experience /work/career/ 301
+# The kit footer links to the shared oriz.in legal pages (/legal/privacy/, /legal/terms/, /legal/cookies/).
+/legal/* https://oriz.in/legal/:splat 301
+/legal https://oriz.in/legal/ 301
