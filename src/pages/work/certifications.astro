@@ -5,6 +5,7 @@
  * Business track is a plain record: 20 completed courses, grouped, no invented art.
  */
 import Layout from '~/layouts/Layout.astro'
+import { HONOURS } from '~/data/profile'
 
 /* Public certs — employer-facing + LinkedIn. */
 const certs = [
@@ -85,6 +86,11 @@ const totalCourses = devGroups.reduce((n, g) => n + g.courses.length, 0)
     </article>
   ))}
 
+  <section class="honours" aria-labelledby="honours-h">
+    <h2 id="honours-h">Honours</h2>
+    <ul>{HONOURS.map((h) => <li>{h}</li>)}</ul>
+  </section>
+
   <section class="dev">
     <div class="dev-head">
       <h2>Professional development</h2>
@@ -159,4 +165,7 @@ const totalCourses = devGroups.reduce((n, g) => n + g.courses.length, 0)
   .grp li { display: flex; flex-direction: column; line-height: 1.35; }
   .cname { font-size: 0.8rem; color: var(--ink-2); }
   .cauthor { font-size: 0.72rem; color: var(--ink-4); font-style: italic; }
+  .honours { margin: 2rem 0; }
+  .honours h2 { font-size: 1.15rem; font-weight: 600; color: var(--foreground); margin: 0 0 0.75rem; }
+  .honours ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; color: var(--foreground); font-size: 15px; line-height: 1.55; }
 </style>

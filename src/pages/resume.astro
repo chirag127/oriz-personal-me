@@ -1,8 +1,8 @@
 ---
 import Layout from '~/layouts/Layout.astro'
 
-const TYP_PATH = '/me/resume/chirag-singhal-resume.typ'
-const PDF_PATH = '/me/resume/chirag-singhal-resume.pdf'
+const TYP_PATH = '/resume/chirag-singhal-resume.typ'
+const PDF_PATH = '/resume/chirag-singhal-resume.pdf'
 
 const profiles = [
   {
@@ -10,8 +10,8 @@ const profiles = [
     label: 'Software & AI Engineer',
     kicker: 'PRIMARY',
     desc: 'Backend, full-stack & applied AI — Python, TypeScript, Go, FastAPI, Kubernetes.',
-    pdf: '/me/resume/software/chirag-singhal-software.pdf',
-    typ: '/me/resume/software/chirag-singhal-software.typ',
+    pdf: '/resume/software/chirag-singhal-software.pdf',
+    typ: '/resume/software/chirag-singhal-software.typ',
     pdfName: 'chirag-singhal-software.pdf',
   },
   {
@@ -19,8 +19,8 @@ const profiles = [
     label: 'AI / Prompt Engineering Consultant',
     kicker: 'HIGHEST RATE',
     desc: 'Prompt engineering, RAG, multi-agent orchestration, LLM evals, MCP servers.',
-    pdf: '/me/resume/ai-consulting/chirag-singhal-ai-consulting.pdf',
-    typ: '/me/resume/ai-consulting/chirag-singhal-ai-consulting.typ',
+    pdf: '/resume/ai-consulting/chirag-singhal-ai-consulting.pdf',
+    typ: '/resume/ai-consulting/chirag-singhal-ai-consulting.typ',
     pdfName: 'chirag-singhal-ai-consulting.pdf',
   },
   {
@@ -28,8 +28,8 @@ const profiles = [
     label: 'Financial Analyst',
     kicker: 'REPO-BACKED',
     desc: 'Equity valuation, portfolio optimization (max-Sharpe), live market-signal tools.',
-    pdf: '/me/resume/finance/chirag-singhal-finance.pdf',
-    typ: '/me/resume/finance/chirag-singhal-finance.typ',
+    pdf: '/resume/finance/chirag-singhal-finance.pdf',
+    typ: '/resume/finance/chirag-singhal-finance.typ',
     pdfName: 'chirag-singhal-finance.pdf',
   },
   {
@@ -37,8 +37,8 @@ const profiles = [
     label: 'Data Analyst',
     kicker: 'REPO-BACKED',
     desc: 'Python (pandas), SQL, dashboards, ETL pipelines, automated reporting.',
-    pdf: '/me/resume/data-analysis/chirag-singhal-data-analysis.pdf',
-    typ: '/me/resume/data-analysis/chirag-singhal-data-analysis.typ',
+    pdf: '/resume/data-analysis/chirag-singhal-data-analysis.pdf',
+    typ: '/resume/data-analysis/chirag-singhal-data-analysis.typ',
     pdfName: 'chirag-singhal-data-analysis.pdf',
   },
   {
@@ -46,8 +46,8 @@ const profiles = [
     label: 'Tutor — Coding, JEE/Maths, English',
     kicker: 'CREDENTIAL-BACKED',
     desc: 'JEE Advanced AIR 11870 · B.Tech CSE Rank 1 · teaches Python, DSA, JEE maths, English.',
-    pdf: '/me/resume/tutoring/chirag-singhal-tutoring.pdf',
-    typ: '/me/resume/tutoring/chirag-singhal-tutoring.typ',
+    pdf: '/resume/tutoring/chirag-singhal-tutoring.pdf',
+    typ: '/resume/tutoring/chirag-singhal-tutoring.typ',
     pdfName: 'chirag-singhal-tutoring.pdf',
   },
 ]
@@ -61,7 +61,7 @@ const profiles = [
   <div class="page-header animate-in">
     <div class="kicker">WORK · RÉSUMÉ</div>
     <h1 class="text-display">Résumé</h1>
-    <p class="page-sub">Single-column, ATS-friendly. Download the PDF, or copy the Typst source.</p>
+    <p class="page-sub">Single-column, ATS-friendly. Download the PDF, copy the Typst source, or open the <a href="/resume/print/">printable HTML resume</a>.</p>
   </div>
 
   <!-- Action bar -->
@@ -82,12 +82,12 @@ const profiles = [
 
   <!-- Preview panel -->
   <div class="signal-strip resume-panel animate-in">
-    <div class="resume-preview" id="resume-preview">
+    <div class="resume-preview" id="resume-preview" tabindex="0" role="region" aria-label="Resume preview">
       <div class="preview-loading" id="preview-loading">
         <span class="glow-dot"></span>
         <span>Loading source…</span>
       </div>
-      <pre id="resume-code" class="resume-code hidden" aria-label="Typst source"></pre>
+      <pre id="resume-code" class="resume-code hidden" tabindex="0" aria-label="Typst source"></pre>
     </div>
   </div>
 

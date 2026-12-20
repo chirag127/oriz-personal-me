@@ -1,0 +1,95 @@
+---
+// /resume/print/: the resume as one HTML page, made for printing or "Save as PDF".
+// Content ported from the old chirag127.com resume page (src/pages/resume.astro and src/data/profile.ts).
+import Layout from '~/layouts/Layout.astro'
+import { EDUCATION, HONOURS, RESUME_PROJECTS, ROLES, SKILL_GROUPS, SUMMARY } from '~/data/profile'
+import { SITE } from '~/lib/site'
+---
+
+<Layout title="Printable resume" description="Resume of Chirag Singhal, backend and applied AI engineer. Read it here, print it, or download the PDF.">
+  <div class="print-actions no-print">
+    <a class="btn-primary" href="/resume/chirag-singhal-resume.pdf" download>Download PDF resume</a>
+    <button class="btn-ghost" type="button" id="print-resume">Print this page</button>
+    <a class="btn-ghost" href="/resume/">Typst source and other versions</a>
+  </div>
+
+  <article class="resume-print" aria-labelledby="resume-name">
+    <header>
+      <h1 id="resume-name">{SITE.name}</h1>
+      <p class="lede">Backend and Applied AI Engineer. SAP CPQ and Lead-to-Cash.</p>
+      <p class="contact">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href="https://github.com/chirag127">github.com/chirag127</a>
+        <a href="https://www.linkedin.com/in/chirag127/">linkedin.com/in/chirag127</a>
+        <a href="https://chirag127.com/">chirag127.com</a>
+        <span>India</span>
+      </p>
+    </header>
+
+    <h2>Summary</h2>
+    <p>{SUMMARY}</p>
+
+    <h2>Experience</h2>
+    {ROLES.map((r) => (
+      <section class="entry">
+        <h3>{r.title}, {r.org}</h3>
+        <p class="meta">{r.start} to {r.end}. {r.mode}.</p>
+        <ul>{r.points.map((p) => <li>{p}</li>)}</ul>
+      </section>
+    ))}
+
+    <h2>Selected projects</h2>
+    <ul>
+      {RESUME_PROJECTS.map((p) => (
+        <li><strong>{p.name}</strong> ({p.tech.join(', ')}). {p.text} <a href={p.url}>Code for {p.name}</a></li>
+      ))}
+    </ul>
+
+    <h2>Skills</h2>
+    <dl>
+      {SKILL_GROUPS.map((g) => (
+        <div class="skill-row">
+          <dt>{g.title}</dt>
+          <dd>{g.items.join(', ')}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2>Education and honours</h2>
+    <ul>
+      {EDUCATION.map((e) => <li><strong>{e.title}</strong>, {e.org}, {e.years}. {e.note}</li>)}
+      {HONOURS.filter((h) => !h.startsWith('Rank 1')).map((h) => <li>{h}</li>)}
+    </ul>
+  </article>
+</Layout>
+
+<script>
+  document.getElementById('print-resume')?.addEventListener('click', () => window.print())
+</script>
+
+<style>
+  .print-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 2rem; margin-bottom: 1.5rem; }
+  .resume-print { max-width: 760px; color: var(--foreground); font-size: 15px; line-height: 1.6; }
+  .resume-print h1 { font-size: 2rem; font-weight: 700; margin: 0 0 0.25rem; }
+  .resume-print .lede { font-size: 1.05rem; color: var(--muted-foreground); margin: 0 0 0.5rem; }
+  .resume-print .contact { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: 14px; }
+  .resume-print h2 { font-size: 1.1rem; font-weight: 700; margin: 1.75rem 0 0.5rem; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  .resume-print h3 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.1rem; }
+  .resume-print .meta { color: var(--muted-foreground); margin: 0 0 0.35rem; font-size: 14px; }
+  .resume-print ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; }
+  .resume-print a { color: var(--foreground); text-decoration: underline; text-underline-offset: 2px; }
+  .resume-print dl { margin: 0; display: grid; gap: 6px; }
+  .resume-print .skill-row { display: grid; grid-template-columns: 12rem 1fr; gap: 12px; }
+  .resume-print dt { font-weight: 600; }
+  .resume-print dd { margin: 0; }
+  @media (max-width: 640px) { .resume-print .skill-row { grid-template-columns: 1fr; gap: 0; } }
+
+  @media print {
+    .resume-print { max-width: none; font-size: 10.5pt; line-height: 1.4; color: #000; }
+    .resume-print .lede, .resume-print .meta { color: #333; }
+    .resume-print h1 { font-size: 20pt; }
+    .resume-print h2 { margin-top: 12pt; border-color: #999; break-after: avoid; }
+    .resume-print .entry, .resume-print li { break-inside: avoid; }
+    .resume-print a { color: #000; }
+  }
+</style>
