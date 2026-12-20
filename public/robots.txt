@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /networth/
-Disallow: /sign-in/
+Disallow: /account/
+Disallow: /api/
 
 Sitemap: https://chirag127.com/sitemap-index.xml

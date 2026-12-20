@@ -4,6 +4,9 @@
 /me/me/* /:splat 301
 /me / 301
 /me/* /:splat 301
+# /sign-in/ (Firebase era) became /account/ (Cloudflare Access) on 2026-12-20.
+/sign-in/ /account/ 301
+/sign-in /account/ 301
 # Old chirag127.com route that has a new home here.
 /experience/ /work/career/ 301
 /experience /work/career/ 301

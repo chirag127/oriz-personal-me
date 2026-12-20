@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "pnpm@12.28.0",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -17,20 +17,21 @@
     "test:e2e": "playwright test",
     "typecheck": "astro check",
     "test:unit": "node --import tsx --test tests/unit/*.test.ts",
-    "test:base": "node scripts/check-base.mjs dist"
+    "test:base": "node scripts/check-base.mjs dist",
+    "worker:dev": "wrangler dev --port 8791",
+    "db:migrate:local": "wrangler d1 migrations apply oriz-me --local",
+    "db:migrate:remote": "wrangler d1 migrations apply oriz-me --remote",
+    "worker:deploy": "pnpm build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/react": "7.1.10",
     "@astrojs/sitemap": "3.7.8",
-    "@chirag127/auth": "file:vendor/chirag127-auth-0.1.0.tgz",
-    "@chirag127/consent": "file:vendor/chirag127-consent-0.2.0.tgz",
-    "@chirag127/errors": "file:vendor/chirag127-errors-0.1.0.tgz",
     "@chirag127/oriz-design": "file:vendor/chirag127-oriz-design-0.1.0.tgz",
     "@chirag127/oriz-shell": "file:vendor/chirag127-oriz-shell-0.1.0.tgz",
     "@chirag127/oz-ai": "file:vendor/chirag127-oz-ai-3.0.0.tgz",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.5.2",
-    "firebase": "13.5.0",
+    "hono": "4.13.24",
     "lucide-react": "1.90.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -46,6 +47,7 @@
     "@types/react-dom": "19.3.0",
     "@vite-pwa/astro": "2.0.5",
     "tsx": "4.19.2",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "wrangler": "4.176.0"
   }
 }

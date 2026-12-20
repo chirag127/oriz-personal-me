@@ -19,3 +19,9 @@ public/data/networth.json
 
 # Net worth input for scripts/upload-networth.mjs: keep it OUTSIDE the repo. Never commit figures.
 *networth*.json
+
+# Wrangler local state and local Worker secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

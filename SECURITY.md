@@ -15,8 +15,9 @@ Only the latest commit on `main` is supported.
 
 ## Scope
 
-This repo is a public static site. Optional sign-in uses the shared oriz.in Firebase project with public web
-keys only. There is no payment data and no server-side secret at runtime.
+This repo is a public static site with one small Worker for `/api/me/*`. Owner pages sit behind Cloudflare
+Access, and the Worker verifies the Access token (signature, issuer, audience, expiry, owner email) on every
+request. Its only runtime secrets are `ACCESS_AUD` and `OWNER_EMAIL`. There is no payment data.
 
 Build-time secrets (API keys for data-fetch scripts) live in GitHub Actions
 repo secrets and are never embedded in the deployed `dist/`. If you believe a

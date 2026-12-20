@@ -24,7 +24,7 @@ Ordinary builds keep the `public/data/` snapshots. Only `refresh-data.yml` refre
 
 ```bash
 pnpm exec playwright install chromium   # once
-pnpm test:unit                          # AI client, feeds, net worth upload guards
+pnpm test:unit                          # AI client, feeds, Access JWT, /api/me/*, upload guards
 pnpm test:base                          # after build: no /me/ prefix or oriz.in/me in dist/
 pnpm test:e2e                           # smoke, theme, AI stub, base, axe at 390 and 1280, light and dark
 ```

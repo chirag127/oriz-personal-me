@@ -1,0 +1,4 @@
+# Local values for `wrangler dev`. Copy to .dev.vars (gitignored). Placeholders only; never commit real values.
+# In production both are Worker secrets: `wrangler secret put ACCESS_AUD` and `wrangler secret put OWNER_EMAIL`.
+ACCESS_AUD=replace-with-the-access-application-aud-tag
+OWNER_EMAIL=owner@example.com

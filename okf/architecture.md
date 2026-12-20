@@ -17,18 +17,30 @@ generated: {by: claude-code, at: 2026-12-20}
 - `astro.config.mjs`: `site: https://chirag127.com`, `base: /`, static output, PWA with scope `/`. It clears
   `ORIZ_PATH_PREFIX`, so the kit BaseLayout never prefixes canonical URLs. It maps the
   `NEXT_PUBLIC_*` names that oriz-site CI uses to the `PUBLIC_*` names this site reads.
-- Layout: `src/layouts/Layout.astro` wraps the kit `BaseLayout` (theme head script, consent-free Cloudflare
-  beacon), kit `Header` (Light, Dark, System menu, Ctrl+K), `MeNav.astro` (three levels: section, group, page with sub-pages; a "Browse all pages" disclosure on phones) and kit `Footer`.
+- Layout: `src/layouts/Layout.astro` wraps the kit `BaseLayout` (theme head script), kit `Header` (Light, Dark, System menu, Ctrl+K), `MeNav.astro` (three levels: section, group, page with sub-pages; a "Browse all pages" disclosure on phones) and kit `Footer`.
   `src/lib/nav.ts` holds every link. `src/styles/global.css` imports the kit theme and maps the old class
   colour names to kit tokens.
-- Privacy: `Privacy.tsx` renders the `@chirag127/consent` banner and loader (GA4, Clarity, PostHog after
-  Accept) and starts the `@chirag127/errors` reporter after consent. The kit shell banner is not used, because
-  it never enables Clarity.
-- Auth: `src/lib/auth.ts` and `Account.tsx` use `@chirag127/auth` with the oriz.in Firebase project.
-  Bookmarks are local and sync to `users/{uid}/me/bookmarks`; net worth reads `users/{uid}/me/networth`.
-  The kit `firestore.rules` allow each user only their own subtree.
-- Kit packages: vendored tarballs in `vendor/` (auth, consent, errors, oriz-design, oriz-shell, oz-ai 3.0.0).
+- Analytics (owner, 2026-12-20): only the cookieless Cloudflare beacon, rendered by `Layout.astro` from
+  `PUBLIC_ME_CF_BEACON` (`src/lib/beacon.ts`), on public pages only, never on `/account*` or `/networth*`.
+  No consent banner, no GA4, Clarity, PostHog or Sentry; `@chirag127/consent` and `@chirag127/errors` are gone.
+  `astro.config.mjs` blanks the kit's `PUBLIC_CF_BEACON`, `PUBLIC_POSTHOG_*` and ads env names, so the kit
+  BaseLayout renders neither its own beacon (it would be on every page) nor its own banner.
+- Owner access (2026-12-20): Cloudflare Access (team `chirag127.cloudflareaccess.com`, Google, owner email only)
+  covers `/account/*`, `/networth/*` and `/api/me/*`. The Firebase sign-in and `@chirag127/auth` are gone.
+  `/sign-in/` 301s to `/account/`. The browser calls `/api/me/*` same-origin (`src/lib/me-api.ts`,
+  `redirect: 'manual'`, so an Access login redirect reads as 401).
+- Worker: `worker/index.ts` is a Hono app; `wrangler.jsonc` runs it first only for `/api/*`. `worker/access.ts`
+  verifies the `Cf-Access-Jwt-Assertion` header with WebCrypto (RS256, team certs cached up to an hour, `iss`,
+  `aud`, `exp`, `nbf`) and the Worker then requires email = `OWNER_EMAIL`. No token or a bad one: 401. Another
+  account or a service token (no email): 403. Writes need a same-origin JSON body.
+- Data: D1 `oriz-me`, tables `networth` and `bookmarks` (one row each, JSON text), plain SQL in `migrations/`.
+  `worker/store.ts` holds the SQL. Unit tests run it on `node:sqlite` with the same migrations.
+- Visitors: the home bookmarks section renders only after `/api/me/bookmarks` answers 200. The PWA does not
+  precache `/account/` or `/networth/` (Access answers visitors with a cross-origin redirect).
+- Kit packages: vendored tarballs in `vendor/` (oriz-design, oriz-shell, oz-ai 3.0.0).
   Dependabot ignores `@chirag127/*` (`.github/dependabot.yml`). Paths outside the repo made every Dependabot
   job fail with `path_dependencies_not_reachable`.
 - Content ported from the old chirag127.com repo lives in `src/data/profile.ts` and `src/lib/feeds.ts`.
-- Deploy: oriz-site `scripts/sites.mjs` builds this repo and serves `dist/` at the root of chirag127.com.
+- Deploy: own Worker `oriz-site-me` from this repo (`pnpm run worker:deploy`; plain `pnpm deploy` is a pnpm built-in), custom domain `chirag127.com`, same
+  `html_handling: auto-trailing-slash` and `not_found_handling: 404-page` as the old oriz-site assets-only deploy.
+  Secrets: `ACCESS_AUD`, `OWNER_EMAIL`. Var: `ACCESS_TEAM_DOMAIN`.

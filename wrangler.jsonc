@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // chirag127.com: static pages from dist/ plus a small Hono Worker for /api/*.
+  // Deploy from this repo: `pnpm run worker:deploy` (build, then wrangler deploy).
+  "name": "oriz-site-me",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "chirag127.com", "custom_domain": true }],
+  // Same asset behaviour as the old assets-only deploy from oriz-site. public/_redirects is in dist/.
+  // Only /api/* runs Worker code; every page stays a static file.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "oriz-me",
+      // Placeholder. The coordinator runs `wrangler d1 create oriz-me` and pastes the real id here.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Zero Trust team domain. It is also the expected `iss` of the Cf-Access-Jwt-Assertion token.
+    "ACCESS_TEAM_DOMAIN": "https://chirag127.cloudflareaccess.com"
+    // Secrets (wrangler secret put, never here): ACCESS_AUD (the Access application's audience tag)
+    // and OWNER_EMAIL (the only account allowed on /api/me/*). Local values go in .dev.vars.
+  },
+  "observability": { "enabled": true }
+}

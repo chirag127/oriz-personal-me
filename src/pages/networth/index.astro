@@ -1,9 +1,8 @@
 ---
 /*
  * /networth/: owner-only net worth dashboard.
- * The page ships no figures. NetWorthIsland signs in with the oriz.in Firebase project and reads
- * users/{uid}/me/networth from Firestore. The rules allow each user only their own subtree,
- * so only the owner's account finds a document.
+ * The page ships no figures. Cloudflare Access protects /networth/ and /api/me/*. NetWorthIsland reads
+ * GET /api/me/networth (same origin), and the Worker checks the Access token is the owner's.
  */
 import Layout from '~/layouts/Layout.astro'
 import NetWorthIsland from '~/components/NetWorthIsland'

@@ -46,7 +46,7 @@ Client-only Astro + React islands. Data pulled from ~30 APIs at build time into 
 ## Connect
 - [Links](https://chirag127.com/connect): social and contact links.
 - [Contact](https://chirag127.com/connect/contact): how to reach Chirag.
-- [Sign in](https://chirag127.com/sign-in): optional oriz SSO — public content needs no account.
+- [Account](https://chirag127.com/account/): owner access only — public content needs no account.
 
 ## About this project
 - [Info page](https://chirag127.github.io/oriz-me/): what this site is and how it is built.

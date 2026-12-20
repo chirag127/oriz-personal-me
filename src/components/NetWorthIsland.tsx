@@ -1,10 +1,7 @@
-// Owner-only net worth. The figures live in Firestore at users/{uid}/me/networth. The kit
-// firestore.rules let a signed-in user read only their own users/{uid}/ subtree, so only the owner's
-// account finds a document. Nothing is in the public build.
-import { AuthProvider, useUser } from '@chirag127/auth/react'
+// Owner-only net worth. The figures live in D1 (table networth) and come from GET /api/me/networth, which
+// Cloudflare Access protects and the Worker checks again (owner email only). Nothing is in the public build.
 import { useEffect, useState } from 'react'
-import Account from '~/components/Account'
-import { firebaseConfig, userDoc } from '~/lib/auth'
+import { meGet } from '~/lib/me-api'
 
 interface NetWorthData {
   generated: string
@@ -249,43 +246,22 @@ function Dashboard({ data }: { data: NetWorthData }) {
   )
 }
 
-function OwnerContent() {
-  const { user, status } = useUser()
-  const [data, setData] = useState<NetWorthData | null>(null)
-  const [state, setState] = useState<'idle' | 'loading' | 'none' | 'error'>('idle')
+export default function NetWorthIsland() {
+  const [r, setR] = useState<{ status: number; data: NetWorthData | null } | null>(null)
 
   useEffect(() => {
-    if (!user) return
-    setState('loading')
-    userDoc(user.uid, 'me', 'networth')
-      .then((d) => d.read<NetWorthData>())
-      .then((d) => {
-        setData(d)
-        setState(d ? 'idle' : 'none')
-      })
-      .catch(() => setState('error'))
-  }, [user])
+    meGet<{ data?: NetWorthData }>('networth').then((x) => setR({ status: x.status, data: x.data?.data ?? null }))
+  }, [])
 
-  if (status === 'loading') return <p className="text-sm text-muted-foreground">Checking your account…</p>
-  if (!user) {
+  if (!r) return <p className="text-sm text-muted-foreground">Loading…</p>
+  if (r.status === 200 && r.data) return <Dashboard data={r.data} />
+  if (r.status === 404) return <p className="text-sm text-muted-foreground">Private. No net worth data has been uploaded yet.</p>
+  if (r.status === 401 || r.status === 403) {
     return (
-      <div className="grid max-w-md gap-4">
-        <p className="text-sm text-muted-foreground">Private page. Owner access only.</p>
-        <Account />
-      </div>
+      <p className="text-sm text-muted-foreground">
+        Private page. Owner access only. <a className="underline underline-offset-4" href="/account/">Account</a>
+      </p>
     )
   }
-  if (state === 'loading') return <p className="text-sm text-muted-foreground">Loading…</p>
-  if (state === 'error') return <p className="text-sm text-muted-foreground">Could not read the data. Try again later.</p>
-  if (state === 'none' || !data) return <p className="text-sm text-muted-foreground">Private. No net worth data for this account.</p>
-  return <Dashboard data={data} />
-}
-
-export default function NetWorthIsland() {
-  if (!firebaseConfig) return <p className="text-sm text-muted-foreground">Sign-in is not configured on this build.</p>
-  return (
-    <AuthProvider firebaseConfig={firebaseConfig}>
-      <OwnerContent />
-    </AuthProvider>
-  )
+  return <p className="text-sm text-muted-foreground">Private page. Owner access only. The data could not be read here.</p>
 }

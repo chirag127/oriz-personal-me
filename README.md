@@ -20,11 +20,12 @@ Chirag Singhal's personal site: work, a media library and life stats. Part of or
 - Astro 7 static output with React 19 islands and Tailwind v4.
 - Look and layout from oriz-kit (`@chirag127/oriz-shell`, `@chirag127/oriz-design`): shadcn/ui with a Light,
   Dark and System theme that is applied before the first paint.
-- Sign-in with the shared oriz.in Firebase project (`@chirag127/auth`): Google, or an email link.
-- Net worth is owner-only: it is read from Firestore after sign-in and is never in the build.
-  `scripts/upload-networth.mjs` writes it from a JSON file kept outside the repo.
+- Owner pages (`/account/`, `/networth/`, pinned pages) sit behind Cloudflare Access. A small Hono Worker
+  (`worker/`) serves `/api/me/*` from D1 and checks the Access token on every request.
+- Net worth is owner-only and is never in the build. `scripts/upload-networth.mjs` writes it to D1 from a JSON
+  file kept outside the repo.
 - AI (digital twin, home Ask box) uses `@chirag127/oz-ai`: free keyless providers, client side, no keys.
-- Cloudflare Web Analytics (cookieless). GA4, Microsoft Clarity and PostHog load only after consent. No ads.
+- Analytics: only Cloudflare Web Analytics (cookieless, no consent banner), on public pages. No Google tag, no ads.
 
 ## Develop
 
@@ -44,8 +45,9 @@ secrets for `refresh-data.yml`.
 
 ## Deploy
 
-oriz-site builds this repo (`scripts/sites.mjs`) and serves `dist/` at the root of chirag127.com. There is no
-separate Worker or Pages project in this repo.
+This repo deploys its own Worker `oriz-site-me` (`wrangler.jsonc`) at the root of chirag127.com:
+`pnpm run worker:deploy` builds and runs `wrangler deploy`. Static pages are plain assets; only `/api/*` runs Worker code.
+Worker secrets: `ACCESS_AUD`, `OWNER_EMAIL` (see `.dev.vars.example`).
 
 ## License
 

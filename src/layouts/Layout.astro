@@ -1,6 +1,7 @@
 ---
 // chirag127.com layout: the oriz-kit shell (shadcn/ui, Tailwind v4, Light/Dark/System theme with a
-// no-flash head script), a grouped sidebar on desktop, a page list on phones, consent-gated analytics.
+// no-flash head script), a grouped sidebar on desktop, a page list on phones. Analytics: only the cookieless
+// Cloudflare beacon on public pages, no consent banner and no Google tag (owner, 2026-12-20).
 import '../styles/global.css'
 import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro'
 import Footer from '@chirag127/oriz-shell/Footer.astro'
@@ -8,7 +9,7 @@ import Header from '@chirag127/oriz-shell/Header.astro'
 import TwinWidget from '../components/TwinChat'
 import HireMe from '../components/HireMe.astro'
 import MeNav from '../components/MeNav.astro'
-import Privacy from '../components/Privacy'
+import { beaconToken, CF_BEACON_SRC } from '../lib/beacon'
 import { TOP_NAV } from '../lib/nav'
 import { SITE, DEFAULT_DESCRIPTION, GITHUB_URL, LINKEDIN_URL } from '../lib/site'
 
@@ -17,13 +18,14 @@ interface Props {
   description?: string
   /** Kept for older pages; the sidebar marks the current page from the URL. */
   active?: string
-  /** Kept for older pages; sign-in now lives on /sign-in/. */
+  /** Kept for older pages; owner access now lives on /account/ (Cloudflare Access). */
   showAuth?: boolean
   noindex?: boolean
 }
 
 const { title, description = DEFAULT_DESCRIPTION, noindex = false } = Astro.props
 const path = Astro.url.pathname
+const beacon = beaconToken(path, import.meta.env.PUBLIC_ME_CF_BEACON)
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`
 const person = {
   '@context': 'https://schema.org',
@@ -68,7 +70,7 @@ const footerMore = [
       <MeNav mobile />
     </details>
     <slot />
-    {SITE.hireMe && <HireMe compact={path.startsWith('/sign-in') || path.startsWith('/resume')} />}
+    {SITE.hireMe && <HireMe compact={path.startsWith('/account') || path.startsWith('/resume')} />}
   </div>
 
   <Footer
@@ -83,7 +85,7 @@ const footerMore = [
 
   <Fragment slot="body-end">
     <TwinWidget client:only="react" />
-    <Privacy client:only="react" />
+    {beacon && <script is:inline defer src={CF_BEACON_SRC} data-cf-beacon={JSON.stringify({ token: beacon })} />}
     <script is:inline>
       if ('serviceWorker' in navigator && !['localhost', '127.0.0.1', '::1'].includes(location.hostname)) {
         window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}))

@@ -20,6 +20,22 @@ generated: {by: claude-code, at: 2026-12-17}
 - AI features use `@chirag127/oz-ai` from the kit (owner chose oz-ai, not Workers AI).
 - The rest of the 2026-12-17 decisions below stand, except the URL, PWA scope and app wrapper URLs.
 
+## Owner pages behind Cloudflare Access (owner approval 2026-12-20, via the coordinator)
+
+- The private parts stop using the oriz.in Firebase login. Cloudflare Access (Google, owner email only) guards
+  `/account/*`, `/networth/*` and `/api/me/*`. `/sign-in/` 301s to `/account/`. This replaces the Firebase
+  sign-in and the Firestore data paths in the 2026-12-17 decisions below.
+- The repo gets its own Worker `oriz-site-me` (Hono, D1 `oriz-me`). Public pages stay static assets.
+- This differs from the workspace adapters note (`C:/ws/okf/rules/adapters.md`), which says private routes
+  check a Firebase ID token and use no Cloudflare Access. The coordinator approved Access for this site.
+
+## No consent banner, only the Cloudflare beacon (owner, 2026-12-20, via the coordinator)
+
+- The cookie or consent banner, GA4 (and the googletagmanager tag), Clarity, PostHog and the Sentry reporter
+  are removed. Only the cookieless Cloudflare Web Analytics beacon stays, loaded with no consent step.
+- The beacon is skipped on the Access-protected pages (`/account*`, `/networth*`). Login cookies are fine.
+- This replaces the analytics line in the 2026-12-17 decisions below.
+
 ## Personal site at oriz.in/me/ (owner decisions 2026-12-17)
 
 - Name and place: the GitHub repo `chirag127/chirag-me` is renamed `chirag127/oriz-personal-me`. GitHub

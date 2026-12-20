@@ -16,26 +16,14 @@ const env = process.env
 // sub-sites, and the kit BaseLayout would then prefix canonical URLs with it. Clear it here.
 env.ORIZ_PATH_PREFIX = ''
 
-// oriz-site CI passes the fleet keys as NEXT_PUBLIC_*. Map them to the PUBLIC_* names this site reads.
-// PUBLIC_POSTHOG_KEY is left alone on purpose: the kit shell would then render a second banner.
-for (const [to, from] of [
-	['PUBLIC_FIREBASE_API_KEY', 'NEXT_PUBLIC_FIREBASE_API_KEY'],
-	['PUBLIC_FIREBASE_AUTH_DOMAIN', 'NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN'],
-	['PUBLIC_FIREBASE_PROJECT_ID', 'NEXT_PUBLIC_FIREBASE_PROJECT_ID'],
-	['PUBLIC_FIREBASE_APP_ID', 'NEXT_PUBLIC_FIREBASE_APP_ID'],
-	['PUBLIC_FIREBASE_STORAGE_BUCKET', 'NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET'],
-	['PUBLIC_FIREBASE_MESSAGING_SENDER_ID', 'NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID'],
-	['PUBLIC_TURNSTILE_SITE_KEY', 'NEXT_PUBLIC_TURNSTILE_SITE_KEY'],
-	['PUBLIC_AUTH_EMAIL_ENDPOINT', 'NEXT_PUBLIC_AUTH_EMAIL_ENDPOINT'],
-	['PUBLIC_CF_BEACON', 'NEXT_PUBLIC_CF_BEACON_TOKEN'],
-	['PUBLIC_GA4_ID', 'NEXT_PUBLIC_GA_ID'],
-	['PUBLIC_CLARITY_ID', 'NEXT_PUBLIC_CLARITY_ID'],
-	['PUBLIC_POSTHOG_PROJECT_KEY', 'NEXT_PUBLIC_POSTHOG_KEY'],
-	['PUBLIC_POSTHOG_API_HOST', 'NEXT_PUBLIC_POSTHOG_HOST'],
-	['PUBLIC_SENTRY_DSN', 'NEXT_PUBLIC_SENTRY_DSN'],
-]) {
-	if (!env[to] && env[from]) env[to] = env[from]
-}
+// Analytics (owner, 2026-12-20): only the cookieless Cloudflare beacon, on public pages, with no consent banner.
+// No GA4, Clarity, PostHog or Sentry. Layout.astro renders the beacon from PUBLIC_ME_CF_BEACON (oriz-site CI
+// passes NEXT_PUBLIC_CF_BEACON_TOKEN) and skips the Access-protected owner pages.
+// The kit BaseLayout would render its own beacon on every page (PUBLIC_CF_BEACON) and its own banner
+// (PUBLIC_POSTHOG_KEY, ads). Empty values here win over any .env file, so the kit renders neither.
+// No Firebase keys: owner pages use Cloudflare Access and /api/me/* (worker/), not a browser sign-in.
+env.PUBLIC_ME_CF_BEACON = env.PUBLIC_ME_CF_BEACON || env.PUBLIC_CF_BEACON || env.NEXT_PUBLIC_CF_BEACON_TOKEN || ''
+for (const name of ['PUBLIC_CF_BEACON', 'PUBLIC_POSTHOG_KEY', 'PUBLIC_POSTHOG_HOST', 'PUBLIC_ADS_ENABLED', 'PUBLIC_ADSENSE_CLIENT']) env[name] = ''
 const ownerName = env.PUBLIC_OWNER_NAME || 'Chirag Singhal'
 const ownerRole = env.PUBLIC_OWNER_ROLE || 'Software Engineer'
 const description = `${ownerName}, ${ownerRole}. Backend, AI systems and open source.`
@@ -48,7 +36,7 @@ export default defineConfig({
 	build: { format: 'directory' },
 	integrations: [
 		react(),
-		sitemap({ filter: (p) => !p.includes('/404') && !p.includes('/networth') && !p.includes('/sign-in') }),
+		sitemap({ filter: (p) => !p.includes('/404') && !p.includes('/networth') && !p.includes('/account') }),
 		AstroPWA({
 			registerType: 'autoUpdate',
 			injectRegister: false,
@@ -72,6 +60,8 @@ export default defineConfig({
 			},
 			workbox: {
 				globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+				// Cloudflare Access guards these pages; visitors get a cross-origin login redirect, which would break install.
+				globIgnores: ['account/**', 'networth/**'],
 				navigateFallback: null,
 				runtimeCaching: [
 					{ urlPattern: ({ url }) => url.pathname.startsWith('/data/'), handler: 'NetworkOnly' },
@@ -83,8 +73,8 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss()],
 		resolve: {
-			// The kit packages are linked from outside this repo. One copy of each keeps hooks and Firebase working.
-			dedupe: ['react', 'react-dom', 'firebase', 'lucide-react'],
+			// The kit packages are vendored tarballs. One copy of each keeps React hooks working.
+			dedupe: ['react', 'react-dom', 'lucide-react'],
 			alias: { '~': path.resolve(__dirname, 'src') },
 		},
 	},

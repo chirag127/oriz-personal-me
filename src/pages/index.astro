@@ -231,14 +231,8 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
     </div>
   </section>
 
-  <!-- PERSONAL CHANNEL: pinned pages, synced when signed in -->
-  <section class="section-block animate-in">
-    <h2 class="kicker">Your channel · optional</h2>
-    <div class="card pin-card">
-      <p class="pin-note">Everything above is public. Sign in with your oriz.in account to pin pages — they sync across every <span class="num-highlight">*.oriz.in</span> site. Nothing here is gated.</p>
-      <Bookmarks client:only="react" />
-    </div>
-  </section>
+  <!-- OWNER CHANNEL: pinned pages. Renders nothing unless /api/me/bookmarks answers 200 (owner only). -->
+  <Bookmarks client:only="react" />
 
 </Layout>
 

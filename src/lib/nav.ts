@@ -102,7 +102,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         { href: '/connect/', label: 'Links' },
         { href: '/connect/contact/', label: 'Contact' },
       ] },
-      { label: 'Account', links: [{ href: '/sign-in/', label: 'Account' }] },
+      { label: 'Account', links: [{ href: '/account/', label: 'Account' }] },
     ],
   },
 ]

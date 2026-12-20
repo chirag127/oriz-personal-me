@@ -1,57 +1,99 @@
-// Guards for scripts/upload-networth.mjs. No network and no real figures: every value here is a dummy.
+// Guards for scripts/upload-networth.mjs. No network, no Cloudflare and no real figures: every value is a dummy.
+// The generated SQL is applied to an in-memory SQLite with the real migrations, so it is proven to run.
 import assert from 'node:assert/strict'
 import { execSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { isInside, plan, REPO_ROOT, toFields } from '../../scripts/upload-networth.mjs'
+import { bookmarksSql, isInside, main, networthSql, plan, REPO_ROOT, sqlText } from '../../scripts/upload-networth.mjs'
+import { sqliteD1 } from './sqlite-d1.ts'
 
-const ENV = { FIREBASE_SERVICE_ACCOUNT: join(tmpdir(), 'not-in-repo-sa.json') }
+function outside(content: string) {
+  const dir = mkdtempSync(join(tmpdir(), 'nw-test-'))
+  const file = join(dir, 'networth.json')
+  writeFileSync(file, content)
+  return { dir, file, done: () => rmSync(dir, { recursive: true, force: true }) }
+}
 
 test('refuses an input file inside the repository', () => {
   const inside = join(REPO_ROOT, 'networth-dummy.json')
   assert.equal(isInside(inside), true)
-  assert.throws(() => plan([inside, '--uid', 'abcdef123'], ENV), /inside the repository/)
+  assert.throws(() => plan([inside]), /inside the repository/)
 })
 
 test('accepts an input file outside the repository and parses it', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'nw-test-'))
+  const t = outside(JSON.stringify({ total: 1, generated: 'x' }))
   try {
-    const file = join(dir, 'networth.json')
-    writeFileSync(file, JSON.stringify({ total: 1, generated: 'x' }))
-    const p = plan([file, '--uid', 'abcdef123', '--dry-run'], ENV)
+    const p = plan([t.file, '--dry-run'])
     assert.equal(p.dryRun, true)
+    assert.equal(p.database, 'oriz-me')
     assert.deepEqual(Object.keys(p.data), ['total', 'generated'])
   } finally {
-    rmSync(dir, { recursive: true, force: true })
+    t.done()
   }
 })
 
-test('refuses a service account file inside the repository', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'nw-test-'))
+test('refuses input that is not one JSON object', () => {
+  const t = outside('[1,2]')
   try {
-    const file = join(dir, 'networth.json')
-    writeFileSync(file, '{}')
-    assert.throws(() => plan([file, '--uid', 'abcdef123'], { FIREBASE_SERVICE_ACCOUNT: join(REPO_ROOT, 'sa.json') }), /service account/)
+    assert.throws(() => plan([t.file]), /one JSON object/)
   } finally {
-    rmSync(dir, { recursive: true, force: true })
+    t.done()
   }
 })
 
-test('requires a uid', () => {
-  assert.throws(() => plan([join(tmpdir(), 'x.json')], ENV), /uid/)
+test('the old Firestore --uid flag is gone', () => {
+  assert.throws(() => plan([join(tmpdir(), 'x.json'), '--uid', 'abcdef123']), /Unknown argument/)
 })
 
-test('converts JSON to Firestore values', () => {
-  assert.deepEqual(toFields({ a: 1, b: 1.5, c: 'x', d: null, e: [true], f: { g: 2 } }), {
-    a: { integerValue: '1' },
-    b: { doubleValue: 1.5 },
-    c: { stringValue: 'x' },
-    d: { nullValue: null },
-    e: { arrayValue: { values: [{ booleanValue: true }] } },
-    f: { mapValue: { fields: { g: { integerValue: '2' } } } },
-  })
+test('sqlText hex-encodes, so quotes and SQL in the data cannot break out', () => {
+  assert.equal(sqlText("a'b"), "CAST(X'612762' AS TEXT)")
+  const db = sqliteD1()
+  const evil = { note: "'); DROP TABLE networth; --", total: 1.5, list: ['₹ dummy'] }
+  db.raw.exec(networthSql(evil, '2026-01-01T00:00:00.000Z'))
+  db.raw.exec(networthSql(evil, '2026-01-02T00:00:00.000Z'))
+  const row = db.raw.prepare('SELECT data, updated_at FROM networth WHERE id = 1').get() as { data: string; updated_at: string }
+  assert.deepEqual(JSON.parse(row.data), evil)
+  assert.equal(row.updated_at, '2026-01-02T00:00:00.000Z')
+})
+
+test('bookmarksSql writes the pins row', () => {
+  const db = sqliteD1()
+  db.raw.exec(bookmarksSql(['/now/'], '2026-01-01T00:00:00.000Z'))
+  const row = db.raw.prepare('SELECT pins FROM bookmarks WHERE id = 1').get() as { pins: string }
+  assert.deepEqual(JSON.parse(row.pins), ['/now/'])
+})
+
+test('main runs wrangler d1 execute --remote with a temp SQL file outside the repo, then deletes it', async () => {
+  const t = outside(JSON.stringify({ total: 2 }))
+  const seen: { args: string[]; sql: string; existed: boolean }[] = []
+  try {
+    await main([t.file], {}, (args: string[]) => {
+      const file = args[args.indexOf('--file') + 1]!
+      seen.push({ args, sql: readFileSync(file, 'utf8'), existed: existsSync(file) })
+      assert.equal(isInside(file), false)
+      return { status: 0, stdout: '', stderr: '' }
+    })
+    assert.equal(seen.length, 1)
+    const { args, sql } = seen[0]!
+    assert.deepEqual(args.slice(0, 5), ['d1', 'execute', 'oriz-me', '--remote', '--yes'])
+    assert.match(sql, /^INSERT INTO networth/)
+    assert.doesNotMatch(sql, /"total"/)
+    const file = args[args.indexOf('--file') + 1]!
+    assert.equal(existsSync(file), false)
+  } finally {
+    t.done()
+  }
+})
+
+test('main with --dry-run runs nothing', async () => {
+  const t = outside(JSON.stringify({ total: 2 }))
+  try {
+    await main([t.file, '--dry-run'], {}, () => assert.fail('wrangler must not run'))
+  } finally {
+    t.done()
+  }
 })
 
 test('any networth JSON in the repo is gitignored', () => {

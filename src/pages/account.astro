@@ -1,13 +1,13 @@
 ---
-// /sign-in/: one Oriz account (shared oriz.in Firebase project). Public pages never need it.
+// /account/ (was /sign-in/, which 301s here). Owner only, behind Cloudflare Access. Public pages never need it.
 import Layout from '~/layouts/Layout.astro'
 import Account from '~/components/Account'
 ---
-<Layout title="Account" description="Sign in to Oriz. One account works across oriz.in." noindex>
+<Layout title="Account" description="Owner access for chirag127.com. Public pages need no account." noindex>
   <header class="mb-6 grid gap-2">
     <h1 class="text-3xl font-semibold tracking-tight">Account</h1>
     <p class="max-w-prose text-muted-foreground">
-      Sign in with Google or an email link. Public pages stay free and need no account.
+      Owner access. Cloudflare Access protects this page. Public pages stay free and need no account.
     </p>
   </header>
   <section class="max-w-md">

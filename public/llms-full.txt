@@ -85,7 +85,7 @@ A: Yes. Code is MIT. Prose is CC-BY-4.0. Attribution appreciated.
 
 - Links: social and contact links in one place.
 - Contact: how to reach Chirag.
-- Sign in: optional oriz SSO — one account works across every oriz site. Public content stays free and needs no account.
+- Account: owner access only. Public content stays free and needs no account.
 
 ## How it works (technical)
 
@@ -94,7 +94,7 @@ A: Yes. Code is MIT. Prose is CC-BY-4.0. Attribution appreciated.
 - Providers include GitHub, WakaTime, Last.fm, ListenBrainz, Trakt, TMDB, and Lanyard (Discord presence), among others. Each fetcher skips gracefully when its API key is absent.
 - Installable PWA via @vite-pwa/astro: the static shell is precached for offline use; /data and cross-origin requests are network-only so live stats are never served stale.
 - AI features (Digital Twin, Ask) use @chirag127/oz-ai, a client-side AI wrapper (g4f-based) — runs in the browser, no server key required.
-- Optional oriz SSO uses Clerk, but is only a shared sign-in surface; all content is public without it.
+- Owner-only pages (net worth, pinned pages) sit behind Cloudflare Access; all other content is public.
 - Hosted on Cloudflare Pages. A scheduled GitHub Actions workflow refreshes the data snapshots.
 
 ## Meta
