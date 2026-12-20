@@ -13,6 +13,13 @@ generated: {by: claude-code, at: 2026-12-17}
 - `build` does not fetch data, so CI and deploy cannot wipe the snapshots.
 - The digital twin uses retrieved records verbatim, so stale data shows as stale. The Ask box is model-backed (oz-ai) and may paraphrase.
 
+## Move to the root of chirag127.com (owner decision 2026-12-20)
+
+- The site moves from `oriz.in/me/` to `https://chirag127.com/` with `base: /`, keeping its design. The
+  coordinator does the domain switch; `public/_redirects` sends old `/me/*` paths up one level.
+- AI features use `@chirag127/oz-ai` from the kit (owner chose oz-ai, not Workers AI).
+- The rest of the 2026-12-17 decisions below stand, except the URL, PWA scope and app wrapper URLs.
+
 ## Personal site at oriz.in/me/ (owner decisions 2026-12-17)
 
 - Name and place: the GitHub repo `chirag127/chirag-me` is renamed `chirag127/oriz-personal-me`. GitHub

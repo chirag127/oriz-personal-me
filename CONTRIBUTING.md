@@ -2,18 +2,19 @@
 
 ## Setup
 
-This repo builds inside `chirag127/oriz-site`, because it links the shared kit at
-`../../../oriz-misc/subs/oriz-kit`. Clone oriz-site with submodules, then:
+The `@chirag127/*` kit packages are vendored as tarballs in `vendor/`, so a plain clone installs:
 
 ```bash
-cd subs/oriz-personal/subs/oriz-personal-me
 pnpm install
 ```
+
+To update a kit package, copy its new tarball from oriz-kit (`.tarballs/` or `pnpm pack` in
+`packages/<name>`) into `vendor/`, point `package.json` at it and run `pnpm install`.
 
 ## Develop
 
 ```bash
-pnpm dev      # Astro dev server at http://localhost:4321/me/
+pnpm dev      # Astro dev server at http://localhost:4321/
 pnpm build    # build from snapshots; no feed credentials needed
 ```
 
@@ -23,11 +24,13 @@ Ordinary builds keep the `public/data/` snapshots. Only `refresh-data.yml` refre
 
 ```bash
 pnpm exec playwright install chromium   # once
-pnpm test:e2e                           # smoke, theme, no trackers, axe in light and dark
+pnpm test:unit                          # AI client, feeds, net worth upload guards
+pnpm test:base                          # after build: no /me/ prefix or oriz.in/me in dist/
+pnpm test:e2e                           # smoke, theme, AI stub, base, axe at 390 and 1280, light and dark
 ```
 
 ## Conventions
 
 - Commit to `main` for small fixes; open a PR for larger changes.
 - Conventional commits: `feat:`, `fix:`, `docs:`, `chore:`.
-- Use the kit components and tokens. Write every internal link with the `/me/` prefix.
+- Use the kit components and tokens. Internal links are root-relative (`/work/`) and end with `/`.

@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: oriz-personal-me knowledge
-description: Durable knowledge for oriz.in/me, the Astro static personal site.
+description: Durable knowledge for chirag127.com, the Astro static personal site.
 ---
 
 # oriz-personal-me knowledge
@@ -16,4 +16,4 @@ Repository-local durable knowledge lives in this plain Markdown bundle.
 
 - [architecture](architecture.md): build, layout, privacy, sign-in and deploy.
 - [commands](commands.md): pnpm scripts and expected output.
-- [decisions](decisions.md): owner decisions, including the 2026-12-17 move to oriz.in/me/.
+- [decisions](decisions.md): owner decisions, including the 2026-12-20 move to the root of chirag127.com.
