@@ -13,3 +13,9 @@ test-results/
 # Private financial data — never commit real numbers
 src/data/networth.private.json
 public/data/networth.json
+
+# CI sparse checkout of oriz-kit (budget script only)
+.oriz-kit/
+
+# Net worth input for scripts/upload-networth.mjs: keep it OUTSIDE the repo. Never commit figures.
+*networth*.json

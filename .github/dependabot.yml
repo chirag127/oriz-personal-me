@@ -1,0 +1,23 @@
+# Dependabot for chirag127.com (oriz-personal-me).
+# The @chirag127/* kit packages are vendored as tarballs in vendor/ (file: deps inside the repo).
+# Dependabot cannot update them, so they are ignored; refresh them by copying new tarballs from oriz-kit.
+# Before 2026-12-20 they were file:/link: paths to ../../../oriz-misc/subs/oriz-kit, outside this repo,
+# which made every Dependabot job abort with path_dependencies_not_reachable before any ignore rule applied.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "@chirag127/*"
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*", "@vite-pwa/*"]
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -13,46 +13,38 @@ concurrency:
 permissions:
   contents: read
 
-# The site links oriz-kit at ../../../oriz-misc/subs/oriz-kit, as it sits inside oriz-site.
-# CI recreates that layout: this repo and the kit are checked out at the same relative paths.
-env:
-  ME: subs/oriz-personal/subs/oriz-personal-me
-  KIT: subs/oriz-misc/subs/oriz-kit
-
+# The @chirag127/* kit packages are vendored in vendor/*.tgz, so this repo installs on its own.
+# Only the kit's JS budget script is read from chirag127/oriz-kit (sparse checkout, no install).
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: ${{ env.ME }}
       - uses: actions/checkout@v4
         with:
           repository: chirag127/oriz-kit
-          path: ${{ env.KIT }}
+          path: .oriz-kit
           submodules: false
+          sparse-checkout: scripts
       - uses: pnpm/action-setup@v4
         with:
           version: 12.28.0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Build the kit packages this site links
-        working-directory: ${{ env.KIT }}
-        run: |
-          pnpm install --frozen-lockfile --filter "@chirag127/oriz-shell..." --filter "@chirag127/oriz-design..." --filter "@chirag127/errors..."
-          pnpm --filter "@chirag127/oriz-shell" --filter "@chirag127/errors" build
       - run: pnpm install --frozen-lockfile
-        working-directory: ${{ env.ME }}
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test:unit
       - name: Build from committed snapshots
         run: pnpm build
-        working-directory: ${{ env.ME }}
+      - name: No old /me/ base in the build
+        run: pnpm test:base
       - name: JS budget (220 KB gzip per page)
-        run: node ${{ github.workspace }}/${{ env.KIT }}/scripts/check-budget.ts dist --budget-kb=220 --base=/me
-        working-directory: ${{ env.ME }}
+        run: node .oriz-kit/scripts/check-budget.ts dist --budget-kb=220 --base=/
       - name: Browser tests (smoke, theme, no trackers, axe)
-        working-directory: ${{ env.ME }}
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm test:e2e
