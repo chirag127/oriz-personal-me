@@ -474,7 +474,7 @@ async function fetchHabitica() {
   const h: Record<string,string> = {
     'x-api-user': HAB_USER,
     'x-api-key': HAB_TOKEN,
-    'x-client': `${HAB_USER}-me.oriz.in`,
+    'x-client': `${HAB_USER}-chirag127.com`,
   }
   const base = 'https://habitica.com/api/v3'
 
@@ -808,7 +808,7 @@ async function fetchPodcasts() {
     'X-Auth-Key':    PI_KEY,
     'X-Auth-Date':   now,
     'Authorization': `Podcastindex key="${PI_KEY}", name="chirag127", hash="${hash}"`,
-    'User-Agent':    'me.oriz.in/1.0',
+    'User-Agent':    'chirag127.com/1.0',
   }
 
   const manual: any[] = (loadStale('podcasts-manual.json') as any[] ?? [])
@@ -1113,7 +1113,7 @@ async function fetchIGDB() {
 }
 
 async function fetchReddit() {
-  const h = { 'User-Agent': 'me.oriz.in/1.0 (by /u/chirag127)' }
+  const h = { 'User-Agent': 'chirag127.com/1.0 (by /u/chirag127)' }
   const [profile, posts] = await Promise.all([
     safeFetch('https://www.reddit.com/user/chirag127/about.json', h),
     safeFetch('https://www.reddit.com/user/chirag127/submitted.json?limit=10', h),
@@ -1138,7 +1138,7 @@ async function fetchHashnode() {
   try {
     const r = await fetch('https://gql.hashnode.com', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'User-Agent': 'me.oriz.in/1.0' },
+      headers: { 'Content-Type': 'application/json', 'User-Agent': 'chirag127.com/1.0' },
       body: JSON.stringify({ query }),
       signal: AbortSignal.timeout(15000),
     })
@@ -1191,7 +1191,7 @@ async function fetchSpotify() {
 
 // ---- main ------------------------------------------------------------------
 async function main() {
-  console.log('\n📦 Fetching data for me.oriz.in build...\n')
+  console.log('\n📦 Fetching data for chirag127.com build...\n')
   const start = Date.now()
 
   // Verify env vars present

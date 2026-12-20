@@ -12,6 +12,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // astro.config runs before import.meta.env exists. pnpm does not hoist vite, so read process.env.
 const env = process.env
 
+// This site is always served at the root of chirag127.com. oriz-site sets ORIZ_PATH_PREFIX for its staged
+// sub-sites, and the kit BaseLayout would then prefix canonical URLs with it. Clear it here.
+env.ORIZ_PATH_PREFIX = ''
+
 // oriz-site CI passes the fleet keys as NEXT_PUBLIC_*. Map them to the PUBLIC_* names this site reads.
 // PUBLIC_POSTHOG_KEY is left alone on purpose: the kit shell would then render a second banner.
 for (const [to, from] of [
@@ -36,10 +40,10 @@ const ownerName = env.PUBLIC_OWNER_NAME || 'Chirag Singhal'
 const ownerRole = env.PUBLIC_OWNER_ROLE || 'Software Engineer'
 const description = `${ownerName}, ${ownerRole}. Backend, AI systems and open source.`
 
-// The site is served at oriz.in/me/ by oriz-site. me.oriz.in and chirag127.com 301 here.
+// The site is served at the root of chirag127.com. oriz.in/me/ and me.oriz.in 301 here (set up by the coordinator).
 export default defineConfig({
-	site: 'https://oriz.in',
-	base: '/me',
+	site: 'https://chirag127.com',
+	base: '/',
 	output: 'static',
 	build: { format: 'directory' },
 	integrations: [
@@ -50,27 +54,27 @@ export default defineConfig({
 			injectRegister: false,
 			includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
 			manifest: {
-				id: '/me/',
+				id: '/',
 				name: `${ownerName} | Oriz Me`,
 				short_name: ownerName.split(/\s+/)[0],
 				description,
-				start_url: '/me/',
-				scope: '/me/',
+				start_url: '/',
+				scope: '/',
 				display: 'standalone',
 				theme_color: '#ffffff',
 				background_color: '#ffffff',
 				icons: [
-					{ src: '/me/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-					{ src: '/me/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-					{ src: '/me/icons/maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-					{ src: '/me/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+					{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+					{ src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+					{ src: '/icons/maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+					{ src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
 				],
 			},
 			workbox: {
 				globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
 				navigateFallback: null,
 				runtimeCaching: [
-					{ urlPattern: ({ url }) => url.pathname.startsWith('/me/data/'), handler: 'NetworkOnly' },
+					{ urlPattern: ({ url }) => url.pathname.startsWith('/data/'), handler: 'NetworkOnly' },
 					{ urlPattern: ({ url }) => url.origin !== self.location.origin, handler: 'NetworkOnly' },
 				],
 			},

@@ -18,14 +18,14 @@ const LINKS = [
     <div style="display:flex;flex-direction:column;gap:4px;margin-top:1rem;">
       {LINKS.map(l => (
         <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);text-decoration:none;">
-          <span style="font-size:13px;color:#fff;">{l.label}</span>
+          <span style="font-size:13px;color: var(--foreground);">{l.label}</span>
           <span style="font-size:12px;color:var(--t-muted);">{l.desc} ↗</span>
         </a>
       ))}
     </div>
 
     <div style="margin-top:1.5rem;">
-      <a href="/me/connect/contact" style="display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:8px 16px;font-size:13px;color:#818cf8;text-decoration:none;">
+      <a href="/connect/contact" style="display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:8px 16px;font-size:13px;color: var(--primary);text-decoration:none;">
         Send a message →
       </a>
     </div>

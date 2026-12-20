@@ -73,7 +73,7 @@ function timeAgo(uts: string | undefined): string {
           <a href={a.url ?? `https://www.last.fm/music/${encodeURIComponent(a.name)}`} target="_blank" rel="noopener"
             style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none;transition:border-color 120ms;display:flex;flex-direction:column"
             onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
-            <div style="aspect-ratio:1;background:var(--raised);display:flex;align-items:center;justify-content:center;font-size:2rem">
+            <div style="aspect-ratio:1;background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:2rem">
               {a.image?.[2]?.['#text']
                 ? <img src={a.image[2]['#text']} alt={a.name} style="width:100%;height:100%;object-fit:cover" loading="lazy" />
                 : '🎵'}
@@ -86,7 +86,7 @@ function timeAgo(uts: string | undefined): string {
         ))}
       </div>
     ) : (
-      <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:2rem;text-align:center;color:var(--faint)">No top artist data</div>
+      <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:2rem;text-align:center;color:var(--muted-foreground)">No top artist data</div>
     )}
   </section>
 
@@ -99,7 +99,7 @@ function timeAgo(uts: string | undefined): string {
           const isNow = t['@attr']?.nowplaying === 'true'
           return (
             <div style={`display:flex;align-items:center;gap:0.85rem;padding:0.7rem 1rem;${i > 0 ? 'border-top:1px solid var(--border)' : ''}`}>
-              <div style="width:36px;height:36px;border-radius:4px;background:var(--raised);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.1rem">
+              <div style="width:36px;height:36px;border-radius:4px;background:var(--muted);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.1rem">
                 {t.image?.[1]?.['#text']
                   ? <img src={t.image[1]['#text']} alt="" width="36" height="36" style="width:100%;height:100%;object-fit:cover" loading="lazy" />
                   : '♫'}
@@ -108,7 +108,7 @@ function timeAgo(uts: string | undefined): string {
                 <p style="color:var(--fg);font-size:0.875rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{t.name}</p>
                 <p style="color:var(--muted-foreground);font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{t.artist?.['#text']}</p>
               </div>
-              <span style={`font-size:0.72rem;flex-shrink:0;${isNow ? 'color:var(--primary)' : 'color:var(--faint)'}`}>
+              <span style={`font-size:0.72rem;flex-shrink:0;${isNow ? 'color:var(--primary)' : 'color:var(--muted-foreground)'}`}>
                 {isNow ? '▶ now' : timeAgo(t.date?.uts)}
               </span>
             </div>
@@ -116,7 +116,7 @@ function timeAgo(uts: string | undefined): string {
         })}
       </div>
     ) : (
-      <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:2rem;text-align:center;color:var(--faint)">No recent scrobbles</div>
+      <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:2rem;text-align:center;color:var(--muted-foreground)">No recent scrobbles</div>
     )}
   </section>
 </Layout>

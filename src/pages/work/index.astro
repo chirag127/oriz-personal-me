@@ -10,9 +10,9 @@ import Layout from '~/layouts/Layout.astro'
     <div class="glass-card" style="padding: 16px; margin-bottom: 1.5rem;">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
         <span class="pulse-dot"></span>
-        <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#818cf8;">Current</span>
+        <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color: var(--primary);">Current</span>
       </div>
-      <div style="font-family:var(--font-display);font-weight:600;font-size:15px;color:#fff;">Software Engineer</div>
+      <div style="font-family:var(--font-display);font-weight:600;font-size:15px;color: var(--foreground);">Software Engineer</div>
       <div style="font-size:13px;color:var(--t-secondary);margin-top:2px;">Tata Consultancy Services · Jun 2025 – Present</div>
       <p style="font-size:12px;color:var(--t-tertiary);margin-top:8px;">SAP CPQ / Lead-to-Cash support across 20+ functional areas; hybrid-RAG KT search, Python pricing/config validation, React.js dashboards.</p>
     </div>
@@ -22,7 +22,7 @@ import Layout from '~/layouts/Layout.astro'
       {[['2+','Years Exp'],['7','Projects'],['15+','Technologies']].map(([v,l],i) => (
         <>
           <div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:#fff;line-height:1;">{v}</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:1.5rem;color: var(--foreground);line-height:1;">{v}</div>
             <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--t-muted);margin-top:2px;">{l}</div>
           </div>
           {i < 2 && <div style="width:1px;background:var(--border);"></div>}
@@ -33,14 +33,14 @@ import Layout from '~/layouts/Layout.astro'
     <!-- Page links -->
     <div style="display:flex;flex-direction:column;gap:4px;">
       {[
-        { href: '/me/work/career',         label: 'Career',          desc: 'TCS + QRsay timeline' },
-        { href: '/me/work/projects',       label: 'Projects',        desc: 'open-source repos' },
-        { href: '/me/work/skills',         label: 'Skills',          desc: 'Tech stack by category' },
-        { href: '/me/work/education',      label: 'Education',       desc: 'Degree + class rank' },
-        { href: '/me/work/certifications', label: 'Certifications',  desc: 'Claude cert + Udemy' },
+        { href: '/work/career',         label: 'Career',          desc: 'TCS + QRsay timeline' },
+        { href: '/work/projects',       label: 'Projects',        desc: 'open-source repos' },
+        { href: '/work/skills',         label: 'Skills',          desc: 'Tech stack by category' },
+        { href: '/work/education',      label: 'Education',       desc: 'Degree + class rank' },
+        { href: '/work/certifications', label: 'Certifications',  desc: 'Claude cert + Udemy' },
       ].map(l => (
         <a href={l.href} style="display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);text-decoration:none;">
-          <span style="font-size:13px;color:#fff;">{l.label}</span>
+          <span style="font-size:13px;color: var(--foreground);">{l.label}</span>
           <span style="font-size:12px;color:var(--t-muted);">{l.desc} →</span>
         </a>
       ))}

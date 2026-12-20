@@ -70,9 +70,9 @@ function timeAgo(uts: string | number) {
   )}
 
   <div style="margin-top:1.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
-    <a href="/me/library/music/top-artists/" style="font-size:0.8rem; color:var(--muted-foreground)">Top Artists →</a>
-    <a href="/me/library/music/top-tracks/" style="font-size:0.8rem; color:var(--muted-foreground)">Top Tracks →</a>
-    <a href="/me/library/music/stats/" style="font-size:0.8rem; color:var(--muted-foreground)">Stats →</a>
+    <a href="/library/music/top-artists/" style="font-size:0.8rem; color:var(--muted-foreground)">Top Artists →</a>
+    <a href="/library/music/top-tracks/" style="font-size:0.8rem; color:var(--muted-foreground)">Top Tracks →</a>
+    <a href="/library/music/stats/" style="font-size:0.8rem; color:var(--muted-foreground)">Stats →</a>
   </div>
 </Layout>
 
@@ -81,18 +81,18 @@ function timeAgo(uts: string | number) {
   .page-header h1 { font-size: 1.5rem; margin: 0.25rem 0; }
   .now-playing { display: flex; align-items: center; gap: 0.5rem; padding: 8px 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; margin-bottom: 1rem; }
   .np-dot { width: 6px; height: 6px; background: #6366f1; border-radius: 50%; animation: pulse 2s infinite; flex-shrink: 0; }
-  .np-label { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: #818cf8; flex-shrink: 0; }
-  .np-track { font-size: 0.875rem; color: #fff; }
-  .np-artist { color: var(--muted, #71717a); }
+  .np-label { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); flex-shrink: 0; }
+  .np-track { font-size: 0.875rem; color: var(--foreground); }
+  .np-artist { color: var(--muted-foreground); }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
   .subject-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
   .subject-row { display: flex; align-items: center; gap: 0.75rem; padding: 5px 8px; border-radius: 5px; }
   .subject-row:hover { background: rgba(255,255,255,0.03); }
   .thumb { width: 32px; height: 32px; border-radius: 3px; object-fit: cover; flex-shrink: 0; }
-  .rank { font-family: var(--font-mono, monospace); font-size: 0.7rem; color: var(--faint, #52525b); width: 1.5rem; text-align: right; flex-shrink: 0; }
+  .rank { font-family: var(--font-mono, monospace); font-size: 0.7rem; color: var(--muted-foreground); width: 1.5rem; text-align: right; flex-shrink: 0; }
   .subject-info { flex: 1; min-width: 0; }
-  .subject-name { display: block; font-size: 0.8125rem; color: var(--fg, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .subject-sub { display: block; font-size: 0.72rem; color: var(--muted, #71717a); }
-  .subject-meta { font-size: 0.68rem; color: var(--faint, #52525b); font-family: var(--font-mono, monospace); white-space: nowrap; }
-  .muted { color: var(--muted, #71717a); font-size: 0.85rem; }
+  .subject-name { display: block; font-size: 0.8125rem; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .subject-sub { display: block; font-size: 0.72rem; color: var(--muted-foreground); }
+  .subject-meta { font-size: 0.68rem; color: var(--muted-foreground); font-family: var(--font-mono, monospace); white-space: nowrap; }
+  .muted { color: var(--muted-foreground); font-size: 0.85rem; }
 </style>

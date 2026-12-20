@@ -1,6 +1,6 @@
 /**
  * Every third-party service the build talks to, what it puts on the site, and
- * what it needs to work. The /me/sources page reads this list and reports the
+ * what it needs to work. The /sources page reads this list and reports the
  * state measured at the last data refresh, so a dead feed is visible instead of
  * looking like an empty library.
  *

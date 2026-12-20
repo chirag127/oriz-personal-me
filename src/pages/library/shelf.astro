@@ -55,10 +55,10 @@ const booksRead = fromHardcover(load('hardcover-read.json'))
 const booksWant = fromHardcover(load('hardcover-want.json'))
 
 const sections = [
-  { id: 'books-read', title: 'Books read', items: booksRead, owner: '/me/library/books/read/', ownerLabel: 'All read books' },
-  { id: 'books-want', title: 'Books queued', items: booksWant, owner: '/me/library/books/want-to-read/', ownerLabel: 'Full queue' },
-  { id: 'anime', title: 'Anime finished', items: anime, owner: '/me/library/anime/completed/', ownerLabel: 'All finished anime' },
-  { id: 'manga', title: 'Manga finished', items: manga, owner: '/me/library/manga/completed/', ownerLabel: 'All finished manga' },
+  { id: 'books-read', title: 'Books read', items: booksRead, owner: '/library/books/read/', ownerLabel: 'All read books' },
+  { id: 'books-want', title: 'Books queued', items: booksWant, owner: '/library/books/want-to-read/', ownerLabel: 'Full queue' },
+  { id: 'anime', title: 'Anime finished', items: anime, owner: '/library/anime/completed/', ownerLabel: 'All finished anime' },
+  { id: 'manga', title: 'Manga finished', items: manga, owner: '/library/manga/completed/', ownerLabel: 'All finished manga' },
 ].filter((s) => s.items.length > 0)
 
 const total = sections.reduce((n, s) => n + s.items.length, 0)
@@ -78,7 +78,7 @@ const total = sections.reduce((n, s) => n + s.items.length, 0)
       Nothing has been logged on a connected service yet. Books come from
       <a href="https://hardcover.app/@chirag127" target="_blank" rel="noopener">Hardcover</a>,
       anime and manga from <a href="https://anilist.co/user/chirag127" target="_blank" rel="noopener">AniList</a>.
-      <a href="/me/sources/">Which services are reporting</a>
+      <a href="/sources/">Which services are reporting</a>
     </p>
   )}
 

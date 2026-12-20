@@ -33,7 +33,7 @@ jobs:
       - name: Init TWA from live manifest
         run: |
           bubblewrap init \
-            --manifest=https://oriz.in/me/manifest.webmanifest \
+            --manifest=https://chirag127.com/manifest.webmanifest \
             --directory=twa \
             --packageId=in.oriz.me || true
 

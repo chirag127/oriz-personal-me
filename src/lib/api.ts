@@ -135,7 +135,7 @@ export async function getGoodreadsShelf(shelf = 'currently-reading') {
 
 export async function getHardcoverBooks(status: 'reading' | 'read' | 'want' | 'dnf' = 'reading') {
   try {
-    const r = await fetch(`/me/data/hardcover-${status}.json`)
+    const r = await fetch(`/data/hardcover-${status}.json`)
     if (!r.ok) return []
     return r.json()
   } catch { return [] }

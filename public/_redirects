@@ -1,3 +1,9 @@
-# Old me.oriz.in/me/* pages moved up one level (served by the oriz-site Worker for /me).
-/me/me/ /me/profile/ 301
-/me/me/* /me/:splat 301
+# chirag127.com is served at the root. Links from the oriz.in/me/ era move up one level.
+# Old me.oriz.in/me/* pages (oriz.in/me/me/*) first, then the /me/ base itself.
+/me/me/ /profile/ 301
+/me/me/* /:splat 301
+/me / 301
+/me/* /:splat 301
+# Old chirag127.com route that has a new home here.
+/experience/ /work/career/ 301
+/experience /work/career/ 301

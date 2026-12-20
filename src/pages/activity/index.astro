@@ -89,7 +89,7 @@ const TYPE_COLOR: Record<string, string> = {
   <!-- Legend -->
   <div style="display:flex;gap:1.25rem;margin-bottom:1.5rem;flex-wrap:wrap">
     {(['music','movie','tv'] as const).map(type => (
-      <span style={`display:flex;align-items:center;gap:0.4rem;font-size:0.8rem;color:${TYPE_COLOR[type]}`}>
+      <span style={`display:flex;align-items:center;gap:0.4rem;font-size:0.8rem;color:var(--foreground)`}>
         <span style={`width:8px;height:8px;border-radius:50%;background:${TYPE_COLOR[type]};flex-shrink:0`}></span>
         {type === 'music' ? '♫ Music' : type === 'movie' ? '▶ Movies' : '⊡ TV'}
       </span>
@@ -97,7 +97,7 @@ const TYPE_COLOR: Record<string, string> = {
   </div>
 
   {feed.length === 0 ? (
-    <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:3rem;text-align:center;color:var(--faint)">
+    <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:3rem;text-align:center;color:var(--muted-foreground)">
       No recent activity found.
     </div>
   ) : (
@@ -107,7 +107,7 @@ const TYPE_COLOR: Record<string, string> = {
             onmouseenter="this.style.borderColor='var(--primary)'"
             onmouseleave="this.style.borderColor='var(--border)'">
           <!-- Icon -->
-          <span style={`font-size:1.1rem;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;border-radius:6px;background:${TYPE_COLOR[item.type]}1a;color:${TYPE_COLOR[item.type]};flex-shrink:0`}>
+          <span style={`font-size:1.1rem;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;border-radius:6px;background:${TYPE_COLOR[item.type]}1a;color:var(--foreground);flex-shrink:0`}>
             {item.icon}
           </span>
           <!-- Text -->
@@ -118,7 +118,7 @@ const TYPE_COLOR: Record<string, string> = {
             )}
           </div>
           <!-- Timestamp -->
-          <time style={`font-size:0.75rem;color:${TYPE_COLOR[item.type]};flex-shrink:0;font-family:var(--font-mono)`} datetime={new Date(item.ts).toISOString()}>
+          <time style={`font-size:0.75rem;color:var(--muted-foreground);flex-shrink:0;font-family:var(--font-mono)`} datetime={new Date(item.ts).toISOString()}>
             {relTime(item.ts)}
           </time>
         </li>

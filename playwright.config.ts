@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// The site is built with base /me, so astro preview serves it at /me/.
+// The site is built with base /, so astro preview serves it at the root.
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
@@ -17,7 +17,7 @@ export default defineConfig({
     ? undefined
     : {
         command: 'pnpm preview --host 127.0.0.1',
-        url: 'http://127.0.0.1:4321/me/',
+        url: 'http://127.0.0.1:4321/',
         reuseExistingServer: !process.env.CI,
         timeout: 60_000,
       },

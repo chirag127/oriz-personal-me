@@ -26,7 +26,7 @@ const [reading, completed] = await Promise.all([
   <section style="margin-bottom:2.5rem">
     <p class="kicker" style="margin-bottom:0.75rem">Currently Reading</p>
     {reading.length === 0 ? (
-      <p style="color:var(--faint);font-size:0.9rem">Nothing in queue.</p>
+      <p style="color:var(--muted-foreground);font-size:0.9rem">Nothing in queue.</p>
     ) : (
       <div style="background:var(--paper);border:1px solid var(--rule);border-radius:6px;overflow:hidden">
         {reading.map((m: any, i: number) => {
@@ -44,7 +44,7 @@ const [reading, completed] = await Promise.all([
             >
               <span style="flex:1;font-size:0.9rem;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{title}</span>
               {score > 0 && <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--primary);flex-shrink:0">★ {score}</span>}
-              {ch > 0 && <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--faint);flex-shrink:0">ch {ch}</span>}
+              {ch > 0 && <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground);flex-shrink:0">ch {ch}</span>}
             </a>
           )
         })}
@@ -55,7 +55,7 @@ const [reading, completed] = await Promise.all([
   <section>
     <p class="kicker" style="margin-bottom:0.75rem">Completed ({completed.length})</p>
     {completed.length === 0 ? (
-      <p style="color:var(--faint);font-size:0.9rem">None yet.</p>
+      <p style="color:var(--muted-foreground);font-size:0.9rem">None yet.</p>
     ) : (
       <div style="background:var(--paper);border:1px solid var(--rule);border-radius:6px;overflow:hidden">
         {completed.map((m: any, i: number) => {
@@ -73,7 +73,7 @@ const [reading, completed] = await Promise.all([
             >
               <span style="flex:1;font-size:0.9rem;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{title}</span>
               {score > 0 && <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--primary);flex-shrink:0">★ {score}</span>}
-              {!score && mean && <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--faint);flex-shrink:0">{Number(mean).toFixed(1)}</span>}
+              {!score && mean && <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground);flex-shrink:0">{Number(mean).toFixed(1)}</span>}
             </a>
           )
         })}

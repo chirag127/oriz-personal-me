@@ -1,6 +1,6 @@
-# oriz.in/me — Chirag Singhal
+# chirag127.com — Chirag Singhal
 
-Full-text export of oriz.in/me for LLM ingestion. This is the complete content of the site as clean markdown. Live at https://oriz.in/me. Source at https://github.com/chirag127/oriz-me (MIT).
+Full-text export of chirag127.com for LLM ingestion. This is the complete content of the site as clean markdown. Live at https://chirag127.com. Source at https://github.com/chirag127/oriz-me (MIT).
 
 ## What this site is
 
@@ -99,7 +99,7 @@ A: Yes. Code is MIT. Prose is CC-BY-4.0. Attribution appreciated.
 
 ## Meta
 
-- Live app: https://oriz.in/me
+- Live app: https://chirag127.com
 - Info / about page: https://chirag127.github.io/oriz-me/
 - Source: https://github.com/chirag127/oriz-me
 - License: code MIT, prose CC-BY-4.0

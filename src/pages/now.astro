@@ -128,7 +128,7 @@ const updatedDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'l
             <div class="coding-key">TOP PROJECT · {topProjHours}</div>
           </div>
         </div>
-        <a href="/me/wakatime" class="now-link">→ full coding activity</a>
+        <a href="/wakatime" class="now-link">→ full coding activity</a>
       </div>
     </section>
 
@@ -169,7 +169,7 @@ const updatedDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'l
           <span class="media-chip">{moviesTotal} movies</span>
           <span class="media-chip">{epTotal.toLocaleString()} episodes</span>
         </div>
-        <a href="/me/library/movies/" class="now-link">→ full watch history</a>
+        <a href="/library/movies/" class="now-link">→ full watch history</a>
       </div>
     </section>
 
@@ -201,7 +201,7 @@ const updatedDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'l
           <span class="media-chip">{animeTotal} titles</span>
           <span class="media-chip">{animeHours}h watched</span>
         </div>
-        <a href="/me/library/anime/" class="now-link">→ anime list</a>
+        <a href="/library/anime/" class="now-link">→ anime list</a>
       </div>
     </section>
 
@@ -214,7 +214,7 @@ const updatedDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'l
           <span class="fit-unit">steps today · {todayDist} km</span>
         </div>
         <div class="fit-avg">avg {avgSteps.toLocaleString()} steps/day (30d)</div>
-        <a href="/me/health" class="now-link">→ fitness data</a>
+        <a href="/health" class="now-link">→ fitness data</a>
       </div>
     </section>
 
@@ -308,7 +308,7 @@ const updatedDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'l
     margin-top: 2px;
   }
   .music-info { flex: 1; min-width: 0; }
-  .music-track { font-weight: 600; font-size: 14px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .music-track { font-weight: 600; font-size: 14px; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .music-artist { font-size: 13px; color: var(--t-secondary); margin-top: 2px; }
   .music-album { font-size: 11px; color: var(--t-muted); margin-top: 2px; }
   .live-badge {
@@ -321,11 +321,11 @@ const updatedDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'l
   /* Coding */
   .coding-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   .coding-stat { display: flex; flex-direction: column; gap: 2px; }
-  .coding-value { font-size: 13px; font-weight: 600; color: #fff; word-break: break-word; }
+  .coding-value { font-size: 13px; font-weight: 600; color: var(--foreground); word-break: break-word; }
   .coding-key { font-size: 10px; color: var(--t-muted); letter-spacing: 0.05em; }
 
   /* Toggl */
-  .toggl-total { font-size: 22px; font-weight: 700; color: #fff; display: flex; align-items: baseline; gap: 6px; }
+  .toggl-total { font-size: 22px; font-weight: 700; color: var(--foreground); display: flex; align-items: baseline; gap: 6px; }
   .toggl-sub { font-size: 12px; font-weight: 400; color: var(--t-muted); }
   .toggl-projects { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag {
@@ -337,26 +337,26 @@ const updatedDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'l
   /* Media */
   .media-item { display: flex; align-items: flex-start; gap: 10px; }
   .media-icon { font-size: 18px; color: var(--primary); flex-shrink: 0; margin-top: 1px; }
-  .media-title { font-size: 13px; font-weight: 600; color: #fff; }
+  .media-title { font-size: 13px; font-weight: 600; color: var(--foreground); }
   .media-year { font-weight: 400; color: var(--t-muted); }
   .media-meta { font-size: 11px; color: var(--t-muted); margin-top: 2px; }
   .media-stats { display: flex; gap: 6px; flex-wrap: wrap; }
   .media-chip {
     font-size: 11px; padding: 2px 8px;
     background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2);
-    border-radius: 100px; color: #818cf8;
+    border-radius: 100px; color: var(--primary);
   }
   .anime-thumb { width: 36px; height: 52px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
 
   /* Fitness */
   .fit-today { display: flex; align-items: baseline; gap: 8px; }
-  .fit-steps { font-size: 28px; font-weight: 700; color: #fff; }
+  .fit-steps { font-size: 28px; font-weight: 700; color: var(--foreground); }
   .fit-unit { font-size: 12px; color: var(--t-muted); }
   .fit-avg { font-size: 12px; color: var(--t-tertiary); }
 
   /* Habitica */
   .hab-level { display: flex; align-items: center; gap: 8px; }
-  .hab-lv { font-size: 20px; font-weight: 700; color: #fff; }
+  .hab-lv { font-size: 20px; font-weight: 700; color: var(--foreground); }
   .hab-class { font-size: 12px; color: var(--t-muted); }
   .hab-hp-bar {
     height: 6px; background: var(--overlay);
@@ -364,12 +364,12 @@ const updatedDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'l
   }
   .hab-hp-fill { height: 100%; background: #4ade80; border-radius: 3px; transition: width 0.5s; }
   .hab-meta { font-size: 11px; color: var(--t-muted); }
-  .hab-streak { color: #f59e0b; }
+  .hab-streak { color: var(--primary); }
 
   /* Books */
   .now-book { flex-direction: row; align-items: flex-start; gap: 12px; }
   .book-icon { font-size: 22px; color: var(--primary); flex-shrink: 0; margin-top: 2px; }
-  .book-title { font-size: 14px; font-weight: 600; color: #fff; }
+  .book-title { font-size: 14px; font-weight: 600; color: var(--foreground); }
   .book-author { font-size: 12px; color: var(--t-muted); margin-top: 3px; }
 
   /* Empty state */
@@ -377,7 +377,7 @@ const updatedDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'l
   .empty-icon { font-size: 18px; }
 
   /* Link */
-  .now-link { font-size: 11px; color: #818cf8; text-decoration: none; margin-top: auto; }
+  .now-link { font-size: 11px; color: var(--primary); text-decoration: none; margin-top: auto; }
   .now-link:hover { color: #a5b4fc; }
 
   /* Footer */

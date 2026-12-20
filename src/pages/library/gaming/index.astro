@@ -39,7 +39,7 @@ const LANG_COLORS: Record<string, string> = {
       <div class="kicker" style="margin-bottom:0.5rem">MY GAMES</div>
       <div class="empty-state">
         <p>No games tracked yet — add entries to <code>public/data/games-manual.json</code>.</p>
-        <p style="font-size:0.75rem;margin-top:0.5rem;color:var(--faint)">
+        <p style="font-size:0.75rem;margin-top:0.5rem;color:var(--muted-foreground)">
           Format: <code>{"{"}"title","platform","status","rating","year_played","cover_url"{"}"}</code>
         </p>
       </div>
@@ -145,7 +145,7 @@ const LANG_COLORS: Record<string, string> = {
         </div>
       )}
 
-      <a href="/me/wakatime" class="more-link">Full coding activity →</a>
+      <a href="/wakatime" class="more-link">Full coding activity →</a>
     </div>
   )}
 </Layout>
@@ -156,39 +156,39 @@ const LANG_COLORS: Record<string, string> = {
   .card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 1.25rem; }
   .stats-row { display: flex; align-items: center; gap: 1.5rem; }
   .stat { display: flex; flex-direction: column; gap: 2px; }
-  .stat-number { font-family: var(--font-display, Outfit); font-size: 1.25rem; font-weight: 700; color: #818cf8; line-height: 1; }
-  .stat-lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted, #71717a); }
+  .stat-number { font-family: var(--font-display, Outfit); font-size: 1.25rem; font-weight: 700; color: var(--primary); line-height: 1; }
+  .stat-lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
   .divider { width: 1px; height: 2rem; background: rgba(255,255,255,0.08); }
-  .section-label { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; color: var(--faint, #52525b); margin-bottom: 0.5rem; }
+  .section-label { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; color: var(--muted-foreground); margin-bottom: 0.5rem; }
   .lang-bars { display: flex; flex-direction: column; gap: 6px; }
   .lang-row { display: flex; align-items: center; gap: 0.5rem; }
-  .lang-name { font-size: 0.75rem; color: var(--fg, #fff); width: 7rem; flex-shrink: 0; }
+  .lang-name { font-size: 0.75rem; color: var(--foreground); width: 7rem; flex-shrink: 0; }
   .bar-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 3px; transition: width 300ms; }
-  .lang-pct { font-size: 0.7rem; font-family: var(--font-mono, monospace); color: var(--muted, #71717a); width: 3rem; text-align: right; }
+  .lang-pct { font-size: 0.7rem; font-family: var(--font-mono, monospace); color: var(--muted-foreground); width: 3rem; text-align: right; }
   .project-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
   .project-row { display: flex; align-items: center; gap: 0.75rem; padding: 4px 0; }
-  .rank { font-family: var(--font-mono, monospace); font-size: 0.7rem; color: var(--faint, #52525b); width: 1.25rem; text-align: right; flex-shrink: 0; }
-  .project-name { flex: 1; font-size: 0.8125rem; color: var(--fg, #fff); }
-  .project-time { font-size: 0.75rem; color: var(--muted, #71717a); font-family: var(--font-mono, monospace); }
-  .more-link { display: inline-block; margin-top: 1rem; font-size: 0.8rem; color: var(--muted, #71717a); text-decoration: none; }
-  .more-link:hover { color: #fff; }
+  .rank { font-family: var(--font-mono, monospace); font-size: 0.7rem; color: var(--muted-foreground); width: 1.25rem; text-align: right; flex-shrink: 0; }
+  .project-name { flex: 1; font-size: 0.8125rem; color: var(--foreground); }
+  .project-time { font-size: 0.75rem; color: var(--muted-foreground); font-family: var(--font-mono, monospace); }
+  .more-link { display: inline-block; margin-top: 1rem; font-size: 0.8rem; color: var(--muted-foreground); text-decoration: none; }
+  .more-link:hover { color: var(--foreground); }
   .subject-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
   .subject-row { display: flex; align-items: center; gap: 0.75rem; padding: 6px 8px; border-radius: 5px; }
   .subject-row:hover { background: rgba(255,255,255,0.03); }
   .cover { width: 32px; height: 46px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
   .subject-info { flex: 1; min-width: 0; }
-  .subject-name { display: block; font-size: 0.8125rem; color: var(--fg, #fff); }
-  .subject-sub { display: block; font-size: 0.72rem; color: var(--muted, #71717a); }
-  .subject-meta { font-size: 0.75rem; color: var(--muted, #71717a); font-family: var(--font-mono, monospace); }
-  .empty-state { padding: 1rem; font-size: 0.875rem; color: var(--muted, #71717a); }
+  .subject-name { display: block; font-size: 0.8125rem; color: var(--foreground); }
+  .subject-sub { display: block; font-size: 0.72rem; color: var(--muted-foreground); }
+  .subject-meta { font-size: 0.75rem; color: var(--muted-foreground); font-family: var(--font-mono, monospace); }
+  .empty-state { padding: 1rem; font-size: 0.875rem; color: var(--muted-foreground); }
   /* IGDB trending grid */
   .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.75rem; }
   .game-card { display: flex; flex-direction: column; gap: 4px; }
   .game-cover { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; background: rgba(255,255,255,0.04); }
   .game-cover-placeholder { width: 100%; aspect-ratio: 3/4; background: rgba(255,255,255,0.04); border-radius: 4px; }
   .game-info { display: flex; flex-direction: column; gap: 2px; }
-  .game-title { font-size: 0.75rem; color: var(--fg, #fff); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .game-meta { font-size: 0.68rem; color: var(--muted, #71717a); font-family: var(--font-mono, monospace); }
-  .game-genre { font-size: 0.65rem; color: var(--faint, #52525b); }
+  .game-title { font-size: 0.75rem; color: var(--foreground); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .game-meta { font-size: 0.68rem; color: var(--muted-foreground); font-family: var(--font-mono, monospace); }
+  .game-genre { font-size: 0.65rem; color: var(--muted-foreground); }
 </style>

@@ -75,7 +75,7 @@ const typeColor: Record<string, string> = {
     <div class="feed">
       {feed.map(f => (
         <div class="feed-row">
-          <span class="type-badge" style={`color:${typeColor[f.type] ?? 'var(--muted-foreground)'}`}>{f.typeLabel}</span>
+          <span class="type-badge" style="color:var(--foreground)">{f.typeLabel}</span>
           <span class="type-label" style={`color:${typeColor[f.type] ?? 'var(--muted-foreground)'}`}>{f.type}</span>
           <div class="feed-info">
             <span class="feed-title">{f.title}</span>
@@ -97,8 +97,8 @@ const typeColor: Record<string, string> = {
   .type-badge { font-size: 0.875rem; flex-shrink: 0; width: 1rem; text-align: center; }
   .type-label { font-size: 0.6rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0; width: 2.75rem; }
   .feed-info { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 0.5rem; overflow: hidden; }
-  .feed-title { font-size: 0.8125rem; color: var(--fg, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; }
-  .feed-sub { font-size: 0.72rem; color: var(--muted, #71717a); white-space: nowrap; flex-shrink: 0; }
-  .feed-time { font-size: 0.68rem; color: var(--faint, #52525b); font-family: var(--font-mono, monospace); white-space: nowrap; flex-shrink: 0; }
-  .muted { color: var(--muted, #71717a); font-size: 0.85rem; }
+  .feed-title { font-size: 0.8125rem; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; }
+  .feed-sub { font-size: 0.72rem; color: var(--muted-foreground); white-space: nowrap; flex-shrink: 0; }
+  .feed-time { font-size: 0.68rem; color: var(--muted-foreground); font-family: var(--font-mono, monospace); white-space: nowrap; flex-shrink: 0; }
+  .muted { color: var(--muted-foreground); font-size: 0.85rem; }
 </style>

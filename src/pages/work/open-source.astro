@@ -83,7 +83,7 @@ const totalNpmDownloads = npmPackages.reduce((s: number, p: any) => s + (p.downl
           <div class="repo-top">
             <span class="repo-name">{repo.name}</span>
             {repo.language && (
-              <span class="lang-badge" style={`background:${langColor(repo.language)}20;color:${langColor(repo.language)};border-color:${langColor(repo.language)}40`}>
+              <span class="lang-badge" style={`background:${langColor(repo.language)}20;color:var(--foreground);border-color:${langColor(repo.language)}40`}>
                 {repo.language}
               </span>
             )}

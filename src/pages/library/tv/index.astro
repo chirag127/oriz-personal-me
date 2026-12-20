@@ -82,23 +82,23 @@ const shows = [...unique.values()]
   .page-header h1 { font-size: 1.5rem; margin: 0.25rem 0; }
   .stats-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
   .stat { display: flex; flex-direction: column; gap: 2px; }
-  .val { font-family: var(--font-display, Outfit); font-size: 1.5rem; font-weight: 700; color: #818cf8; line-height: 1; }
-  .lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted, #71717a); }
+  .val { font-family: var(--font-display, Outfit); font-size: 1.5rem; font-weight: 700; color: var(--primary); line-height: 1; }
+  .lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
   .divider { width: 1px; height: 2rem; background: rgba(255,255,255,0.08); }
   .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
   .poster-card { display: flex; flex-direction: column; gap: 4px; }
   .poster-img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 5px; background: rgba(255,255,255,0.04); }
   .poster-placeholder { width: 100%; aspect-ratio: 2/3; background: rgba(255,255,255,0.04); border-radius: 5px; }
-  .poster-title { font-size: 0.72rem; color: var(--fg, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .poster-year { font-size: 0.65rem; color: var(--muted, #71717a); }
+  .poster-title { font-size: 0.72rem; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .poster-year { font-size: 0.65rem; color: var(--muted-foreground); }
   .subject-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
   .subject-row { display: flex; align-items: center; gap: 0.75rem; padding: 5px 8px; border-radius: 5px; }
   .subject-row:hover { background: rgba(255,255,255,0.03); }
-  .rank { font-family: var(--font-mono, monospace); font-size: 0.7rem; color: var(--faint, #52525b); width: 1.75rem; text-align: right; flex-shrink: 0; }
+  .rank { font-family: var(--font-mono, monospace); font-size: 0.7rem; color: var(--muted-foreground); width: 1.75rem; text-align: right; flex-shrink: 0; }
   .subject-info { flex: 1; min-width: 0; }
-  .subject-name { display: block; font-size: 0.8125rem; color: var(--fg, #fff); }
-  .subject-sub { display: block; font-size: 0.72rem; color: var(--muted, #71717a); }
-  .subject-meta { font-size: 0.75rem; color: var(--muted, #71717a); font-family: var(--font-mono, monospace); }
-  .empty-state { padding: 2rem; background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.06); border-radius: 8px; font-size: 0.875rem; color: var(--muted, #71717a); }
-  .muted { color: var(--muted, #71717a); font-size: 0.85rem; }
+  .subject-name { display: block; font-size: 0.8125rem; color: var(--foreground); }
+  .subject-sub { display: block; font-size: 0.72rem; color: var(--muted-foreground); }
+  .subject-meta { font-size: 0.75rem; color: var(--muted-foreground); font-family: var(--font-mono, monospace); }
+  .empty-state { padding: 2rem; background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.06); border-radius: 8px; font-size: 0.875rem; color: var(--muted-foreground); }
+  .muted { color: var(--muted-foreground); font-size: 0.85rem; }
 </style>

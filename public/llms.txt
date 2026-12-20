@@ -1,54 +1,54 @@
-# oriz.in/me — Chirag Singhal
+# chirag127.com — Chirag Singhal
 
 > Personal OS for Chirag Singhal, a backend and AI systems engineer. A public, static dashboard that instruments a working life: portfolio and open source, a media library (music, film, TV, anime, manga, books), live coding activity, and personal stats. No backend, no login, fully public and free.
 
-Client-only Astro + React islands. Data pulled from ~30 APIs at build time into static JSON. PWA-installable. Live at https://oriz.in/me.
+Client-only Astro + React islands. Data pulled from ~30 APIs at build time into static JSON. PWA-installable. Live at https://chirag127.com.
 
 ## Work
-- [Career](https://oriz.in/me/work/career): experience and roles, backend + AI systems engineering.
-- [Projects](https://oriz.in/me/work/projects): shipped products and side projects.
-- [Skills](https://oriz.in/me/work/skills): languages, frameworks, tooling.
-- [Education](https://oriz.in/me/work/education): degrees and coursework.
-- [Certifications](https://oriz.in/me/work/certifications): professional certifications.
-- [Open Source](https://oriz.in/me/work/open-source): public GitHub repositories and contributions.
-- [Writing](https://oriz.in/me/work/blog): blog posts and long-form writing.
+- [Career](https://chirag127.com/work/career): experience and roles, backend + AI systems engineering.
+- [Projects](https://chirag127.com/work/projects): shipped products and side projects.
+- [Skills](https://chirag127.com/work/skills): languages, frameworks, tooling.
+- [Education](https://chirag127.com/work/education): degrees and coursework.
+- [Certifications](https://chirag127.com/work/certifications): professional certifications.
+- [Open Source](https://chirag127.com/work/open-source): public GitHub repositories and contributions.
+- [Writing](https://chirag127.com/writing/): blog posts and long-form writing.
 
 ## Library
-- [Music](https://oriz.in/me/library/music/): Last.fm scrobbles, top artists, top tracks, listening stats.
-- [Movies](https://oriz.in/me/library/movies/): films watched and watchlist, via Trakt/TMDB.
-- [TV Shows](https://oriz.in/me/library/tv/): shows watching and completed.
-- [Anime](https://oriz.in/me/library/anime/): anime completed and plan-to-watch.
-- [Manga](https://oriz.in/me/library/manga/): manga completed and plan-to-read.
-- [Books](https://oriz.in/me/library/books/): read, reading, and want-to-read shelves.
-- [Gaming](https://oriz.in/me/library/gaming/): games played.
-- [Videos](https://oriz.in/me/library/videos/): saved and watched videos.
-- [Podcasts](https://oriz.in/me/library/podcasts/): podcast subscriptions.
-- [Discover](https://oriz.in/me/library/discover/): recommendations across media.
-- [Activity](https://oriz.in/me/library/activity/): recent media activity feed.
+- [Music](https://chirag127.com/library/music/): Last.fm scrobbles, top artists, top tracks, listening stats.
+- [Movies](https://chirag127.com/library/movies/): films watched and watchlist, via Trakt/TMDB.
+- [TV Shows](https://chirag127.com/library/tv/): shows watching and completed.
+- [Anime](https://chirag127.com/library/anime/): anime completed and plan-to-watch.
+- [Manga](https://chirag127.com/library/manga/): manga completed and plan-to-read.
+- [Books](https://chirag127.com/library/books/): read, reading, and want-to-read shelves.
+- [Gaming](https://chirag127.com/library/gaming/): games played.
+- [Videos](https://chirag127.com/library/videos/): saved and watched videos.
+- [Podcasts](https://chirag127.com/library/podcasts/): podcast subscriptions.
+- [Discover](https://chirag127.com/library/discover/): recommendations across media.
+- [Activity](https://chirag127.com/library/activity/): recent media activity feed.
 
 ## Me
-- [About](https://oriz.in/me/me): who Chirag is.
-- [Now](https://oriz.in/me/me/now): what he is focused on right now.
-- [Story](https://oriz.in/me/me/story): background and journey.
-- [Timeline](https://oriz.in/me/me/timeline): key milestones.
-- [Values](https://oriz.in/me/me/values): principles he works by.
-- [Goals](https://oriz.in/me/me/goals): current goals.
-- [Gear](https://oriz.in/me/me/gear): hardware and tools he uses.
-- [Philosophy](https://oriz.in/me/me/philosophy): engineering and life philosophy.
-- [Coding Activity](https://oriz.in/me/me/wakatime): WakaTime coding time and languages.
-- [Productivity](https://oriz.in/me/me/productivity): productivity metrics.
-- [Dashboard](https://oriz.in/me/me/stats): aggregate life-stats dashboard.
-- [Journal](https://oriz.in/me/me/journal): journal entries.
-- [Health](https://oriz.in/me/me/health): health and fitness stats.
-- [Digital Twin](https://oriz.in/me/me/twin): AI chat trained on Chirag's context.
-- [FAQ](https://oriz.in/me/me/faq): frequently asked questions.
+- [About](https://chirag127.com/profile/): who Chirag is.
+- [Now](https://chirag127.com/now/): what he is focused on right now.
+- [Story](https://chirag127.com/story/): background and journey.
+- [Timeline](https://chirag127.com/timeline/): key milestones.
+- [Values](https://chirag127.com/values/): principles he works by.
+- [Goals](https://chirag127.com/goals/): current goals.
+- [Gear](https://chirag127.com/gear/): hardware and tools he uses.
+- [Philosophy](https://chirag127.com/philosophy/): engineering and life philosophy.
+- [Coding Activity](https://chirag127.com/wakatime/): WakaTime coding time and languages.
+- [Productivity](https://chirag127.com/productivity/): productivity metrics.
+- [Dashboard](https://chirag127.com/stats/): aggregate life-stats dashboard.
+- [Journal](https://chirag127.com/journal/): journal entries.
+- [Health](https://chirag127.com/health/): health and fitness stats.
+- [Digital Twin](https://chirag127.com/twin/): AI chat trained on Chirag's context.
+- [FAQ](https://chirag127.com/faq/): frequently asked questions.
 
 ## Connect
-- [Links](https://oriz.in/me/connect): social and contact links.
-- [Contact](https://oriz.in/me/connect/contact): how to reach Chirag.
-- [Sign in](https://oriz.in/me/sign-in): optional oriz SSO — public content needs no account.
+- [Links](https://chirag127.com/connect): social and contact links.
+- [Contact](https://chirag127.com/connect/contact): how to reach Chirag.
+- [Sign in](https://chirag127.com/sign-in): optional oriz SSO — public content needs no account.
 
 ## About this project
 - [Info page](https://chirag127.github.io/oriz-me/): what this site is and how it is built.
 - [Source](https://github.com/chirag127/oriz-me): repository, MIT licensed.
-- [Full text for LLMs](https://oriz.in/me/llms-full.txt): complete site content as markdown.
+- [Full text for LLMs](https://chirag127.com/llms-full.txt): complete site content as markdown.

@@ -5,11 +5,11 @@ import { firebaseConfig, userDoc } from '~/lib/auth'
 
 const KEY = 'oriz-me:pins'
 const PAGES = [
-  { href: '/me/work/projects/', label: 'Projects' },
-  { href: '/me/wakatime/', label: 'Coding activity' },
-  { href: '/me/library/music/', label: 'Music' },
-  { href: '/me/now/', label: 'Now' },
-  { href: '/me/work/open-source/', label: 'Open source' },
+  { href: '/work/projects/', label: 'Projects' },
+  { href: '/wakatime/', label: 'Coding activity' },
+  { href: '/library/music/', label: 'Music' },
+  { href: '/now/', label: 'Now' },
+  { href: '/work/open-source/', label: 'Open source' },
 ]
 
 const readLocal = (): string[] => {
@@ -62,7 +62,7 @@ function Panel() {
         </label>
       ))}
       <p className="text-xs text-muted-foreground">
-        {note} {!uid && <a className="underline underline-offset-4" href="/me/sign-in/">Sign in to sync</a>}
+        {note} {!uid && <a className="underline underline-offset-4" href="/sign-in/">Sign in to sync</a>}
       </p>
     </div>
   )

@@ -85,7 +85,7 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
   <div class="bento-row-4 animate-in">
 
     <!-- WakaTime hours/week -->
-    <a href="/me/wakatime" class="card bento-tile bento-coding">
+    <a href="/wakatime" class="card bento-tile bento-coding">
       <div class="tile-top">
         <span class="tile-icon" aria-hidden="true">⌨</span>
         <span class="tile-label">CODING THIS WEEK</span>
@@ -95,7 +95,7 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
     </a>
 
     <!-- Last.fm scrobbles -->
-    <a href="/me/library/music/" class="card bento-tile bento-music">
+    <a href="/library/music/" class="card bento-tile bento-music">
       <div class="tile-top">
         <span class="tile-icon" aria-hidden="true">♪</span>
         <span class="tile-label">MUSIC SCROBBLES</span>
@@ -105,7 +105,7 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
     </a>
 
     <!-- GitHub repos -->
-    <a href="/me/work/open-source" class="card bento-tile bento-coding">
+    <a href="/work/open-source" class="card bento-tile bento-coding">
       <div class="tile-top">
         <span class="tile-icon" aria-hidden="true">◧</span>
         <span class="tile-label">GITHUB REPOS</span>
@@ -115,7 +115,7 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
     </a>
 
     <!-- Movies watched -->
-    <a href="/me/library/movies/" class="card bento-tile bento-social">
+    <a href="/library/movies/" class="card bento-tile bento-social">
       <div class="tile-top">
         <span class="tile-icon" aria-hidden="true">▶</span>
         <span class="tile-label">MOVIES WATCHED</span>
@@ -130,7 +130,7 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
   <div class="bento-row-3 animate-in">
 
     <!-- Habitica level + class -->
-    <a href="/me/productivity" class="card bento-tile bento-health">
+    <a href="/productivity" class="card bento-tile bento-health">
       <div class="tile-top">
         <span class="tile-icon" aria-hidden="true">{habiticaIcon}</span>
         <span class="tile-label">HABITICA</span>
@@ -140,7 +140,7 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
     </a>
 
     <!-- Steps today -->
-    <a href="/me/health" class="card bento-tile bento-health">
+    <a href="/health" class="card bento-tile bento-health">
       <div class="tile-top">
         <span class="tile-icon" aria-hidden="true">⊛</span>
         <span class="tile-label">STEPS TODAY</span>
@@ -150,7 +150,7 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
     </a>
 
     <!-- Toggl time -->
-    <a href="/me/productivity" class="card bento-tile bento-social">
+    <a href="/productivity" class="card bento-tile bento-social">
       <div class="tile-top">
         <span class="tile-icon" aria-hidden="true">◷</span>
         <span class="tile-label">TOGGL TRACKED</span>
@@ -365,10 +365,10 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
     margin-top: 0.3rem;
   }
 
-  .stat-number.coding  { color: var(--c-coding);  }
-  .stat-number.music   { color: var(--c-music);   }
-  .stat-number.health  { color: var(--c-health);  }
-  .stat-number.social  { color: var(--c-social);  }
+  .stat-number.coding { color: var(--foreground); }
+  .stat-number.music { color: var(--foreground); }
+  .stat-number.health { color: var(--foreground); }
+  .stat-number.social { color: var(--foreground); }
 
   .stat-label {
     font-family: var(--font-mono);

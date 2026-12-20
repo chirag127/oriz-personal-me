@@ -25,7 +25,7 @@ function timeAgo(utc: number): string {
 const totalKarma = profile?.total_karma ?? ((profile?.link_karma ?? 0) + (profile?.comment_karma ?? 0))
 ---
 
-<Layout title="Reddit" active="/me/reddit">
+<Layout title="Reddit" active="/reddit">
   <div class="page-header">
     <div class="kicker">ME · REDDIT</div>
     <h1>Reddit</h1>
@@ -172,7 +172,7 @@ const totalKarma = profile?.total_karma ?? ((profile?.link_karma ?? 0) + (profil
     text-decoration: none;
     line-height: 1.45;
   }
-  .post-title:hover { color: #f59e0b; }
+  .post-title:hover { color: var(--primary); }
 
   .post-stats { display: flex; gap: 14px; }
   .post-stat { font-size: 12px; color: var(--t-muted); }

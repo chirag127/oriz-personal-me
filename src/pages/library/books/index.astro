@@ -59,8 +59,8 @@ if (!reading.length) {
   )}
 
   <nav class="sub-nav">
-    <a href="/me/library/books/read/">Read ({read.length}) →</a>
-    <a href="/me/library/books/want-to-read/">Want to Read ({wantToRead.length}) →</a>
+    <a href="/library/books/read/">Read ({read.length}) →</a>
+    <a href="/library/books/want-to-read/">Want to Read ({wantToRead.length}) →</a>
   </nav>
 </Layout>
 
@@ -69,16 +69,16 @@ if (!reading.length) {
   .page-header h1 { font-size: 1.5rem; margin: 0.25rem 0; }
   .stats-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
   .stat { display: flex; flex-direction: column; gap: 2px; }
-  .val { font-family: var(--font-display, Outfit); font-size: 1.5rem; font-weight: 700; color: #818cf8; line-height: 1; }
-  .lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted, #71717a); }
+  .val { font-family: var(--font-display, Outfit); font-size: 1.5rem; font-weight: 700; color: var(--primary); line-height: 1; }
+  .lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
   .divider { width: 1px; height: 2rem; background: rgba(255,255,255,0.08); }
   .book-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 6px; text-decoration: none; transition: background 120ms; }
   .book-row:hover { background: rgba(255,255,255,0.04); }
   .book-cover { width: 36px; height: 54px; border-radius: 3px; object-fit: cover; flex-shrink: 0; }
-  .book-title { font-size: 0.875rem; color: var(--fg, #fff); }
-  .book-author { font-size: 0.75rem; color: var(--muted, #71717a); margin-top: 1px; }
+  .book-title { font-size: 0.875rem; color: var(--foreground); }
+  .book-author { font-size: 0.75rem; color: var(--muted-foreground); margin-top: 1px; }
   .sub-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .sub-nav a { font-size: 0.8rem; color: var(--muted, #71717a); text-decoration: none; }
-  .sub-nav a:hover { color: #fff; }
-  .muted { color: var(--muted, #71717a); font-size: 0.85rem; }
+  .sub-nav a { font-size: 0.8rem; color: var(--muted-foreground); text-decoration: none; }
+  .sub-nav a:hover { color: var(--foreground); }
+  .muted { color: var(--muted-foreground); font-size: 0.85rem; }
 </style>

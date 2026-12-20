@@ -1,5 +1,5 @@
 ---
-// oriz.in/me layout: the oriz-kit shell (shadcn/ui, Tailwind v4, Light/Dark/System theme with a
+// chirag127.com layout: the oriz-kit shell (shadcn/ui, Tailwind v4, Light/Dark/System theme with a
 // no-flash head script), a grouped sidebar on desktop, a page list on phones, consent-gated analytics.
 import '../styles/global.css'
 import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro'
@@ -17,7 +17,7 @@ interface Props {
   description?: string
   /** Kept for older pages; the sidebar marks the current page from the URL. */
   active?: string
-  /** Kept for older pages; sign-in now lives on /me/sign-in/. */
+  /** Kept for older pages; sign-in now lives on /sign-in/. */
   showAuth?: boolean
   noindex?: boolean
 }
@@ -36,9 +36,8 @@ const person = {
   sameAs: [GITHUB_URL, LINKEDIN_URL],
 }
 const footerMore = [
-  { label: 'Oriz home', href: 'https://oriz.in/' },
-  { label: 'Privacy', href: '/legal/privacy/' },
-  { label: 'Terms', href: '/legal/terms/' },
+  { label: 'Privacy', href: 'https://oriz.in/legal/privacy/' },
+  { label: 'Terms', href: 'https://oriz.in/legal/terms/' },
   { label: 'Source', href: 'https://github.com/chirag127/oriz-personal-me' },
 ]
 ---
@@ -47,29 +46,29 @@ const footerMore = [
   title={fullTitle}
   description={description}
   siteName="Oriz"
-  siteUrl="https://oriz.in"
+  siteUrl="https://chirag127.com"
   jsonLd={[person]}
   noindex={noindex}
-  ogImage="/me/og.png"
+  ogImage="/og.png"
 >
   <Fragment slot="head">
-    <link rel="icon" href="/me/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/me/icons/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/me/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/me/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
   </Fragment>
 
-  <Header slot="header" name="Oriz Me" homeHref="/me/" section="Me" nav={TOP_NAV} navLabel="Sections" allLabel="Home" />
+  <Header slot="header" name="Oriz Me" homeHref="/" section="Me" nav={TOP_NAV} navLabel="Sections" allLabel="Home" />
 
   <MeNav slot="sidebar" />
 
-  <div class="mx-auto w-full max-w-5xl">
-    <details class="mb-6 rounded-lg border md:hidden">
+  <div class="mx-auto w-full max-w-5xl pb-24">
+    <details class="no-print mb-6 rounded-lg border md:hidden">
       <summary class="cursor-pointer list-none px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">Browse all pages</summary>
       <MeNav mobile />
     </details>
     <slot />
-    {SITE.hireMe && <HireMe compact={path.startsWith('/me/sign-in') || path.startsWith('/me/resume')} />}
+    {SITE.hireMe && <HireMe compact={path.startsWith('/sign-in') || path.startsWith('/resume')} />}
   </div>
 
   <Footer
@@ -87,7 +86,7 @@ const footerMore = [
     <Privacy client:only="react" />
     <script is:inline>
       if ('serviceWorker' in navigator && !['localhost', '127.0.0.1', '::1'].includes(location.hostname)) {
-        window.addEventListener('load', () => navigator.serviceWorker.register('/me/sw.js', { scope: '/me/' }).catch(() => {}))
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}))
       }
     </script>
   </Fragment>

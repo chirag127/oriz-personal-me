@@ -26,7 +26,7 @@ function fmtDate(iso: string): string {
 const hasData = gmailProfile || calEvents.length > 0 || ytSubs.length > 0
 ---
 
-<Layout title="Google Activity" active="/me/google">
+<Layout title="Google Activity" active="/google">
   <div class="page-header">
     <div class="kicker">ME · GOOGLE</div>
     <h1>Google Activity</h1>
@@ -152,7 +152,7 @@ const hasData = gmailProfile || calEvents.length > 0 || ytSubs.length > 0
   .unread-badge {
     font-size: 11px; font-weight: 600;
     background: rgba(234, 67, 53, 0.12);
-    color: #ea4335;
+    color: var(--primary);
     border: 1px solid rgba(234, 67, 53, 0.25);
     border-radius: 4px;
     padding: 2px 8px;

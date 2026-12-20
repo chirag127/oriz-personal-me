@@ -29,7 +29,7 @@ const hoursWatched: number = Math.round(minutesWatched / 60)
   <p class="kicker" style="margin-bottom:0.75rem">Recent Movies</p>
 
   {movies.length === 0 ? (
-    <p style="color:var(--faint);font-size:0.9rem">No movie data. Set <code>TRAKT_CLIENT_ID</code> to load.</p>
+    <p style="color:var(--muted-foreground);font-size:0.9rem">No movie data. Set <code>TRAKT_CLIENT_ID</code> to load.</p>
   ) : (
     <div style="background:var(--paper);border:1px solid var(--rule);border-radius:6px;overflow:hidden">
       {movies.map((entry: any, i: number) => {
@@ -40,7 +40,7 @@ const hoursWatched: number = Math.round(minutesWatched / 60)
         return (
           <div style={`display:flex;align-items:baseline;gap:1rem;padding:0.65rem 1rem;${i > 0 ? 'border-top:1px solid var(--rule)' : ''}`}>
             <span style="flex:1;font-size:0.9rem;color:var(--fg)">{title}</span>
-            {year && <span style="font-family:var(--font-ui);font-size:0.75rem;color:var(--faint);flex-shrink:0">{year}</span>}
+            {year && <span style="font-family:var(--font-ui);font-size:0.75rem;color:var(--muted-foreground);flex-shrink:0">{year}</span>}
           </div>
         )
       })}

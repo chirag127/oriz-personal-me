@@ -46,7 +46,7 @@ const [currentlyReading, read] = await Promise.all([
   <section>
     <p class="kicker" style="margin-bottom:0.75rem">Read</p>
     {read.length === 0 ? (
-      <p style="color:var(--faint);font-size:0.9rem">No books logged. Connect Goodreads to load.</p>
+      <p style="color:var(--muted-foreground);font-size:0.9rem">No books logged. Connect Goodreads to load.</p>
     ) : (
       <div style="background:var(--paper);border:1px solid var(--rule);border-radius:6px;overflow:hidden">
         {read.map((book: any, i: number) => (

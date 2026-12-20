@@ -24,6 +24,29 @@ const topLang    = wakaStats.languages?.[0]?.name ?? null
 const lastMovie  = recentMovies?.[0] ?? null
 const hasLiveData = Boolean(lbNow?.track || (lastMovie?._tmdb?.poster_path) || topLang)
 const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
+
+// Hero strip: real facts from the committed snapshots. Each line shows only when its feed has data.
+const repos      = read('github-repos.json', []) as any[]
+const lbAll      = read('lb-stats-all.json', { artists: [] })
+const npmPkgs    = read('npm-packages.json', []) as any[]
+const blogPosts  = read('blog-posts.json', []) as any[]
+const lastPush   = repos.filter((r) => !r.fork && !r.private && r.pushed_at).sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at))[0] ?? null
+const topArtist  = lbAll.artists?.[0] ?? null
+const npmMonthly = npmPkgs.reduce((n, p) => n + (Number(p?.downloads?.monthly) || 0), 0)
+const latestPost = blogPosts.find((p) => p?.title && /^https:\/\//.test(p.link ?? '')) ?? null
+const day = (iso: string) => {
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+}
+const heroFacts = [
+  lastPush && { k: 'last push', v: lastPush.name, sub: day(lastPush.pushed_at), href: lastPush.html_url },
+  npmPkgs.length > 0 && { k: 'npm', v: `${npmPkgs.length} packages`, sub: npmMonthly ? `${npmMonthly.toLocaleString('en-US')} downloads a month` : '', href: 'https://www.npmjs.com/~chirag127' },
+  topArtist && { k: 'most played', v: topArtist.artist_name, sub: `${Number(topArtist.listen_count).toLocaleString('en-US')} listens, all time`, href: '/library/music/' },
+  latestPost && { k: 'latest post', v: latestPost.title, sub: day(latestPost.date), href: latestPost.link },
+].filter(Boolean) as { k: string; v: string; sub: string; href: string }[]
+const hasWaka = Boolean(wakaStats.human_readable)
+const hasScrobbles = Number(lfmUser.playcount || 0) > 0
+const hasFilms = Number(traktStats.movies?.watched || 0) > 0
 ---
 
 <Layout title="Chirag Singhal — Backend & Applied AI Engineer" description="Chirag Singhal, software engineer — SAP CPQ / Lead-to-Cash at TCS, MCP servers, browser extensions, and the oriz.in family of free tools. Portfolio, open source, and live coding/media feeds. Free, no signup.">
@@ -31,22 +54,33 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
   <!-- HERO: the bench powers on. A trace draws across the phosphor screen. -->
   <section class="hero animate-in">
     <div class="signal-strip hero-strip">
+      {heroFacts.length > 0 && (
+        <ul class="hero-facts" aria-label="Latest from the feeds">
+          {heroFacts.map((x) => (
+            <li class="hero-fact">
+              <span class="hf-k">{x.k}</span>
+              <a class="hf-v" href={x.href} {...(x.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{x.v}</a>
+              {x.sub && <span class="hf-sub">{x.sub}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
       <svg class="waveform" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">
         <path class="trace" fill="none" stroke="currentColor" stroke-width="2"
-          d="M0,60 L120,60 L150,60 L165,20 L180,100 L195,40 L210,60 L340,60 L360,60 L375,35 L390,85 L405,60 L560,60 L580,60 L595,10 L610,110 L625,60 L800,60" />
+          d="M0,60 L120,60 L150,60 L165,20 L180,100 L195,40 L210,60 L340,60 L360,60 L375,35 L390,85 L405,60 L560,60 L580,60 L595,10 L610,110 L625,60 L700,60 L715,30 L730,90 L745,60 L800,60" />
       </svg>
     </div>
 
     <div class="hero-copy">
       <p class="hero-eyeball"><span class="glow-dot" aria-hidden="true"></span> {discordStatus === 'online' ? 'signal live' : 'trace armed'} · backend & applied-AI engineer</p>
-      <h1 class="text-hero">I build reliable systems<br />and open tools.</h1>
+      <h1 class="text-hero" style="text-wrap:balance">I build reliable systems and open tools.</h1>
       <p class="hero-lede">
         Chirag Singhal. Software engineer at TCS on SAP's CPQ / Lead-to-Cash platform, and an open-source builder —
         MCP servers, browser extensions, and the oriz.in family of free tools. This site is the readout: work, open source, and the feeds of a day.
       </p>
       <div class="hero-ctas">
-        <a href="/me/work/projects" class="btn-primary">Trace the work →</a>
-        <a href="/me/resume/chirag-singhal-resume.pdf" class="btn-ghost">Résumé</a>
+        <a href="/work/projects" class="btn-primary">Trace the work →</a>
+        <a href="/resume/chirag-singhal-resume.pdf" class="btn-ghost">Résumé</a>
       </div>
       <div class="hero-links">
         <a href="https://github.com/chirag127" target="_blank" rel="noopener" class="hero-link">github</a>
@@ -58,25 +92,37 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
 
   <!-- READOUT BANK: instrument gauges, not a stat strip -->
   <section class="section-block animate-in">
-    <div class="kicker">Channel readout</div>
+    <h2 class="kicker">Channel readout</h2>
     <div class="readout-bank">
-      <a href="/me/wakatime" class="readout">
-        <span class="rv">{wakaStats.human_readable}</span>
-        <span class="rl">coding · 7d</span>
-        {topLang && <span class="ru">{topLang}</span>}
-      </a>
-      <a href="/me/work/open-source" class="readout">
+      {hasWaka && (
+        <a href="/wakatime" class="readout">
+          <span class="rv">{wakaStats.human_readable}</span>
+          <span class="rl">coding · 7d</span>
+          {topLang && <span class="ru">{topLang}</span>}
+        </a>
+      )}
+      <a href="/work/open-source" class="readout">
         <span class="rv">{ghUser.public_repos}+</span>
         <span class="rl">github repos</span>
       </a>
-      <a href="/me/library/music/stats" class="readout">
-        <span class="rv">{scrobbles}</span>
-        <span class="rl">scrobbles</span>
-      </a>
-      <a href="/me/library/movies/watched" class="readout">
-        <span class="rv">{traktStats.movies?.watched ?? 0}</span>
-        <span class="rl">films logged</span>
-      </a>
+      {hasScrobbles && (
+        <a href="/library/music/stats" class="readout">
+          <span class="rv">{scrobbles}</span>
+          <span class="rl">scrobbles</span>
+        </a>
+      )}
+      {hasFilms && (
+        <a href="/library/movies/watched" class="readout">
+          <span class="rv">{traktStats.movies?.watched ?? 0}</span>
+          <span class="rl">films logged</span>
+        </a>
+      )}
+      {ghUser.followers > 0 && (
+        <a href="https://github.com/chirag127?tab=followers" class="readout" target="_blank" rel="noopener">
+          <span class="rv">{ghUser.followers}</span>
+          <span class="rl">github followers</span>
+        </a>
+      )}
       <div class="readout">
         <span class="rv">Top 1%</span>
         <span class="rl">JEE Advanced</span>
@@ -87,7 +133,7 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
   <!-- INPUT SIGNALS: live feeds -->
   {hasLiveData && (
     <section class="section-block animate-in">
-      <div class="kicker">Input signals · live</div>
+      <h2 class="kicker">Input signals · live</h2>
       <div class="signal-row">
         {lbNow?.track && (
           <div class="card signal-card">
@@ -102,7 +148,7 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
           </div>
         )}
         {lastMovie?._tmdb?.poster_path && (
-          <a href="/me/library/movies/watched" class="poster-card poster-card--sm">
+          <a href="/library/movies/watched" class="poster-card poster-card--sm">
             <img src={`https://image.tmdb.org/t/p/w185${lastMovie._tmdb.poster_path}`} alt={lastMovie.movie?.title ?? 'Last watched'} loading="lazy" />
             <div class="overlay"><div class="overlay-title">{lastMovie.movie?.title}</div></div>
           </a>
@@ -113,7 +159,7 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
 
   <!-- WHAT I MEASURE (what I do, in the bench idiom) -->
   <section class="section-block animate-in">
-    <div class="kicker">Instruments</div>
+    <h2 class="kicker">Instruments</h2>
     <div class="grid-3 disc-grid">
       <div class="card-glow disc">
         <span class="disc-idx">01</span>
@@ -138,7 +184,7 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
 
   <!-- SHIPPING LOG: featured builds -->
   <section class="section-block animate-in">
-    <div class="kicker">Shipping log</div>
+    <h2 class="kicker">Shipping log</h2>
     <div class="projects-grid">
       <div class="card project-card">
         <div class="project-impact">oriz.in</div>
@@ -166,7 +212,7 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
 
   <!-- TIMEBASE: highlights as a swept trace -->
   <section class="section-block animate-in">
-    <div class="kicker">Timebase</div>
+    <h2 class="kicker">Timebase</h2>
     <div class="timeline" style="padding-left:4px;">
       <div class="timeline-line"></div>
       <div class="timeline-item"><span class="tl-date">Jun 2025</span><span class="tl-text">Software Engineer at TCS — SAP CPQ / Lead-to-Cash, hybrid-RAG KT search</span></div>
@@ -178,16 +224,16 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
 
   <!-- ASK THE BENCH: optional AI probe over portfolio content -->
   <section class="section-block animate-in">
-    <div class="kicker">Ask the bench · optional</div>
+    <h2 class="kicker">Ask the bench · optional</h2>
     <div class="card ask-card">
-      <p class="ask-note">Query this portfolio. An on-device AI probe answers from the readout above — stack, work, availability. No login, no key.</p>
+      <p class="ask-note">Query this portfolio. Free third-party AI models answer from the facts on this site: stack, work, availability. No login, no key. Do not enter private data.</p>
       <AskPortfolio client:visible />
     </div>
   </section>
 
   <!-- PERSONAL CHANNEL: pinned pages, synced when signed in -->
   <section class="section-block animate-in">
-    <div class="kicker">Your channel · optional</div>
+    <h2 class="kicker">Your channel · optional</h2>
     <div class="card pin-card">
       <p class="pin-note">Everything above is public. Sign in with your oriz.in account to pin pages — they sync across every <span class="num-highlight">*.oriz.in</span> site. Nothing here is gated.</p>
       <Bookmarks client:only="react" />
@@ -196,10 +242,18 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
 
 </Layout>
 
-<style>
+<style is:global>
   .hero { padding-top: 1rem; }
   .hero-strip { padding: 34px 0 0; margin-bottom: 1.75rem; }
   .hero-strip .waveform { height: 120px; }
+  .hero-facts { list-style: none; margin: 0; padding: 0 16px 6px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .hero-fact { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .hf-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-foreground); }
+  .hf-v { font-weight: 600; font-size: 14px; color: var(--foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+  .hf-v:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .hf-sub { font-size: 12px; color: var(--muted-foreground); }
+  @media (max-width: 900px) { .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .hero-facts { grid-template-columns: 1fr; } .hero-strip .waveform { height: 72px; } }
   .hero-copy { max-width: 640px; }
   .hero-eyeball {
     font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
@@ -214,7 +268,7 @@ const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
 
   .section-block { margin-top: 3rem; }
 
-  .readout-bank { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .readout-bank { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
   .readout { text-decoration: none; transition: border-color var(--ease), transform var(--ease); }
   a.readout:hover { border-color: color-mix(in srgb, var(--phosphor) 40%, transparent); transform: translateY(-1px); }
   @media (max-width: 900px) { .readout-bank { grid-template-columns: repeat(2, 1fr); } }

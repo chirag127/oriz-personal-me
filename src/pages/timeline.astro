@@ -68,13 +68,13 @@ const ACHIEVEMENTS = {
       <div style="display:flex;flex-direction:column;gap:0;margin-top:0.75rem;">
         {ROLES.map(r => (
           <div style="padding: 12px 0; border-bottom: 1px solid var(--border);">
-            <div style="font-family:var(--font-display);font-weight:600;font-size:14px;color:#fff;">{r.title}</div>
+            <div style="font-family:var(--font-display);font-weight:600;font-size:14px;color: var(--foreground);">{r.title}</div>
             <div style="font-family:var(--font-mono);font-size:11px;color:var(--t-muted);margin:2px 0 4px;">{r.org}</div>
             <p style="font-size:13px;color:var(--t-secondary);line-height:1.6;">{r.body}</p>
           </div>
         ))}
       </div>
-      <p style="font-size:12px;color:var(--t-muted);margin-top:10px;">Full detail on the <a href="/me/work/career" style="color:var(--primary,#f97316);">career page</a>.</p>
+      <p style="font-size:12px;color:var(--t-muted);margin-top:10px;">Full detail on the <a href="/work/career" style="color:var(--primary,#f97316);">career page</a>.</p>
     </section>
 
     <section style="margin-top:2.5rem;">
@@ -82,7 +82,7 @@ const ACHIEVEMENTS = {
       <div class="grid-2" style="margin-top:0.75rem;gap:12px;">
         {Object.entries(ACHIEVEMENTS).map(([group, items]) => (
           <div class="card">
-            <div style="font-family:var(--font-display);font-weight:600;font-size:13px;color:#fff;margin-bottom:8px;">{group}</div>
+            <div style="font-family:var(--font-display);font-weight:600;font-size:13px;color: var(--foreground);margin-bottom:8px;">{group}</div>
             <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
               {items.map(i => (
                 <li style="font-size:12px;color:var(--t-secondary);line-height:1.5;padding-left:14px;position:relative;">

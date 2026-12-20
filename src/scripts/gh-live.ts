@@ -40,7 +40,7 @@ async function fetchAllRepos(): Promise<any[]> {
 function repoCardHTML(repo: any): string {
   const lc = repo.language ? langColor(repo.language) : ''
   const badge = repo.language
-    ? `<span class="lang-badge" style="background:${lc}20;color:${lc};border-color:${lc}40">${repo.language}</span>`
+    ? `<span class="lang-badge" style="background:${lc}20;color:var(--foreground);border-color:${lc}40">${repo.language}</span>`
     : ''
   const topics = (repo.topics ?? []).slice(0, 3)
     .map((t: string) => `<span class="chip">${t}</span>`).join('')

@@ -18,7 +18,7 @@ function ErrorReports() {
   const allowed = Boolean(choice?.analytics)
   useEffect(() => {
     if (!allowed || !sentryDsn) return
-    const reporter = startErrorReporting({ dsn: sentryDsn, environment: 'production', tags: { site: 'oriz.in/me' } })
+    const reporter = startErrorReporting({ dsn: sentryDsn, environment: 'production', tags: { site: 'chirag127.com' } })
     return () => reporter.stop()
   }, [allowed])
   return null
@@ -28,7 +28,7 @@ export default function Privacy() {
   if (!ga4Id && !clarityId && !posthog && !sentryDsn) return null
   return (
     <>
-      <ConsentBanner privacyHref="/legal/privacy/" />
+      <ConsentBanner privacyHref="https://oriz.in/legal/privacy/" />
       <Analytics ga4Id={ga4Id} clarityId={clarityId} posthog={posthog} />
       <ErrorReports />
     </>

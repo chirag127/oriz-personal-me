@@ -56,7 +56,7 @@ const CLASS_COLORS: Record<string, string> = {
 }
 ---
 
-<Layout title="Productivity" active="/me/productivity">
+<Layout title="Productivity" active="/productivity">
   <div class="page-header">
     <div class="kicker">ME · PRODUCTIVITY</div>
     <h1>Productivity</h1>
@@ -68,7 +68,7 @@ const CLASS_COLORS: Record<string, string> = {
     <div class="card-title">HABITICA · CHARACTER</div>
     <div class="char-header">
       <div>
-        <span class="badge" style={`background:${CLASS_COLORS[cls] ?? '#818cf8'}22;color:${CLASS_COLORS[cls] ?? '#818cf8'};border-color:${CLASS_COLORS[cls] ?? '#818cf8'}44`}>
+        <span class="badge" style={`background:${CLASS_COLORS[cls] ?? '#818cf8'}22;color:var(--foreground);border-color:${CLASS_COLORS[cls] ?? '#818cf8'}44`}>
           Level {lvl} {cls.charAt(0).toUpperCase() + cls.slice(1)}
         </span>
         <div style="font-size:0.75rem;color:var(--muted-foreground);margin-top:4px">{auth.username ?? profile.name ?? 'chirag127'}</div>
@@ -191,37 +191,37 @@ const CLASS_COLORS: Record<string, string> = {
   .page-header h1 { font-size: 1.5rem; margin: 0.25rem 0; }
 
   .card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 1.25rem; }
-  .card-title { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; color: var(--faint, #52525b); margin-bottom: 0.75rem; }
+  .card-title { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; color: var(--muted-foreground); margin-bottom: 0.75rem; }
 
   .char-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
   .badge { display: inline-block; font-size: 0.7rem; font-family: var(--font-mono, monospace); padding: 3px 8px; border-radius: 12px; border: 1px solid; }
   .gp-badge { text-align: right; }
-  .gp-val { display: block; font-family: var(--font-display, Outfit); font-size: 1.25rem; font-weight: 700; color: #eab308; line-height: 1; }
-  .gp-lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); color: var(--muted, #71717a); }
+  .gp-val { display: block; font-family: var(--font-display, Outfit); font-size: 1.25rem; font-weight: 700; color: var(--primary); line-height: 1; }
+  .gp-lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); color: var(--muted-foreground); }
 
   .bars { display: flex; flex-direction: column; gap: 8px; }
   .bar-row { display: flex; align-items: center; gap: 0.5rem; }
-  .bar-lbl { font-size: 0.7rem; font-family: var(--font-mono, monospace); color: var(--muted, #71717a); width: 1.75rem; }
+  .bar-lbl { font-size: 0.7rem; font-family: var(--font-mono, monospace); color: var(--muted-foreground); width: 1.75rem; }
   .bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 4px; transition: width 400ms; }
   .bar-fill.hp  { background: #22c55e; }
   .bar-fill.mp  { background: #60a5fa; }
   .bar-fill.xp  { background: #f59e0b; }
-  .bar-val { font-size: 0.7rem; font-family: var(--font-mono, monospace); color: var(--muted, #71717a); width: 5rem; text-align: right; }
+  .bar-val { font-size: 0.7rem; font-family: var(--font-mono, monospace); color: var(--muted-foreground); width: 5rem; text-align: right; }
 
   .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
 
   .task-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
   .task-row { display: flex; align-items: center; gap: 0.5rem; padding: 4px 0; }
   .daily-row { gap: 0.6rem; }
-  .check { font-size: 0.8rem; flex-shrink: 0; color: var(--muted, #71717a); }
-  .check.done { color: #22c55e; }
-  .task-text { flex: 1; font-size: 0.8125rem; color: var(--fg, #fff); }
-  .streak-badge { font-size: 0.7rem; font-family: var(--font-mono, monospace); color: var(--muted, #71717a); white-space: nowrap; }
+  .check { font-size: 0.8rem; flex-shrink: 0; color: var(--muted-foreground); }
+  .check.done { color: var(--primary); }
+  .task-text { flex: 1; font-size: 0.8125rem; color: var(--foreground); }
+  .streak-badge { font-size: 0.7rem; font-family: var(--font-mono, monospace); color: var(--muted-foreground); white-space: nowrap; }
 
-  .stat-number { font-family: var(--font-display, Outfit); font-size: 1.25rem; font-weight: 700; color: #818cf8; line-height: 1; }
-  .stat-lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted, #71717a); margin-left: 0.5rem; }
+  .stat-number { font-family: var(--font-display, Outfit); font-size: 1.25rem; font-weight: 700; color: var(--primary); line-height: 1; }
+  .stat-lbl { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); margin-left: 0.5rem; }
   .toggl-total { display: flex; align-items: baseline; gap: 0.25rem; }
 
-  .empty-msg { font-size: 0.8125rem; color: var(--muted, #71717a); }
+  .empty-msg { font-size: 0.8125rem; color: var(--muted-foreground); }
 </style>

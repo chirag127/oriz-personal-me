@@ -22,7 +22,7 @@ const avgScore       = (() => {
   <!-- Header -->
   <div style="margin-bottom:2.5rem">
     <p style="color:var(--primary);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem">Library</p>
-    <h1 style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:var(--text)">Manga</h1>
+    <h1 style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:var(--foreground)">Manga</h1>
     <p style="color:var(--muted-foreground);margin-top:0.4rem;font-size:0.95rem">MAL reading list — currently reading &amp; completed</p>
   </div>
 
@@ -46,7 +46,7 @@ const avgScore       = (() => {
   <section style="margin-bottom:3rem">
     <p style="color:var(--primary);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem">Currently Reading</p>
     {reading.length === 0 ? (
-      <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:2.5rem;text-align:center;color:var(--faint);font-size:0.9rem">
+      <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:2.5rem;text-align:center;color:var(--muted-foreground);font-size:0.9rem">
         No manga in reading list
       </div>
     ) : (
@@ -74,12 +74,12 @@ const avgScore       = (() => {
                   style="width:100%;aspect-ratio:2/3;object-fit:cover;display:block"
                 />
               ) : (
-                <div style="width:100%;aspect-ratio:2/3;background:var(--raised);display:flex;align-items:center;justify-content:center;font-size:2rem">
+                <div style="width:100%;aspect-ratio:2/3;background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:2rem">
                   📖
                 </div>
               )}
               <div style="padding:0.5rem 0.6rem">
-                <div style="font-size:0.75rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title={title}>
+                <div style="font-size:0.75rem;font-weight:600;color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title={title}>
                   {title}
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.2rem">
@@ -87,7 +87,7 @@ const avgScore       = (() => {
                     <span style="font-size:0.65rem;color:var(--primary)">★ {score}</span>
                   ) : <span />}
                   {ch && ch > 0 ? (
-                    <span style="font-size:0.65rem;color:var(--faint)">ch {ch}</span>
+                    <span style="font-size:0.65rem;color:var(--muted-foreground)">ch {ch}</span>
                   ) : null}
                 </div>
               </div>
@@ -102,7 +102,7 @@ const avgScore       = (() => {
   <section>
     <p style="color:var(--primary);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem">Completed</p>
     {completed.length === 0 ? (
-      <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:2.5rem;text-align:center;color:var(--faint);font-size:0.9rem">
+      <div style="border:1px dashed var(--border);border-radius:var(--radius);padding:2.5rem;text-align:center;color:var(--muted-foreground);font-size:0.9rem">
         No completed manga
       </div>
     ) : (
@@ -130,19 +130,19 @@ const avgScore       = (() => {
                   style="width:100%;aspect-ratio:2/3;object-fit:cover;display:block"
                 />
               ) : (
-                <div style="width:100%;aspect-ratio:2/3;background:var(--raised);display:flex;align-items:center;justify-content:center;font-size:2rem">
+                <div style="width:100%;aspect-ratio:2/3;background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:2rem">
                   📚
                 </div>
               )}
               <div style="padding:0.5rem 0.6rem">
-                <div style="font-size:0.75rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title={title}>
+                <div style="font-size:0.75rem;font-weight:600;color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title={title}>
                   {title}
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.2rem">
                   {score && score > 0 ? (
                     <span style="font-size:0.65rem;color:var(--primary)">★ {score}</span>
                   ) : mean ? (
-                    <span style="font-size:0.65rem;color:var(--faint)">{Number(mean).toFixed(1)}</span>
+                    <span style="font-size:0.65rem;color:var(--muted-foreground)">{Number(mean).toFixed(1)}</span>
                   ) : <span />}
                 </div>
               </div>

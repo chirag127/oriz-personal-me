@@ -64,7 +64,7 @@ function relTime(ts: number): string {
   <p style="color:var(--muted-foreground);font-size:0.9rem;margin-bottom:2rem">Combined listening and watching feed.</p>
 
   {feed.length === 0 ? (
-    <p style="color:var(--faint);font-size:0.9rem">No recent activity.</p>
+    <p style="color:var(--muted-foreground);font-size:0.9rem">No recent activity.</p>
   ) : (
     <div style="background:var(--paper);border:1px solid var(--rule);border-radius:6px;overflow:hidden">
       {feed.map((item, i) => (
@@ -76,7 +76,7 @@ function relTime(ts: number): string {
             <p style="font-size:0.875rem;font-weight:500;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{item.title}</p>
             {item.subtitle && <p style="font-size:0.78rem;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{item.subtitle}</p>}
           </div>
-          <time style="font-family:var(--font-ui);font-size:0.72rem;color:var(--faint);flex-shrink:0" datetime={new Date(item.ts).toISOString()}>
+          <time style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground);flex-shrink:0" datetime={new Date(item.ts).toISOString()}>
             {item.label || relTime(item.ts)}
           </time>
         </div>
@@ -84,7 +84,7 @@ function relTime(ts: number): string {
     </div>
   )}
 
-  <p style="margin-top:1.5rem;font-size:0.82rem;color:var(--faint)">
-    Sources: <a href="/me/media/music/">Last.fm</a> · <a href="/me/media/movies/">Trakt</a>
+  <p style="margin-top:1.5rem;font-size:0.82rem;color:var(--muted-foreground)">
+    Sources: <a href="/media/music/">Last.fm</a> · <a href="/media/movies/">Trakt</a>
   </p>
 </Layout>

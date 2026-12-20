@@ -152,14 +152,14 @@ function decode(s: string) {
   /* Base */
   .page-header { margin-bottom: 2rem; }
   .page-header h1 { font-size: 2rem; font-weight: 700; margin: 0.25rem 0 0.5rem; }
-  .subtitle { color: var(--muted, #71717a); font-size: 0.9rem; margin: 0; }
+  .subtitle { color: var(--muted-foreground); font-size: 0.9rem; margin: 0; }
 
   .kicker {
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--muted, #71717a);
+    color: var(--muted-foreground);
     margin-bottom: 0.4rem;
     display: block;
   }
@@ -193,7 +193,7 @@ function decode(s: string) {
   .date-num { font-size: 0.9rem; font-weight: 600; }
   .stat-label {
     font-size: 0.68rem;
-    color: var(--muted, #71717a);
+    color: var(--muted-foreground);
     margin-top: 0.3rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -206,7 +206,7 @@ function decode(s: string) {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--muted, #71717a);
+    color: var(--muted-foreground);
     margin-bottom: 0.75rem;
   }
 
@@ -223,7 +223,7 @@ function decode(s: string) {
   .bar-row:last-child { border-bottom: none; }
   .bar-rank {
     font-size: 0.65rem;
-    color: var(--faint, #52525b);
+    color: var(--muted-foreground);
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
@@ -253,7 +253,7 @@ function decode(s: string) {
   }
   .bar-count {
     font-size: 0.7rem;
-    color: var(--muted, #71717a);
+    color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -289,11 +289,11 @@ function decode(s: string) {
   }
   .video-channel {
     font-size: 0.7rem;
-    color: var(--muted, #71717a);
+    color: var(--muted-foreground);
   }
   .video-time {
     font-size: 0.65rem;
-    color: var(--faint, #52525b);
+    color: var(--muted-foreground);
     white-space: nowrap;
     flex-shrink: 0;
     padding-top: 0.1rem;
@@ -301,7 +301,7 @@ function decode(s: string) {
 
   .last-updated {
     font-size: 0.7rem;
-    color: var(--faint, #52525b);
+    color: var(--muted-foreground);
     text-align: center;
     margin-top: -0.5rem;
   }
@@ -309,7 +309,7 @@ function decode(s: string) {
   /* Empty / setup */
   .empty-view { display: flex; flex-direction: column; gap: 1.25rem; }
   .setup-card h2 { font-size: 1.1rem; font-weight: 600; margin: 0.3rem 0 0.5rem; }
-  .muted-sm { font-size: 0.825rem; color: var(--muted, #71717a); margin: 0 0 1.25rem; }
+  .muted-sm { font-size: 0.825rem; color: var(--muted-foreground); margin: 0 0 1.25rem; }
   .steps {
     list-style: none;
     padding: 0;
@@ -330,10 +330,10 @@ function decode(s: string) {
     justify-content: center;
     font-size: 0.7rem;
     font-weight: 700;
-    color: var(--muted, #a1a1aa);
+    color: var(--muted-foreground);
   }
   .steps li strong { font-size: 0.85rem; display: block; margin-bottom: 0.15rem; }
-  .steps li p { font-size: 0.78rem; color: var(--muted, #71717a); margin: 0; }
+  .steps li p { font-size: 0.78rem; color: var(--muted-foreground); margin: 0; }
   .steps li a { color: inherit; }
   .steps code {
     font-size: 0.7rem;

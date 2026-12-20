@@ -21,14 +21,14 @@ const arr = (f) => { const d = read(f); return Array.isArray(d) ? d : [] }
 const records = []
 const add = (title, url, text) => {
   const clean = String(text ?? '').replace(/\s+/g, ' ').trim()
-  // Site is served at /me; keep every link under it.
-  const u = url.startsWith('/me/') ? url : `/me${url}`
+  // Site is served at the root of chirag127.com; every link is root-relative.
+  const u = url.startsWith('/') ? url : `/${url}`
   if (clean) records.push({ t: title, u, x: clean.slice(0, 600) })
 }
 
 // ── Identity, stated once and edited by hand ────────────────────────────────
-add('Who Chirag is', '/me/profile/', 'Chirag Singhal is a backend and applied AI engineer. This site is a personal dashboard: work history, a media library, and notes. Contact: chirag@oriz.in.')
-add('What the site is', '/', 'oriz.in/me is Chirag\'s personal site and live dashboard. Every library section is fed by real API snapshots, refreshed on a schedule, not typed by hand.')
+add('Who Chirag is', '/profile/', 'Chirag Singhal is a backend and applied AI engineer. This site is a personal dashboard: work history, a media library, and notes. Contact: chirag@oriz.in.')
+add('What the site is', '/', 'chirag127.com is Chirag\'s personal site and live dashboard. Every library section is fed by real API snapshots, refreshed on a schedule, not typed by hand.')
 
 // ── GitHub ─────────────────────────────────────────────────────────────────
 const ghUser = read('github-user.json')
@@ -69,14 +69,14 @@ for (const [file, label, url] of [
 
 // ── Writing and video ──────────────────────────────────────────────────────
 const posts = arr('blog-posts.json').slice(0, 15)
-if (posts.length) add('Blog posts', '/work/blog/', posts.map((p) => p.title).filter(Boolean).join('; '))
+if (posts.length) add('Blog posts', '/writing/', posts.map((p) => p.title).filter(Boolean).join('; '))
 const devto = arr('devto-articles.json').slice(0, 15)
-if (devto.length) add('Dev.to articles', '/work/blog/', devto.map((p) => p.title).filter(Boolean).join('; '))
+if (devto.length) add('Dev.to articles', '/writing/', devto.map((p) => p.title).filter(Boolean).join('; '))
 const yt = arr('youtube-recent.json').slice(0, 15)
 if (yt.length) add('Recent YouTube videos', '/library/videos/', yt.map((v) => v.title ?? v.snippet?.title).filter(Boolean).join('; '))
 
 // ── Sources, so the assistant can answer "why is this empty" ────────────────
-add('Data sources', '/me/sources/', 'Every shelf is fed by a third-party API and each one can fail independently. /me/sources lists each service, the file it writes, and whether it is reporting, empty, or unavailable, with the measured reason. Trakt, WakaTime, Toggl, Spotify, Reddit and BoardGameGeek are currently unavailable.')
+add('Data sources', '/sources/', 'Every shelf is fed by a third-party API and each one can fail independently. /sources lists each service, the file it writes, and whether it is reporting, empty, or unavailable, with the measured reason. Trakt, WakaTime, Toggl, Spotify, Reddit and BoardGameGeek are currently unavailable.')
 
 mkdirSync('public/ai', { recursive: true })
 writeFileSync(OUT, JSON.stringify(records, null, 0))

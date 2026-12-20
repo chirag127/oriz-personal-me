@@ -23,56 +23,56 @@ const groups: { title: string; note: string; links: Link[] }[] = [
     title: 'Music',
     note: 'Last.fm scrobbles, ListenBrainz as the second source',
     links: [
-      { href: '/me/library/music/', label: 'Overview' },
-      { href: '/me/library/music/top-artists/', label: 'Top artists', files: ['lastfm-top-artists.json'] },
-      { href: '/me/library/music/top-tracks/', label: 'Top tracks', files: ['lastfm-top-tracks.json'] },
-      { href: '/me/library/music/stats/', label: 'Stats', files: ['lastfm-user.json'] },
+      { href: '/library/music/', label: 'Overview' },
+      { href: '/library/music/top-artists/', label: 'Top artists', files: ['lastfm-top-artists.json'] },
+      { href: '/library/music/top-tracks/', label: 'Top tracks', files: ['lastfm-top-tracks.json'] },
+      { href: '/library/music/stats/', label: 'Stats', files: ['lastfm-user.json'] },
     ],
   },
   {
     title: 'Film and TV',
     note: 'Watch history from Trakt, schedules and discovery from TMDB',
     links: [
-      { href: '/me/library/movies/', label: 'Movies', files: ['trakt-movies.json'] },
-      { href: '/me/library/movies/watched/', label: 'Watched', files: ['trakt-movies.json'] },
-      { href: '/me/library/movies/watchlist/', label: 'Watchlist', files: ['trakt-watchlist.json'] },
-      { href: '/me/library/tv/', label: 'TV shows', files: ['trakt-shows.json'] },
-      { href: '/me/library/tv/watching/', label: 'Watching', files: ['trakt-shows.json'] },
-      { href: '/me/library/tv/completed/', label: 'Completed', files: ['trakt-shows.json'] },
+      { href: '/library/movies/', label: 'Movies', files: ['trakt-movies.json'] },
+      { href: '/library/movies/watched/', label: 'Watched', files: ['trakt-movies.json'] },
+      { href: '/library/movies/watchlist/', label: 'Watchlist', files: ['trakt-watchlist.json'] },
+      { href: '/library/tv/', label: 'TV shows', files: ['trakt-shows.json'] },
+      { href: '/library/tv/watching/', label: 'Watching', files: ['trakt-shows.json'] },
+      { href: '/library/tv/completed/', label: 'Completed', files: ['trakt-shows.json'] },
     ],
   },
   {
     title: 'Anime and manga',
     note: 'AniList first, MyAnimeList as the second source',
     links: [
-      { href: '/me/library/anime/', label: 'Anime', files: ['anilist-anime-completed.json', 'anilist-anime-watching.json', 'anilist-anime-plan.json'] },
-      { href: '/me/library/anime/completed/', label: 'Finished anime', files: ['anilist-anime-completed.json', 'mal-anime-completed.json'] },
-      { href: '/me/library/anime/plan-to-watch/', label: 'Plan to watch', files: ['anilist-anime-plan.json', 'mal-anime-plan.json'] },
-      { href: '/me/library/manga/', label: 'Manga', files: ['anilist-manga-completed.json', 'anilist-manga-reading.json', 'anilist-manga-plan.json'] },
-      { href: '/me/library/manga/completed/', label: 'Finished manga', files: ['anilist-manga-completed.json', 'mal-manga-completed.json'] },
-      { href: '/me/library/manga/plan-to-read/', label: 'Plan to read', files: ['anilist-manga-plan.json', 'mal-manga-plan.json'] },
+      { href: '/library/anime/', label: 'Anime', files: ['anilist-anime-completed.json', 'anilist-anime-watching.json', 'anilist-anime-plan.json'] },
+      { href: '/library/anime/completed/', label: 'Finished anime', files: ['anilist-anime-completed.json', 'mal-anime-completed.json'] },
+      { href: '/library/anime/plan-to-watch/', label: 'Plan to watch', files: ['anilist-anime-plan.json', 'mal-anime-plan.json'] },
+      { href: '/library/manga/', label: 'Manga', files: ['anilist-manga-completed.json', 'anilist-manga-reading.json', 'anilist-manga-plan.json'] },
+      { href: '/library/manga/completed/', label: 'Finished manga', files: ['anilist-manga-completed.json', 'mal-manga-completed.json'] },
+      { href: '/library/manga/plan-to-read/', label: 'Plan to read', files: ['anilist-manga-plan.json', 'mal-manga-plan.json'] },
     ],
   },
   {
     title: 'Books',
     note: 'Shelves from Hardcover, covers from Hardcover and Open Library',
     links: [
-      { href: '/me/library/books/', label: 'Overview' },
-      { href: '/me/library/books/read/', label: 'Read', files: ['hardcover-read.json'] },
-      { href: '/me/library/books/want-to-read/', label: 'Want to read', files: ['hardcover-want.json'] },
-      { href: '/me/library/books/reading/', label: 'Reading', files: ['hardcover-reading.json', 'moonreader-books.json'] },
+      { href: '/library/books/', label: 'Overview' },
+      { href: '/library/books/read/', label: 'Read', files: ['hardcover-read.json'] },
+      { href: '/library/books/want-to-read/', label: 'Want to read', files: ['hardcover-want.json'] },
+      { href: '/library/books/reading/', label: 'Reading', files: ['hardcover-reading.json', 'moonreader-books.json'] },
     ],
   },
   {
     title: 'Everything else',
     note: 'Games, videos, podcasts, and the combined feed',
     links: [
-      { href: '/me/library/shelf/', label: 'Everything on the shelf', files: ['hardcover-read.json', 'hardcover-want.json', 'anilist-anime-completed.json', 'anilist-manga-completed.json'] },
-      { href: '/me/library/gaming/', label: 'Gaming', files: ['games-enriched.json', 'games-manual.json'] },
-      { href: '/me/library/videos/', label: 'Videos', files: ['youtube-recent.json'] },
-      { href: '/me/library/podcasts/', label: 'Podcasts', files: ['podcasts-enriched.json'] },
-      { href: '/me/library/activity/', label: 'Activity feed' },
-      { href: '/me/library/discover/', label: 'Discover' },
+      { href: '/library/shelf/', label: 'Everything on the shelf', files: ['hardcover-read.json', 'hardcover-want.json', 'anilist-anime-completed.json', 'anilist-manga-completed.json'] },
+      { href: '/library/gaming/', label: 'Gaming', files: ['games-enriched.json', 'games-manual.json'] },
+      { href: '/library/videos/', label: 'Videos', files: ['youtube-recent.json'] },
+      { href: '/library/podcasts/', label: 'Podcasts', files: ['podcasts-enriched.json'] },
+      { href: '/library/activity/', label: 'Activity feed' },
+      { href: '/library/discover/', label: 'Discover' },
     ],
   },
 ]
@@ -90,7 +90,7 @@ const grandTotal = [...allFiles].reduce((n, f) => n + count(f), 0)
     <h1>Media library</h1>
     <p class="muted">
       {grandTotal} items across {groups.length} collections. Counts come from the last data refresh;
-      <a href="/me/sources/">see which services are reporting</a>.
+      <a href="/sources/">see which services are reporting</a>.
     </p>
   </div>
 

@@ -18,9 +18,8 @@ try { onTheAir = JSON.parse(readFileSync(join(process.cwd(), 'public/data/tmdb-o
 try { popularMovies = JSON.parse(readFileSync(join(process.cwd(), 'public/data/tmdb-popular-movies.json'), 'utf-8')) } catch {}
 
 function ratingColor(r: number): string {
-  if (r >= 8) return '#10b981'
-  if (r >= 7) return '#f59e0b'
-  return '#6b7280'
+  if (r >= 7) return 'var(--foreground)' // text colour: kit tokens only
+  return 'var(--muted-foreground)'
 }
 
 function extractYear(d: string): string {
@@ -44,7 +43,7 @@ function extractYear(d: string): string {
         <span class="kicker">NOW PLAYING IN CINEMAS</span>
         <span class="badge badge--rose">{nowPlaying.length} films</span>
       </div>
-      <div class="scroll-row">
+      <div class="scroll-row" tabindex="0" role="region" aria-label="Now playing in cinemas">
         {nowPlaying.slice(0, 20).map((m: any) => (
           <div class="poster-card">
             <div class="poster-wrap">
@@ -57,7 +56,7 @@ function extractYear(d: string): string {
                   onerror="this.parentElement.style.display='none'"
                 />
               )}
-              <div class="poster-rating" style={`color:${ratingColor(m.rating || 0)}`}>
+              <div class="poster-rating">
                 ★ {(m.rating || 0).toFixed(1)}
               </div>
             </div>
@@ -97,7 +96,7 @@ function extractYear(d: string): string {
                   </div>
                 </div>
               )}
-              <div class="poster-rating-grid" style={`color:${ratingColor(m.rating || 0)}`}>
+              <div class="poster-rating-grid">
                 ★ {(m.rating || 0).toFixed(1)}
               </div>
             </div>
@@ -137,7 +136,7 @@ function extractYear(d: string): string {
                   </div>
                 </div>
               )}
-              <div class="poster-rating-grid" style={`color:${ratingColor(m.rating || 0)}`}>
+              <div class="poster-rating-grid">
                 ★ {(m.rating || 0).toFixed(1)}
               </div>
             </div>
@@ -289,6 +288,7 @@ function extractYear(d: string): string {
     background: rgba(0,0,0,0.8);
     padding: 2px 4px;
     border-radius: 3px;
+    color: #fff; /* on the black scrim */
   }
 
   .poster-title {
@@ -359,7 +359,7 @@ function extractYear(d: string): string {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 12px;
-    color: #fff;
+    color: #fff; /* on the dark image scrim in both themes */
     margin-bottom: 4px;
   }
 
@@ -387,6 +387,7 @@ function extractYear(d: string): string {
     background: rgba(0,0,0,0.75);
     padding: 2px 5px;
     border-radius: 3px;
+    color: #fff; /* on the black scrim */
   }
 
   .poster-grid-title {
@@ -474,7 +475,7 @@ function extractYear(d: string): string {
   /* Badge variants missing from global */
   .badge--violet {
     background: rgba(139,92,246,0.15);
-    color: #a78bfa;
+    color: var(--primary);
     border-color: rgba(139,92,246,0.3);
   }
 </style>

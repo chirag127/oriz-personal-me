@@ -62,7 +62,7 @@ import { SITE } from '~/lib/site'
       if (status) status.textContent = 'Fill in your name, email and message first.'
       return
     }
-    const subject = `Message from ${name} via oriz.in/me`
+    const subject = `Message from ${name} via chirag127.com`
     const body = `${message}\n\n— ${name}\n${from}`
     const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     window.location.href = href

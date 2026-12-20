@@ -1,6 +1,6 @@
 name: Package Windows (Tauri)
 
-# Builds an UNSIGNED Windows NSIS + MSI installer wrapping https://oriz.in/me/
+# Builds an UNSIGNED Windows NSIS + MSI installer wrapping https://chirag127.com/
 # and attaches them to the matching prerelease. Code-signing is a known blocker
 # — no certificate is generated or committed (see README § Packaging).
 
@@ -35,10 +35,10 @@ jobs:
             "productName": "Chirag",
             "version": "0.1.0",
             "identifier": "in.oriz.me",
-            "build": { "frontendDist": "https://oriz.in/me/" },
+            "build": { "frontendDist": "https://chirag127.com/" },
             "app": {
               "windows": [
-                { "title": "Chirag Singhal", "width": 1280, "height": 800, "url": "https://oriz.in/me/" }
+                { "title": "Chirag Singhal", "width": 1280, "height": 800, "url": "https://chirag127.com/" }
               ]
             },
             "bundle": { "active": true, "targets": ["nsis", "msi"], "icon": ["icons/icon.png"] }
