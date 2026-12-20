@@ -55,11 +55,6 @@ function timeAgo(uts?: number) {
   return `${Math.floor(diff/86400)}d ago`
 }
 
-const typeColor: Record<string, string> = {
-  MUSIC: '#818cf8',
-  MOVIE: '#34d399',
-  ANIME: '#f472b6',
-}
 ---
 
 <Layout title="Activity" active="/library/activity/">
@@ -76,7 +71,7 @@ const typeColor: Record<string, string> = {
       {feed.map(f => (
         <div class="feed-row">
           <span class="type-badge" style="color:var(--foreground)">{f.typeLabel}</span>
-          <span class="type-label" style={`color:${typeColor[f.type] ?? 'var(--muted-foreground)'}`}>{f.type}</span>
+          <span class="type-label" style="color:var(--foreground)">{f.type}</span>
           <div class="feed-info">
             <span class="feed-title">{f.title}</span>
             {f.sub && <span class="feed-sub">{f.sub}</span>}
