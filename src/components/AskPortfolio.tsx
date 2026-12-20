@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react'
-import { complete } from '@chirag127/oz-ai'
+import { askAi } from '~/lib/ai'
 
 const SYSTEM = `You answer questions about Chirag Singhal, a backend + applied-AI engineer, from his portfolio. Speak concisely, third person, factual. If unknown, say so.
 
@@ -24,7 +24,6 @@ export default function AskPortfolio() {
   const [q, setQ] = useState('')
   const [a, setA] = useState('')
   const [busy, setBusy] = useState(false)
-  const [dead, setDead] = useState(false)
   const abort = useRef<AbortController | null>(null)
 
   const ask = useCallback(async (text: string) => {
@@ -37,16 +36,14 @@ export default function AskPortfolio() {
     setA('')
     setQ(query)
     try {
-      const res = await complete(query, { system: SYSTEM, signal: ctrl.signal })
-      if (!ctrl.signal.aborted) setA(res.trim())
+      const res = await askAi(SYSTEM, [{ role: 'user', content: query }], { signal: ctrl.signal })
+      if (!ctrl.signal.aborted) setA(res.text)
     } catch {
-      setDead(true)
+      if (!ctrl.signal.aborted) setA('The free AI providers did not answer. Try again in a minute, or read the work pages.')
     } finally {
       if (!ctrl.signal.aborted) setBusy(false)
     }
   }, [busy])
-
-  if (dead) return null
 
   return (
     <div className="ask-pf">

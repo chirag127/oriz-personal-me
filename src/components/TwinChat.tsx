@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { askAi, retrieve, type CtxRecord, type Message } from '~/lib/ai';
 
 const SYSTEM_PROMPT = `You are Chirag Singhal's AI digital twin. Answer questions as Chirag would, in first person.
 
@@ -50,97 +51,13 @@ const STARTERS = [
   "What's your biggest achievement?",
 ];
 
-type Message = { role: 'user' | 'assistant'; content: string };
-
-type CtxRecord = { t: string; u: string; x: string };
-
-/**
- * Keyless, OpenAI-compatible providers, tried in order. Both entries were called
- * from this origin with no Authorization header and returned 200, so the chain
- * works for a visitor with no account anywhere. Nothing here needs a secret to
- * be shipped to the browser.
- */
-const PROVIDERS = [
-  { name: 'llm7', url: 'https://api.llm7.io/v1/chat/completions', model: 'gpt-oss:20b' },
-  { name: 'ovh', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', model: 'gpt-oss-120b' },
-  { name: 'g4f', url: 'https://api.g4f.dev/v1/chat/completions', model: 'auto' },
-];
-
-/**
- * Last resort: g4f.dev's browser client, imported on demand so the 40KB module is
- * only paid for when the two keyless REST endpoints above have both failed. It
- * rotates providers server-side, which is worth the wait when a visitor sees it.
- */
-async function callG4FClient(system: string, messages: Message[]): Promise<string> {
-  const url: string = 'https://g4f.dev/dist/js/client.js';
-  const mod = await import(/* @vite-ignore */ url);
-  const client = new (mod.default ?? mod.Client)();
-  const res = await client.chat.completions.create({
-    model: 'auto',
-    messages: [{ role: 'system', content: system }, ...messages],
-  });
-  return res?.choices?.[0]?.message?.content ?? '';
-}
-
-/**
- * Keyword retrieval over /ai/context.json. Deliberately dumb: a site that ships
- * every fact as a short record does not need embeddings, and term overlap cannot
- * silently drift the way a stale index can.
- */
-function retrieve(query: string, corpus: CtxRecord[], limit = 6): string {
-  if (!corpus.length) return '';
-  const terms = query.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [];
-  if (!terms.length) return corpus.slice(0, 3).map((r) => `[${r.t}] ${r.x}`).join('\n');
-  const scored = corpus.map((r) => {
-    const hay = `${r.t} ${r.x}`.toLowerCase();
-    let score = 0;
-    for (const term of new Set(terms)) if (hay.includes(term)) score += 1;
-    if (hay.includes(query.toLowerCase())) score += 3;
-    return { r, score };
-  });
-  return scored
-    .filter((s) => s.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map((s) => `[${s.r.t}] ${s.r.x}`)
-    .join('\n');
-}
-
 async function callLLM(messages: Message[], context: CtxRecord[]): Promise<string> {
   const lastUser = [...messages].reverse().find((m) => m.role === 'user')?.content ?? '';
   const retrieved = retrieve(lastUser, context);
   const system = retrieved
     ? `${SYSTEM_PROMPT}\n\nLIVE SITE DATA (the only source for library/work facts; if the answer is not here, say you do not have it):\n${retrieved}`
     : SYSTEM_PROMPT;
-
-  for (const p of PROVIDERS) {
-    try {
-      const res = await fetch(p.url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: p.model,
-          messages: [{ role: 'system', content: system }, ...messages],
-          max_tokens: 700,
-          temperature: 0.4,
-        }),
-        signal: AbortSignal.timeout(25000),
-      });
-      if (!res.ok) continue;
-      const data = await res.json();
-      const reply = data?.choices?.[0]?.message?.content;
-      if (reply) return reply.trim();
-    } catch {
-      continue; // timeout, CORS, 5xx — the next provider gets a turn
-    }
-  }
-  try {
-    const viaClient = await callG4FClient(system, messages);
-    if (viaClient) return viaClient.trim();
-  } catch {
-    // no network, module blocked, or the client itself failed
-  }
-  throw new Error('Every free model is busy right now. Try again in a moment.');
+  return (await askAi(system, messages)).text;
 }
 
 function TypingDot({ delay }: { delay: number }) {
@@ -154,7 +71,8 @@ function TypingDot({ delay }: { delay: number }) {
   );
 }
 
-function ChatWindow({ onClose }: { onClose: () => void }) {
+/** The chat panel. `inline` renders it in the page flow (the /twin/ page); otherwise it floats above the FAB. */
+export function ChatWindow({ onClose, inline = false }: { onClose?: () => void; inline?: boolean }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -166,7 +84,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
   // facts; a visitor's first question waits at most one small fetch.
   useEffect(() => {
     let alive = true;
-    fetch('/me/ai/context.json')
+    fetch('/ai/context.json')
       .then((r) => (r.ok ? r.json() : []))
       .then((d) => { if (alive && Array.isArray(d)) contextRef.current = d; })
       .catch(() => {});
@@ -197,9 +115,10 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
   }, [messages, loading]);
 
   return (
-    <div className="twin-panel" style={{
-      position: 'fixed', bottom: 88, right: 20, zIndex: 10000,
-      width: 360, height: 520,
+    <div className={inline ? 'twin-inline' : 'twin-panel'} style={{
+      ...(inline
+        ? { position: 'relative', width: '100%', height: 'min(640px, calc(100svh - 220px))', minHeight: 420 }
+        : { position: 'fixed', bottom: 88, right: 20, zIndex: 10000, width: 360, height: 520 }),
       background: '#0b1116',
       borderRadius: 20,
       border: '1px solid rgba(53,224,192,0.18)',
@@ -217,7 +136,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
           width: 36, height: 36, borderRadius: '50%',
           background: 'linear-gradient(135deg,#1d8f7d,#35e0c0)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontFamily: "'Space Grotesk', system-ui, sans-serif", fontWeight: 700, fontSize: 12, color: '#fff',
+          fontFamily: "'Space Grotesk', system-ui, sans-serif", fontWeight: 700, fontSize: 12, color: '#06141a',
         }}>CS</div>
         <div style={{ flex: 1 }}>
           <div style={{ color: '#e6eef2', fontWeight: 600, fontSize: 14 }}>Ask Chirag AI</div>
@@ -226,10 +145,10 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
             Always online
           </div>
         </div>
-        <button onClick={onClose} style={{
-          background: 'none', border: 'none', color: '#6d828f', cursor: 'pointer',
+        {onClose && <button type="button" aria-label="Close chat" onClick={onClose} style={{
+          background: 'none', border: 'none', color: '#9fb2bd', cursor: 'pointer',
           fontSize: 18, padding: '4px 6px', borderRadius: 6, lineHeight: 1,
-        }}>×</button>
+        }}>×</button>}
       </div>
 
       {/* Messages */}
@@ -240,7 +159,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
         {messages.length === 0 && !loading && (
           <div style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center',
-            justifyContent: 'center', flex: 1, gap: 6, color: '#6d828f',
+            justifyContent: 'center', flex: 1, gap: 6, color: '#9fb2bd',
             fontSize: 13, textAlign: 'center', padding: '0 20px',
           }}>
             <div style={{ fontSize: 28, marginBottom: 4 }}>◈</div>
@@ -257,7 +176,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
               width: 22, height: 22, borderRadius: '50%', flexShrink: 0,
               background: m.role === 'user' ? 'linear-gradient(135deg,#35e0c0,#8ff0dd)' : 'linear-gradient(135deg,#1d8f7d,#35e0c0)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 8, fontWeight: 700, color: '#fff',
+              fontSize: 8, fontWeight: 700, color: '#06141a',
             }}>{m.role === 'user' ? 'You' : 'CS'}</div>
             <div style={{
               maxWidth: '78%', padding: '9px 13px', fontSize: 13, lineHeight: 1.55,
@@ -273,7 +192,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
               width: 22, height: 22, borderRadius: '50%',
               background: 'linear-gradient(135deg,#1d8f7d,#35e0c0)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 8, fontWeight: 700, color: '#fff',
+              fontSize: 8, fontWeight: 700, color: '#06141a',
             }}>CS</div>
             <div style={{
               background: '#16222c', borderRadius: '16px 16px 16px 4px',
@@ -326,7 +245,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
           style={{
             background: loading || !input.trim() ? '#16222c' : '#35e0c0',
             border: 'none', borderRadius: 10, cursor: loading || !input.trim() ? 'not-allowed' : 'pointer',
-            color: loading || !input.trim() ? '#465966' : '#fff',
+            color: loading || !input.trim() ? '#9fb2bd' : '#0b1116',
             fontFamily: "'Space Grotesk', system-ui, sans-serif", fontWeight: 600, fontSize: 12,
             padding: '8px 14px', flexShrink: 0, transition: 'background 0.15s', height: 38,
           }}
