@@ -20,8 +20,8 @@
     {
       "binding": "DB",
       "database_name": "oriz-me",
-      // Placeholder. The coordinator runs `wrangler d1 create oriz-me` and pastes the real id here.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Created 2026-12-20 (APAC).
+      "database_id": "8856ad80-316d-45b5-b686-429e590554d1",
       "migrations_dir": "migrations"
     }
   ],
