@@ -1,8 +1,9 @@
 ---
 type: Reference
-description: Design decisions for oriz-personal-me (formerly chirag-me), including the 2026-12-17 grill rounds that move the personal site to oriz.in/me/.
+title: "Decisions"
+description: "Design decisions for oriz-personal-me (formerly chirag-me), including the 2026-12-17 grill rounds that move the personal site to oriz.in/me/."
 tags: [decisions]
-generated: {by: claude-code, at: 2026-12-17}
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Decisions

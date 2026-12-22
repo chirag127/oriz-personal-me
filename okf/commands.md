@@ -1,8 +1,9 @@
 ---
 type: Reference
-description: pnpm scripts for oriz-personal-me and what healthy output looks like.
+title: "Commands"
+description: "pnpm scripts for oriz-personal-me and what healthy output looks like."
 tags: [commands, pnpm]
-generated: {by: claude-code, at: 2026-12-17}
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Commands

@@ -1,8 +1,9 @@
 ---
 type: Architecture
-description: How chirag127.com is built, styled, signed in and deployed (after the 2026-12-20 move to the root).
+title: "Architecture"
+description: "How chirag127.com is built, styled, signed in and deployed (after the 2026-12-20 move to the root)."
 tags: [astro, architecture, data]
-generated: {by: claude-code, at: 2026-12-20}
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Architecture
