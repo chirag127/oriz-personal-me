@@ -22,10 +22,10 @@ jobs:
     if: ${{ !startsWith(github.ref, 'refs/tags/') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: ${{ env.ME }}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: chirag127/oriz-kit
           path: ${{ env.KIT }}
