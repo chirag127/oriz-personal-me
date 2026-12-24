@@ -3,10 +3,20 @@ type: Reference
 title: "Decisions"
 description: "Design decisions for oriz-personal-me (formerly chirag-me), including the 2026-12-17 grill rounds that move the personal site to oriz.in/me/."
 tags: [decisions]
-generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-24T00:00:00Z" }
+sources:
+  - id: mit-owner
+    resource: Owner instruction on December 24 2026 to use MIT for all original repositories
+    title: Original-code MIT licensing decision
 ---
 
 # Decisions
+
+## Original-code license (owner, 2026-12-24)
+
+Original code uses MIT. Prose remains CC-BY-4.0. This supersedes the December 17 AGPL choice recorded below without changing that historical record.[^mit-owner]
+
+[^mit-owner]: Owner instruction on December 24, 2026: use MIT for original repositories.
 
 ## Standing decisions
 

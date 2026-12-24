@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "description": "chirag127.com: Chirag Singhal's personal site with work, library and life stats.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.28.0",
   "engines": {

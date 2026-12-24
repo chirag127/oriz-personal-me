@@ -51,4 +51,4 @@ Worker secrets: `ACCESS_AUD`, `OWNER_EMAIL` (see `.dev.vars.example`).
 
 ## License
 
-Code AGPL-3.0-or-later (see [LICENSE](LICENSE)). Prose CC-BY-4.0.
+Code MIT (see [LICENSE](LICENSE)). Prose CC-BY-4.0.

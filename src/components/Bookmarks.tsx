@@ -1,6 +1,6 @@
 // Owner's pinned pages, stored in D1 through /api/me/bookmarks (behind Cloudflare Access).
 // Visitors see nothing: the whole section renders only after the API answers 200.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { meGet, mePut } from '~/lib/me-api'
 
 const PAGES = [
@@ -14,6 +14,8 @@ const PAGES = [
 export default function Bookmarks() {
   const [pins, setPins] = useState<string[] | null>(null)
   const [note, setNote] = useState('Saved to your private store.')
+  const [saving, setSaving] = useState(false)
+  const savingRef = useRef(false)
 
   useEffect(() => {
     let live = true
@@ -30,10 +32,17 @@ export default function Bookmarks() {
   if (!pins) return null
 
   async function toggle(href: string) {
-    if (!pins) return
+    if (!pins || savingRef.current) return
+    savingRef.current = true
+    setSaving(true)
     const next = pins.includes(href) ? pins.filter((p) => p !== href) : [...pins, href]
     setPins(next)
-    setNote((await mePut('bookmarks', { pins: next })) ? 'Saved to your private store.' : 'Saving failed. Try again.')
+    setNote('Saving…')
+    const saved = await mePut('bookmarks', { pins: next })
+    if (!saved) setPins(pins)
+    setNote(saved ? 'Saved to your private store.' : 'Saving failed. Try again.')
+    savingRef.current = false
+    setSaving(false)
   }
 
   return (
@@ -44,7 +53,7 @@ export default function Bookmarks() {
         <div className="grid gap-2">
           {PAGES.map((p) => (
             <label key={p.href} className="flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2 text-sm hover:bg-muted">
-              <input type="checkbox" className="size-4 accent-primary" checked={pins.includes(p.href)} onChange={() => toggle(p.href)} />
+              <input type="checkbox" className="size-4 accent-primary" checked={pins.includes(p.href)} disabled={saving} onChange={() => toggle(p.href)} />
               {p.label}
             </label>
           ))}

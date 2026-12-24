@@ -3,10 +3,16 @@ type: Architecture
 title: "Architecture"
 description: "How chirag127.com is built, styled, signed in and deployed (after the 2026-12-20 move to the root)."
 tags: [astro, architecture, data]
-generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-24T00:00:00Z" }
+sources:
+  - id: license
+    resource: https://github.com/chirag127/oriz-personal-me/blob/main/LICENSE
+    title: Original-code MIT license
 ---
 
 # Architecture
+
+[^license]: Repository LICENSE specifies MIT for original code.
 
 - Data: `scripts/fetch-data.ts` pulls public APIs into `public/data/*.json`. `refresh-data.yml` runs it daily
   and commits the snapshots, which are the source of truth. `pnpm build` never fetches.
@@ -19,7 +25,7 @@ generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
   `ORIZ_PATH_PREFIX`, so the kit BaseLayout never prefixes canonical URLs. It maps the
   `NEXT_PUBLIC_*` names that oriz-site CI uses to the `PUBLIC_*` names this site reads.
 - Layout: `src/layouts/Layout.astro` wraps the kit `PageFrame` (kit `Header` with Light, Dark, System menu
-  and Ctrl+K; kit `Sidebar`; kit `Footer` with the AGPL-3.0-or-later line and Privacy, Terms, Cookies links).
+  and Ctrl+K; kit `Sidebar`; kit `Footer` with the MIT line and Privacy, Terms, Cookies links).[^license]
   The sidebar (`aria-label="All pages"`) has one collapsible group per section (Work, Library, Me, Connect)
   from `sidebarGroups()` in `src/lib/nav.ts`; sub-pages show inside their parent page. On phones the groups
   move into the header menu. `public/_redirects` sends `/legal/*` to the shared oriz.in legal pages.

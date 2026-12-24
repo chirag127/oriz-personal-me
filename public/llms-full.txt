@@ -1,6 +1,6 @@
 # chirag127.com — Chirag Singhal
 
-Full-text export of chirag127.com for LLM ingestion. This is the complete content of the site as clean markdown. Live at https://chirag127.com. Source at https://github.com/chirag127/oriz-me (AGPL-3.0-or-later).
+Full-text export of chirag127.com for LLM ingestion. This is the complete content of the site as clean markdown. Live at https://chirag127.com. Source at https://github.com/chirag127/oriz-me (MIT).
 
 ## What this site is
 
@@ -79,7 +79,7 @@ Q: Can I hire you?
 A: Currently full-time employed. Freelance is closed. Long-form collaborations considered.
 
 Q: Can I reuse content from here?
-A: Yes. Code is AGPL-3.0-or-later. Prose is CC-BY-4.0. Attribution appreciated.
+A: Yes. Code is MIT. Prose is CC-BY-4.0. Attribution appreciated.
 
 ## Connect
 
@@ -102,5 +102,5 @@ A: Yes. Code is AGPL-3.0-or-later. Prose is CC-BY-4.0. Attribution appreciated.
 - Live app: https://chirag127.com
 - Info / about page: https://chirag127.github.io/oriz-me/
 - Source: https://github.com/chirag127/oriz-me
-- License: code AGPL-3.0-or-later, prose CC-BY-4.0
+- License: code MIT, prose CC-BY-4.0
 - Author: Chirag Singhal — hi@chirag127.in

@@ -78,18 +78,18 @@ export function ChatWindow({ onClose, inline = false }: { onClose?: () => void; 
   const [loading, setLoading] = useState(false);
   const [showStarters, setShowStarters] = useState(true);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const contextRef = useRef<CtxRecord[]>([]);
-
-  // The corpus is a static file built with the site, so a refresh ships new
-  // facts; a visitor's first question waits at most one small fetch.
-  useEffect(() => {
-    let alive = true;
-    fetch('/ai/context.json')
+  const contextRef = useRef<Promise<CtxRecord[]> | null>(null);
+  const loadContext = useCallback(() => {
+    contextRef.current ??= fetch('/ai/context.json')
       .then((r) => (r.ok ? r.json() : []))
-      .then((d) => { if (alive && Array.isArray(d)) contextRef.current = d; })
-      .catch(() => {});
-    return () => { alive = false; };
+      .then((d): CtxRecord[] => Array.isArray(d) ? d : [])
+      .catch(() => []);
+    return contextRef.current;
   }, []);
+
+  // Start loading on mount and share the same promise with the first question.
+  // Unavailable context retains the existing context-free fallback.
+  useEffect(() => { void loadContext(); }, [loadContext]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -104,7 +104,7 @@ export function ChatWindow({ onClose, inline = false }: { onClose?: () => void; 
     setInput('');
     setLoading(true);
     try {
-      const reply = await callLLM(next, contextRef.current);
+      const reply = await callLLM(next, await loadContext());
       setMessages(m => [...m, { role: 'assistant', content: reply }]);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -112,7 +112,7 @@ export function ChatWindow({ onClose, inline = false }: { onClose?: () => void; 
     } finally {
       setLoading(false);
     }
-  }, [messages, loading]);
+  }, [messages, loading, loadContext]);
 
   return (
     <div className={inline ? 'twin-inline' : 'twin-panel'} style={{

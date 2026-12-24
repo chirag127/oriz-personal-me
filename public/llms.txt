@@ -50,5 +50,5 @@ Client-only Astro + React islands. Data pulled from ~30 APIs at build time into 
 
 ## About this project
 - [Info page](https://chirag127.github.io/oriz-me/): what this site is and how it is built.
-- [Source](https://github.com/chirag127/oriz-me): repository, AGPL-3.0-or-later.
+- [Source](https://github.com/chirag127/oriz-me): repository, MIT.
 - [Full text for LLMs](https://chirag127.com/llms-full.txt): complete site content as markdown.
