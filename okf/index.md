@@ -14,6 +14,6 @@ Repository-local durable knowledge lives in this plain Markdown bundle.
 
 ## Topics
 
-- [architecture](architecture.md): build, layout, privacy, sign-in and deploy.
-- [commands](commands.md): pnpm scripts and expected output.
-- [decisions](decisions.md): owner decisions, including the 2026-12-20 move to the root of chirag127.com.
+* [architecture](architecture.md) - How chirag127.com is built, styled, signed in and deployed (after the 2026-12-20 move to the root).
+* [commands](commands.md) - pnpm scripts for oriz-personal-me and what healthy output looks like.
+* [decisions](decisions.md) - Design decisions for oriz-personal-me (formerly chirag-me), including the 2026-12-17 grill rounds that move the personal site to oriz.in/me/.

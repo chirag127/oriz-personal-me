@@ -22,7 +22,7 @@ Run in `.`; commands come from `package.json`.
 
 ## Rules
 
-- Main only, conventional commits, noreply identity. betterleaks and the identity grep before every push.
+- Keep `main` as the default branch and preserve linear history; short-lived topic branches may prepare a PR without an already-open PR. Branch permission does not authorize publishing, worktrees, destructive commands, or switching a shared checkout with unrelated work. Use conventional commits and noreply identity; run betterleaks and the identity grep before every authorized push.
 - Base path is `/`. Internal links and fetches are root-relative. `pnpm test:base` fails on any `/me/` prefix or `oriz.in/me` in `dist/`. Old URLs are handled by `public/_redirects`.
 - Design: oriz-kit shell and theme only (shadcn/ui, Tailwind v4, Light, Dark and System). The kit packages are vendored tarballs in `vendor/` (copied from oriz-kit); never edit or push the kit from here, ask the ORIZ coordinator.
 - Colours: text uses kit tokens (`--foreground`, `--muted-foreground`, `--primary`). No hex text colours.

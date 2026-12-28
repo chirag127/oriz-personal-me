@@ -1,13 +1,14 @@
 ---
 import CardGrid from '@chirag127/oriz-shell/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
+import { SITE } from '~/lib/site'
 
 const LINKS = [
-  { label: 'GitHub', url: 'https://github.com/chirag127', desc: 'Open source work + 192+ repos' },
+  { label: 'GitHub', url: 'https://github.com/chirag127', desc: 'Public repositories and contributions' },
   { label: 'LinkedIn', url: 'https://linkedin.com/in/chirag127', desc: 'Professional profile' },
-  { label: 'oriz.in', url: 'https://oriz.in', desc: 'Personal hub — 192+ tools' },
+  { label: 'oriz.in', url: 'https://oriz.in', desc: 'Personal web-tool portfolio' },
   { label: 'blog.oriz.in', url: 'https://blog.oriz.in', desc: 'Technical writing' },
-  { label: 'Email', url: 'mailto:chirag@oriz.in', desc: 'chirag@oriz.in' },
+  { label: 'Email', url: `mailto:${SITE.email}`, desc: SITE.email },
   { label: 'npm', url: 'https://www.npmjs.com/~chirag127', desc: 'Published packages' },
 ]
 ---

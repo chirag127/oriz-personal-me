@@ -1,11 +1,12 @@
 /**
- * Public profile facts ported on 2026-12-20 from the old chirag127.com site
- * (repo chirag127/chirag127.com, src/data/profile.ts at 21a8fc5). Only facts that exist there are here.
- * Never add phone numbers, pay, family, home or office city, or job-search targets.
+ * Public profile reviewed against resume/cv.md and article-digest.md on 2026-12-28.
+ * Employment, education and learning are self-reported. Project descriptions
+ * reflect reviewed source, not live testing or issuer attestation.
+ * Never add private contacts, pay, family, cities or job-search targets.
  */
 
 export const SUMMARY =
-  'Software engineer with 3+ years across backend, full-stack and applied AI. I build APIs, event-driven pipelines, retrieval (RAG) systems and tools for AI agents. At Tata Consultancy Services I work on SAP CPQ (Configure, Price, Quote) and Lead-to-Cash, and build AI tooling that speeds up that work. Outside the day job I build oriz.in, a family of free, privacy-first web tools, and open-source MCP servers.'
+  'Software engineer working across backend development, full-stack applications and applied AI. I support SAP CPQ and Lead-to-Cash at Tata Consultancy Services, following food-commerce development at QRsay.com. My public work includes browser extensions, publishing tools, agent-plugin generation and contributions to database operations, asynchronous event handling and provider compatibility.'
 
 export interface Role {
   title: string
@@ -24,11 +25,11 @@ export const ROLES: Role[] = [
     start: 'Jun 2025',
     end: 'Present',
     points: [
-      'Support the SAP CPQ (Configure, Price, Quote) Lead-to-Cash platform across 20+ functional areas: bill of materials and pricing, opportunity management, quote info and terms, deal reviews and approvals, provisioning, contracting, order-based value (OBV) and public cloud order management.',
-      'Built a hybrid-RAG search and documentation system over the CPQ onboarding knowledge base (100+ videos, 40+ decks): dense embeddings plus BM25 plus reranking.',
-      'Automate pricing and configuration validation, testing and CI/CD workflows in Python.',
-      'Build React dashboards that show backend configuration state.',
-      'Diagnose configuration, pricing and quote-lifecycle issues in an Agile team.',
+      'Support SAP CPQ (Configure, Price, Quote) and Lead-to-Cash workflows, diagnosing configuration, pricing and quote-lifecycle issues in an Agile team.',
+      'Work with product configuration, bill of materials, pricing, opportunity management, quote information, deal reviews, contracting, provisioning and cloud order management.',
+      'Build documentation-search tooling using hybrid retrieval for onboarding material.',
+      'Automate pricing and configuration validation with Python and contribute to regression testing and CI/CD workflows.',
+      'Build React dashboards that expose backend configuration state.',
     ],
   },
   {
@@ -38,48 +39,82 @@ export const ROLES: Role[] = [
     start: 'Jul 2023',
     end: 'May 2025',
     points: [
-      'Built and maintained a food-commerce platform end to end with Python, Node.js and MongoDB.',
-      'Designed an event-driven order pipeline on Apache Kafka that keeps orders in sync across outlets under peak load.',
-      'Integrated the Razorpay payment gateway with HMAC-verified webhooks.',
-      'Cut API response times with query optimisation, indexing and Redis caching. Built React components.',
+      'Built and maintained a food-commerce platform with Python, Node.js and MongoDB.',
+      'Designed an event-driven order pipeline using Apache Kafka to synchronize orders across outlets.',
+      'Integrated Razorpay payments with HMAC-verified webhooks.',
+      'Worked on database queries, indexing, Redis caching and modular React components.',
     ],
   },
 ]
 
-/** SAP CPQ strengths, as listed on the old site. */
 export const CPQ_COMPETENCIES = [
-  { area: 'Product configuration', text: 'Bill of materials, configurable products, attributes, compatibility rules and product hierarchies.' },
-  { area: 'Pricing and quoting', text: 'Pricing rules, discount structures, quote design, proposal documents and deal review workflows.' },
-  { area: 'Lead-to-Cash flow', text: 'Opportunity management, quote info and terms, contracting, provisioning, OBV and cloud order management.' },
-  { area: 'Automation', text: 'Python checks for pricing and configuration, regression tests and CI/CD for quote-lifecycle changes.' },
-  { area: 'Knowledge systems', text: 'Hybrid-RAG search over onboarding material so new team members find answers faster.' },
+  { area: 'Product configuration', text: 'Configurable attributes, compatibility rules, product hierarchies and bill of materials.' },
+  { area: 'Pricing and quoting', text: 'Pricing rules, quote design, proposal documents and deal-review workflows.' },
+  { area: 'Lead-to-Cash support', text: 'Diagnosis of quoting, contracting, provisioning and cloud order-management issues.' },
+  { area: 'Automation', text: 'Configuration validation, regression checks, Python automation and API integration.' },
+  { area: 'Knowledge systems', text: 'Documentation-search tooling using hybrid retrieval for onboarding material.' },
 ] as const
 
 export const RESUME_PROJECTS = [
-  { name: 'rag-lens', url: 'https://github.com/chirag127/rag-lens', tech: ['Python', 'FastAPI', 'LanceDB', 'RAG', 'Evals'], text: 'Hybrid-RAG service: dense embeddings plus BM25, reciprocal rank fusion and cross-encoder reranking over LanceDB, served with FastAPI and Docker. A retrieval eval suite reports Recall@k, MRR and nDCG.' },
-  { name: 'Clear-Thought MCP Server', url: 'https://github.com/chirag127/Clear-Thought-MCP-server', tech: ['TypeScript', 'MCP SDK'], text: 'Model Context Protocol server that gives AI agents structured-thinking tools: sequential thinking, mental models, debugging approaches, decision frameworks and more.' },
-  { name: 'go-vault', url: 'https://github.com/chirag127/go-vault', tech: ['Go', 'gRPC', 'PostgreSQL', 'Redis', 'Prometheus'], text: 'Go gRPC microservice with Protocol Buffers, PostgreSQL through pgx, a Redis read-through cache and rate limiting, Prometheus metrics and graceful shutdown.' },
-  { name: 'agent-plugins', url: 'https://github.com/chirag127/agent-plugins', tech: ['TypeScript', 'Claude Code', 'MCP'], text: 'Marketplace of open-source plugins for AI coding agents: skills, sub-agents, MCP servers and hooks, generated from one source for several agent tools.' },
-  { name: 'OmniDistribute', url: 'https://github.com/chirag127/OmniDistribute', tech: ['TypeScript', 'Adapters', 'Resilience'], text: 'Idempotent content-distribution engine that publishes one Markdown source to many platforms. Adapter pattern with circuit breaker and retry for at-least-once delivery.' },
-  { name: 'deploy-kit', url: 'https://github.com/chirag127/deploy-kit', tech: ['Kubernetes', 'Terraform', 'Argo CD'], text: 'Reference GitOps deployment: Kustomize and Helm manifests (HPA, probes, NetworkPolicy), Terraform, Argo CD, Prometheus and Grafana.' },
+  { name: 'BookmarkMind', url: 'https://github.com/chirag127/bookmark-mind-bs-ext', tech: ['JavaScript', 'Manifest V3', 'Browser APIs', 'Provider adapters'], archived: false, text: 'Browser extension for bookmark categorization, saved-link chat and model comparison. Includes a shared provider adapter, model discovery, snapshot restoration and settings-export secrecy tests.' },
+  { name: 'Publish Everywhere', url: 'https://github.com/chirag127/publish-everywhere', tech: ['TypeScript', 'Publishing integrations', 'State persistence'], archived: false, text: 'Formerly OmniDistribute. Markdown publishing tool with platform integrations and retry handling. Checkpoint writes use an exclusive temporary file, flush and rename; corrupt state or failed saves stop publishing.' },
+  { name: 'Agent Plugins', url: 'https://github.com/chirag127/agent-plugins', tech: ['TypeScript', 'Code generation', 'Plugin validation'], archived: false, text: 'TypeScript generator for agent-plugin formats, with validation and regeneration checks. Organizes eight plugin source repositories; generator and CI tests use isolated fixtures and fake runners.' },
+  { name: 'YouTube AI Navigator', url: 'https://github.com/chirag127/youtube-ai-navigator-bs-ext', tech: ['JavaScript', 'Manifest V3', 'Gemini integration'], archived: false, text: 'Browser-extension project for summaries, transcript and segment navigation, and SponsorBlock integration. Includes Gemini clients, HTTP request handling and rate-limit infrastructure; live interoperability was not tested in the review.' },
+  { name: 'ORIZ', url: 'https://github.com/chirag127/oriz-site', tech: ['Astro', 'React', 'TypeScript', 'Cloudflare Workers'], archived: false, text: 'Personal web-tool portfolio with reusable interface packages, browser-side tools and data-oriented applications.' },
+  { name: 'ORIZ Portfolio Lab', url: 'https://github.com/chirag127/oriz-portfolio-lab', tech: ['TypeScript', 'Astro', 'React'], archived: false, text: 'Portfolio-allocation interface and financial calculations. The reviewed implementation is TypeScript/Astro/React; no validated investment returns are claimed.' },
+  { name: 'ORIZ IPO', url: 'https://github.com/chirag127/oriz-money-ipo', tech: ['Python', 'Data collection'], archived: false, text: 'IPO Grey Market Premium collection and ranking tooling. Data accuracy and delivery schedules were not tested in the review.' },
+  { name: 'ORIZ MMI', url: 'https://github.com/chirag127/oriz-money-mmi', tech: ['Data collection', 'Dashboards'], archived: false, text: 'Tickertape Market Mood Index collection and dashboard project. Data accuracy and delivery schedules were not tested in the review.' },
+  { name: 'ORIZ Nifty Signal', url: 'https://github.com/chirag127/oriz-money-nifty-signal', tech: ['Python', 'Market research'], archived: false, text: 'Valuation and sentiment research using index valuation inputs. No investment-performance claim is made.' },
+  { name: 'FII/DII Activity API', url: 'https://github.com/chirag127/fii-dii-activity-api', tech: ['Python', 'Data tooling'], archived: false, text: 'Tooling for Indian institutional-flow data. Data accuracy and delivery schedules were not tested in the review.' },
+  { name: 'Olivia', url: 'https://github.com/chirag127/olivia', tech: ['Python', 'Speech recognition', 'Voice commands'], archived: true, text: 'Archived voice-assistant project using faster-whisper, sounddevice and pyttsx3/SAPI5. Speech handling is separate from the command loop; local transcription requires available model files.' },
+  { name: 'sponsorblock-ai', url: 'https://github.com/chirag127/sponsorblock-ai', tech: ['Python', 'Classification', 'Training and inference'], archived: true, text: 'Archived sponsor-segment classification project with training, inference and submission modules, inference tests and a ModernBERT notebook. No accuracy or successful-training metric is claimed.' },
+  { name: 'Clear-Thought MCP Server', url: 'https://github.com/chirag127/Clear-Thought-MCP-server', tech: ['TypeScript', 'MCP SDK', 'Streamable HTTP'], archived: true, text: 'Archived MCP server with 12 registered structured-thinking tools and session-based Streamable HTTP alongside stdio. Includes integration-test compatibility updates for the SDK migration.' },
 ] as const
 
 export const SKILL_GROUPS = [
-  { title: 'Languages', items: ['Python (advanced)', 'TypeScript', 'JavaScript', 'Go', 'SQL', 'Bash'] },
-  { title: 'Backend', items: ['Node.js', 'FastAPI', 'Flask', 'Express', 'REST APIs', 'gRPC and Protocol Buffers', 'Microservices', 'Apache Kafka', 'OAuth2'] },
-  { title: 'Applied AI and LLMs', items: ['RAG pipelines (dense, BM25, RRF, reranking)', 'Vector search (LanceDB)', 'Retrieval and LLM evals (Recall@k, MRR, nDCG, LLM-as-judge)', 'MCP server development', 'Multi-agent orchestration and tool calling', 'Multi-provider LLMs (Gemini, Groq, Mistral, NVIDIA NIM, Cohere)', 'Prompt engineering', 'Scraping (Playwright, httpx, BeautifulSoup)'] },
-  { title: 'SAP CPQ and Lead-to-Cash', items: ['SAP CPQ configuration and pricing', 'Quote lifecycle', 'Deal reviews and approvals', 'Contracting and provisioning', 'Cloud order management', 'Python automation for CPQ checks'] },
-  { title: 'Data', items: ['PostgreSQL (Neon, Supabase, pgx)', 'MongoDB', 'Redis and Upstash', 'Turso (SQLite at the edge)'] },
-  { title: 'Cloud and DevOps', items: ['Docker', 'Kubernetes (Kustomize, Helm)', 'Terraform', 'Argo CD', 'Prometheus and Grafana', 'OpenTelemetry', 'Cloudflare Workers', 'GitHub Actions'] },
+  { title: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'] },
+  { title: 'Web development', items: ['React', 'Astro', 'Node.js', 'REST APIs', 'Browser-extension APIs'] },
+  { title: 'Data and integrations', items: ['MongoDB', 'Redis caching', 'SQL queries', 'Apache Kafka order flows', 'Razorpay webhooks'] },
+  { title: 'AI tooling', items: ['MCP integration', 'Provider adapters', 'Structured requests', 'Documentation retrieval'] },
+  { title: 'Testing and reliability', items: ['Unit and integration tests', 'Mocked providers', 'Asynchronous cancellation', 'Regression testing', 'State persistence', 'Git', 'GitHub', 'CI/CD'] },
+  { title: 'SAP CPQ and Lead-to-Cash', items: ['Configuration', 'Pricing validation', 'Quote lifecycle', 'Lead-to-Cash support'] },
 ] as const
 
 export const EDUCATION = [
-  { title: 'B.Tech, Computer Science and Engineering', org: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU)', years: '2020 to 2024', note: 'Rank 1 in the CSE branch (college topper).' },
-  { title: 'CBSE Class XII, Science', org: 'CBSE', years: '2020', note: 'Scored 97%.' },
+  { title: 'B.Tech, Computer Science and Engineering', org: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU)', years: '2020 to 2024', note: 'Self-reported CSE branch Rank 1 / college topper, recorded in the existing résumé.' },
+  { title: 'CBSE Class XII, Science', org: 'CBSE', years: '2020', note: 'Self-reported score: 97%.' },
 ] as const
 
 export const HONOURS = [
-  'JEE Advanced 2020: All India Rank 11870.',
-  'Claude Certified Associate, Foundations (Anthropic, 2026).',
-  'Rank 1 in the B.Tech CSE branch (college topper).',
+  'JEE Advanced 2020: All India Rank 11870 (self-reported).',
+  'Claude Certified Associate — Foundations, Anthropic (2026), listed in personal résumé records; issuer verification was not performed.',
+  'B.Tech CSE branch Rank 1 / college topper (self-reported).',
+] as const
+
+export const CREDENTIALS = [
+  { title: 'Claude Certified Associate — Foundations', issuer: 'Anthropic', year: '2026', note: 'Listed in personal résumé records. Issuer verification was not performed; no verification link is available in the reviewed evidence.' },
+] as const
+
+export const LEARNING = {
+  provider: 'Udemy Business via TCS',
+  topics: ['Python', 'MCP', 'Generative AI', 'Machine learning', 'Responsible AI', 'Agile', 'Communication'],
+  note: 'Self-reported learning from existing personal résumé records. Course completion and issuer attestation were not independently verified.',
+} as const
+
+export const CONTRIBUTIONS = [
+  { project: 'Screenpipe', label: 'PR #5114', url: 'https://github.com/screenpipe/screenpipe/pull/5114', text: 'Replaced per-segment speaker-backfill queries with a bounded CTE/window-function update and deterministic nearest-speaker selection; added reference-result, query-plan and concurrent-writer regressions.' },
+  { project: 'Screenpipe', label: 'PR #4876', url: 'https://github.com/screenpipe/screenpipe/pull/4876', text: 'Batched audio-retention deletion into parameter-bound groups within the existing transaction instead of issuing a statement per ID.' },
+  { project: 'Orca', label: 'PR #46771', url: 'https://github.com/stablyai/orca/pull/46771', text: 'Fixed stalled OpenCode transcript polling after bursts beyond the recovery window, preserving pageable history and incremental appends; added SQLite/fake-timer regression coverage.' },
+  { project: 'OpenCode', label: 'PR #65441', url: 'https://github.com/anomalyco/opencode/pull/65441', text: 'Fixed shared async-event cancellation after source completion so cancelled subscribers do not drain buffered events or receive terminal errors, while preserving uncancelled subscribers.' },
+  { project: 'Paseo', label: 'PR #10433', url: 'https://github.com/getpaseo/paseo/pull/10433', text: 'Fixed a terminal lifecycle race where an old disposer could remove a cleared and rebound terminal registration.' },
+  { project: 'OpenCode Workflows', label: 'PR #22', url: 'https://github.com/rphang/opencode-workflows/pull/22', text: 'Implemented opt-in retries with fresh child sessions, capped exponential backoff, cumulative usage accounting and persisted failed-attempt history, respecting stop and budget conditions.' },
+  { project: 'Microsoft SkillOpt', label: 'PR #128', url: 'https://github.com/microsoft/SkillOpt/pull/128', text: 'Extended the OpenAI-compatible Qwen backend with configurable completion-token fields and explicit temperature omission, including optimizer/target-specific configuration and regressions.' },
+  { project: 'OpenWhispr', label: 'PR #3676', url: 'https://github.com/OpenWhispr/openwhispr/pull/3676', text: 'Made Windows archive-extraction failures terminate and reject correctly, with corrupt-archive coverage.' },
+  { project: 'OpenWhispr', label: 'PR #3682', url: 'https://github.com/OpenWhispr/openwhispr/pull/3682', text: 'Fixed cross-platform process termination by propagating platform selection and handling Windows children without a PID.' },
+  { project: 'ScreenMind', label: 'PR #33', url: 'https://github.com/ayushh0110/ScreenMind/pull/33', text: 'Hardened agent path/filename handling and prevented unauthenticated replacement of an existing dashboard PIN during setup; added regressions.' },
+  { project: 'DSH Free Search', label: 'PR #183', url: 'https://github.com/DDDMUC/dsh-free-search/pull/183', text: 'Added configurable OpenAI-compatible search endpoints and model selection, citation extraction, URL normalization and sanitized failure messages.' },
+  { project: 'OmniRoute', label: 'PR #6440', url: 'https://github.com/cheaper-inference/OmniRoute/pull/6440', text: 'Added in-flight coalescing and short-lived response caching for model-catalog requests, with tests for shared and distinct request keys.' },
+  { project: 'OmniRoute', label: 'PR #20756', url: 'https://github.com/cheaper-inference/OmniRoute/pull/20756', text: 'Corrected English-language service/API error messages while preserving status codes and control flow.' },
+  { project: 'Career Ops', label: 'PR #9393', url: 'https://github.com/career-ops-hq/career-ops/pull/9393', text: 'Fixed HTML-to-text keyword matching for script/style closing tags with whitespace or attributes and added three regressions; AI assistance was disclosed.' },
+  { project: 'AdGuard Filters', label: 'PR #93898', url: 'https://github.com/AdguardTeam/AdguardFilters/pull/93898', text: 'Contributed a site-specific extended-CSS annoyance filter.' },
 ] as const

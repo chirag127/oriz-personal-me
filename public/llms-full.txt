@@ -1,106 +1,221 @@
 # chirag127.com — Chirag Singhal
 
-Full-text export of chirag127.com for LLM ingestion. This is the complete content of the site as clean markdown. Live at https://chirag127.com. Source at https://github.com/chirag127/oriz-me (MIT).
+> Software engineer working across backend development, full-stack applications, and applied AI. Professional facts below come from the reviewed résumé; personal media data is a snapshot, not a live guarantee.
 
-## What this site is
+## Read first
+- [Résumé](https://chirag127.com/resume/): current professional summary, experience, projects, and selected merged contributions.
+- [Full professional text](https://chirag127.com/llms-full.txt): reviewed résumé and site context, not a complete export of every page.
+- [About](https://chirag127.com/about/): education and background.
+- [Career](https://chirag127.com/work/career/): employment history.
+- [Projects](https://chirag127.com/work/projects/): personal projects; archived work is labeled.
+- [Skills](https://chirag127.com/work/skills/): skills connected to employment or reviewed source.
+- [Open source](https://chirag127.com/work/open-source/): selected contributions and public repositories.
+- [Contact](https://chirag127.com/contact/): hi@chirag127.com.
 
-Personal OS for Chirag Singhal — an "engineer's instrument bench." A public, static dashboard that aggregates and instruments a working life: professional portfolio and open-source work, a full media library, live coding activity, and personal life stats. Everything is public, free, and needs no account. No backend, no login, no tracking wall.
+## Other public sections
+- [Library](https://chirag127.com/library/): personal media shelves from committed third-party snapshots.
+- [Sources](https://chirag127.com/sources/): recorded feed status and provenance.
+- [Writing](https://chirag127.com/writing/): article snapshots and links.
+- [AI guide](https://chirag127.com/twin/): optional third-party AI using public reference context, not a trained replica of the owner.
 
-Tagline: "I build the systems you never see fail."
+## Boundaries
+Employment, education, honors, and learning are self-reported. No employer, university, or certification issuer attestation was performed. Reviewed public source is not proof of executed upstream tests, live provider compatibility, impact metrics, or sole authorship. Hiring availability, rates, and start dates are not established; ask by email.
 
-Chirag Singhal is a software engineer building backend and AI infrastructure — Python services, event pipelines, RAG systems — and instruments everything he makes. This site is the readout: work, open source, and the feeds of a day.
+Public pages require no account. Owner-only account, financial, and API surfaces are not public content and are not included here. The site uses Astro and React with Cloudflare Workers; this guide does not expose private records.
 
-## Home
+[Source repository](https://github.com/chirag127/oriz-personal-me)
 
-The home page shows a live channel readout: coding time over the last 7 days (WakaTime), GitHub repository count, Last.fm scrobbles, films logged (Trakt), and current Discord presence (Lanyard). Live now-playing track and recently watched films surface when data is present. Primary calls to action: "Trace the work" (projects) and Résumé.
+## Reviewed résumé
 
-Contact links: GitHub (github.com/chirag127), LinkedIn (linkedin.com/in/chirag127), email (hi@chirag127.in).
+# CV -- Chirag Singhal
 
-## Work
+**Location:** India
+**Email:** hi@chirag127.com
+**GitHub:** https://github.com/chirag127
+**LinkedIn:** https://www.linkedin.com/in/chirag127/
+**Portfolio:** https://chirag127.com
 
-The Work section is the professional portfolio.
+## Professional Summary
 
-- Career: experience and roles across backend and AI systems engineering.
-- Projects: shipped products and side projects.
-- Skills: programming languages, frameworks, and tooling.
-- Education: degrees and coursework.
-- Certifications: professional certifications earned.
-- Open Source: public GitHub repositories and contributions, with live repo and follower counts.
-- Writing: blog posts and long-form technical writing.
+Software engineer working across backend development, full-stack applications, and applied AI. Experience supporting SAP CPQ and Lead-to-Cash at Tata Consultancy Services and developing food-commerce software at QRsay.com. Open-source contributions span database operations, asynchronous event handling, transcript recovery, provider compatibility, and regression testing. Personal projects include browser extensions, publishing tools, and agent-plugin generation.
 
-## Library
+## Work Experience
 
-The Library section is a personal media catalog, pulled from streaming and tracking services at build time.
+### Tata Consultancy Services -- India
 
-- Music: Last.fm listening history — total scrobbles, top artists, top tracks, and listening stats. Live now-playing via ListenBrainz.
-- Movies: films watched and watchlist, sourced from Trakt with TMDB enrichment (posters, metadata).
-- TV Shows: shows currently watching and completed.
-- Anime: anime completed and plan-to-watch.
-- Manga: manga completed and plan-to-read.
-- Books: reading shelves — read, currently reading, and want-to-read.
-- Gaming: games played.
-- Videos: saved and watched video content.
-- Podcasts: podcast subscriptions.
-- Discover: cross-media recommendations.
-- Activity: a chronological feed of recent media activity across all categories.
+**Software Engineer**
+Jun 2025 - Present
 
-## Me
+- Support SAP CPQ (Configure, Price, Quote) and Lead-to-Cash workflows, diagnosing configuration, pricing, and quote-lifecycle issues in an Agile team.
+- Work with product configuration, bill of materials, pricing, opportunity management, quote information, deal reviews, contracting, provisioning, and cloud order management.
+- Build documentation-search tooling using hybrid retrieval for onboarding material.
+- Automate pricing and configuration validation with Python and contribute to regression testing and CI/CD workflows.
+- Build React dashboards that expose backend configuration state.
 
-The Me section is the personal, non-professional side.
+### QRsay.com -- Remote
 
-- About: introduction to who Chirag is.
-- Now: current focus and what he is working on right now (a /now page).
-- Story: background and personal journey.
-- Timeline: key life and career milestones.
-- Values: the principles he works and lives by.
-- Goals: current goals and targets.
-- Gear: hardware, devices, and tools he uses daily.
-- Philosophy: engineering and life philosophy.
-- Coding Activity: WakaTime coding time, language breakdown, and editor stats.
-- Productivity: productivity metrics and habits.
-- Dashboard: an aggregate life-stats dashboard.
-- Journal: journal entries.
-- Health: health and fitness stats.
-- Digital Twin: an AI chat trained on Chirag's public context — ask it about him.
-- FAQ: frequently asked questions.
+**Software Developer, Full Stack**
+Jul 2023 - May 2025
 
-## FAQ
+- Built and maintained a food-commerce platform with Python, Node.js, and MongoDB.
+- Designed an event-driven order pipeline using Apache Kafka to synchronize orders across outlets.
+- Integrated Razorpay payments with HMAC-verified webhooks.
+- Worked on database queries, indexing, Redis caching, and modular React components.
 
-Q: What do you do?
-A: Software engineer by day, building agent tooling and static sites by night.
+## SAP CPQ Competencies
 
-Q: Why oriz?
-A: Product / workspace brand.
+- Product configuration, configurable attributes, compatibility rules, and product hierarchies.
+- Pricing rules, quote design, proposal documents, and deal-review workflows.
+- Configuration validation, regression checks, Python automation, and API integration.
+- Diagnosis of quoting, contracting, provisioning, and Lead-to-Cash workflow issues.
 
-Q: Why no ads or subscriptions?
-A: Free tier or nothing. No card on file, donations only.
+## Projects
 
-Q: Can I hire you?
-A: Currently full-time employed. Freelance is closed. Long-form collaborations considered.
+### BookmarkMind
 
-Q: Can I reuse content from here?
-A: Yes. Code is MIT. Prose is CC-BY-4.0. Attribution appreciated.
+**JavaScript, Manifest V3, Browser APIs, Provider Integration**
 
-## Connect
+- Browser extension for bookmark categorization, saved-link chat, and model comparison.
+- Uses a shared provider adapter and model-discovery layer, with snapshot restoration for bookmark organization.
+- Includes tests for provider adapters and settings-export secrecy.
+- Fixed explicitly configured keyless local-provider selection and added offline regression tests for provider ordering, authentication failures, rate-limit cooldown, and fallback.
+- [Repository](https://github.com/chirag127/bookmark-mind-bs-ext)
 
-- Links: social and contact links in one place.
-- Contact: how to reach Chirag.
-- Account: owner access only. Public content stays free and needs no account.
+### Publish Everywhere (formerly OmniDistribute)
 
-## How it works (technical)
+**TypeScript, Publishing Integrations, State Persistence**
 
-- Built with Astro (static output) and React 19 islands, styled with Tailwind.
-- Data pulled from roughly 30 provider APIs at build time into static JSON files (public/data/*.json). No runtime backend.
-- Providers include GitHub, WakaTime, Last.fm, ListenBrainz, Trakt, TMDB, and Lanyard (Discord presence), among others. Each fetcher skips gracefully when its API key is absent.
-- Installable PWA via @vite-pwa/astro: the static shell is precached for offline use; /data and cross-origin requests are network-only so live stats are never served stale.
-- AI features (Digital Twin, Ask) use @chirag127/oz-ai, a client-side AI wrapper (g4f-based) — runs in the browser, no server key required.
-- Owner-only pages (net worth, pinned pages) sit behind Cloudflare Access; all other content is public.
-- Hosted on Cloudflare Pages. A scheduled GitHub Actions workflow refreshes the data snapshots.
+- Markdown publishing tool with platform integrations and retry handling.
+- Implemented checkpoint persistence using an exclusive temporary file, flush, and rename rather than overwriting state in place.
+- Made corrupt or unreadable state and failed checkpoint saves stop publishing instead of silently starting a fresh run.
+- Added regression coverage for interrupted writes, failed replacements, and Blogger publish/update checkpoint failures.
+- [Repository](https://github.com/chirag127/publish-everywhere) | [Contribution](https://github.com/chirag127/publish-everywhere/commit/183c113ef075a751ee3324bd2bbc835b932c42e4)
 
-## Meta
+### Agent Plugins
 
-- Live app: https://chirag127.com
-- Info / about page: https://chirag127.github.io/oriz-me/
-- Source: https://github.com/chirag127/oriz-me
-- License: code MIT, prose CC-BY-4.0
-- Author: Chirag Singhal — hi@chirag127.in
+**TypeScript, Code Generation, Plugin Validation**
+
+- Implemented a TypeScript generator and checks for agent-plugin formats, including validation and regeneration checks.
+- Organizes eight plugin source repositories for research, code navigation, formatting, build/test workflows, parallel workflows, UI guidance, knowledge tooling, and mixture-of-agents workflows.
+- Uses isolated fixtures and fake runners in generator/CI tests.
+- [Repository](https://github.com/chirag127/agent-plugins) | [Contribution](https://github.com/chirag127/agent-plugins/commit/fdf05b91621b671fbc55aabf5df45f495892797b)
+
+### YouTube AI Navigator
+
+**JavaScript, Manifest V3, Gemini Integration**
+
+- Browser-extension project for YouTube summaries, transcript/segment navigation, and SponsorBlock integration.
+- Contains Gemini clients, HTTP request handling, and rate-limit infrastructure.
+- [Browser-extension repository](https://github.com/chirag127/youtube-ai-navigator-bs-ext) | [Userscript repository](https://github.com/chirag127/youtube-ai-navigator-userscript)
+
+### Olivia — Archived
+
+**Python, Speech Recognition, Voice Commands**
+
+- Voice-assistant project with local transcription through faster-whisper, microphone capture through sounddevice, and speech output through pyttsx3/SAPI5.
+- Separates speech handling from the assistant command loop; local transcription requires the model to be available on the machine.
+- [Repository](https://github.com/chirag127/olivia)
+
+### sponsorblock-ai — Archived
+
+**Python, Classification, Training and Inference Pipelines**
+
+- Sponsor-segment classification project with model architecture, training, inference, and SponsorBlock submission modules.
+- Includes inference tests and a ModernBERT training notebook; no accuracy or successful-training metric is claimed.
+- [Repository](https://github.com/chirag127/sponsorblock-ai)
+
+### Clear-Thought MCP Server — Archived
+
+**TypeScript, Model Context Protocol, Streamable HTTP**
+
+- Registered 12 structured-thinking tools using the MCP SDK and implemented session-based Streamable HTTP alongside stdio.
+- Updated integration-test compatibility for the SDK migration.
+- [Repository](https://github.com/chirag127/Clear-Thought-MCP-server) | [Contribution](https://github.com/chirag127/Clear-Thought-MCP-server/commit/ff2aaaaae051c6c54c37cc7f337bbebdcacf6c47)
+
+### ORIZ
+
+**Astro, React, TypeScript, Cloudflare Workers**
+
+- Personal web-tool portfolio with reusable interface packages, browser-side tools, and data-oriented applications.
+- [Repository](https://github.com/chirag127/oriz-site)
+
+### Data and Market-Research Projects
+
+- **ORIZ Portfolio Lab:** TypeScript/Astro/React portfolio-allocation interface and financial calculations. [Repository](https://github.com/chirag127/oriz-portfolio-lab)
+- **ORIZ IPO:** Python IPO Grey Market Premium collection and ranking tooling. [Repository](https://github.com/chirag127/oriz-money-ipo)
+- **ORIZ MMI:** Tickertape Market Mood Index collection and dashboard project. [Repository](https://github.com/chirag127/oriz-money-mmi)
+- **ORIZ Nifty Signal:** Python valuation/sentiment research using index valuation inputs. [Repository](https://github.com/chirag127/oriz-money-nifty-signal)
+- **FII/DII Activity API:** Python tooling for Indian institutional-flow data. [Repository](https://github.com/chirag127/fii-dii-activity-api)
+
+## Selected Merged Open Source Contributions
+
+### Screenpipe
+
+- Replaced per-segment speaker-backfill queries with a bounded CTE/window-function update and deterministic nearest-speaker selection; added reference-result, query-plan, and concurrent-writer regression coverage. [PR #5114](https://github.com/screenpipe/screenpipe/pull/5114)
+- Batched audio-retention deletion into parameter-bound groups within the existing transaction rather than issuing statements per ID. [PR #4876](https://github.com/screenpipe/screenpipe/pull/4876)
+
+### Orca
+
+- Fixed stalled OpenCode transcript polling after bursts exceeding its recovery window, retaining pageable history and subsequent incremental appends. Added SQLite/fake-timer regression coverage. [PR #46771](https://github.com/stablyai/orca/pull/46771)
+
+### OpenCode
+
+- Fixed shared async-event cancellation after source completion so cancelled subscribers do not drain buffered events or receive terminal errors; preserved uncancelled subscribers. [PR #65441](https://github.com/anomalyco/opencode/pull/65441)
+
+### Paseo
+
+- Fixed a terminal lifecycle race where an old disposer could remove a cleared and rebound terminal registration. [PR #10433](https://github.com/getpaseo/paseo/pull/10433)
+
+### OpenCode Workflows
+
+- Implemented opt-in retries with fresh child sessions, capped exponential backoff, cumulative usage accounting, and persisted failed-attempt history while respecting stop and budget conditions. [PR #22](https://github.com/rphang/opencode-workflows/pull/22)
+
+### Microsoft SkillOpt
+
+- Extended the OpenAI-compatible Qwen backend with configurable completion-token fields and explicit temperature omission, with optimizer/target-specific configuration and regressions. [PR #128](https://github.com/microsoft/SkillOpt/pull/128)
+
+### OpenWhispr
+
+- Made Windows archive-extraction failures terminate and reject correctly, with corrupt-archive coverage. [PR #3676](https://github.com/OpenWhispr/openwhispr/pull/3676)
+- Fixed cross-platform process termination by propagating platform selection and handling Windows children without a PID. [PR #3682](https://github.com/OpenWhispr/openwhispr/pull/3682)
+
+### ScreenMind
+
+- Hardened agent path/filename handling and prevented unauthenticated replacement of an existing dashboard PIN during setup; added regression coverage. [PR #33](https://github.com/ayushh0110/ScreenMind/pull/33)
+
+### DSH Free Search
+
+- Added configurable OpenAI-compatible search endpoints and model selection, citation extraction, URL normalization, and sanitized failure messages. [PR #183](https://github.com/DDDMUC/dsh-free-search/pull/183)
+
+### OmniRoute
+
+- Added in-flight coalescing and short-lived response caching for model-catalog requests, with tests for shared and distinct request keys. [PR #6440](https://github.com/cheaper-inference/OmniRoute/pull/6440)
+- Corrected English-language service/API error messages while preserving status codes and control flow. [PR #20756](https://github.com/cheaper-inference/OmniRoute/pull/20756)
+
+### Career Ops and AdGuard
+
+- Fixed HTML-to-text keyword matching for script/style closing tags with whitespace or attributes and added three regression tests. [Career Ops #9393](https://github.com/career-ops-hq/career-ops/pull/9393)
+- Contributed a site-specific extended-CSS annoyance filter. [AdGuard Filters #93898](https://github.com/AdguardTeam/AdguardFilters/pull/93898)
+
+## Skills
+
+- **Languages:** Python, TypeScript, JavaScript, SQL, HTML, CSS.
+- **Web development:** React, Astro, Node.js, REST APIs, browser-extension APIs.
+- **Data and integrations:** MongoDB, Redis caching, SQL queries, Apache Kafka order flows, Razorpay webhooks.
+- **AI tooling:** MCP integration, provider adapters, structured requests, documentation retrieval.
+- **Testing and reliability:** Unit and integration tests, mocked providers, asynchronous cancellation, regression testing, state persistence, Git, GitHub, CI/CD.
+- **Domain experience:** SAP CPQ configuration, pricing validation, quote lifecycle, and Lead-to-Cash support.
+
+## Education
+
+- **B.Tech, Computer Science and Engineering**, Dr. A.P.J. Abdul Kalam Technical University (AKTU), 2020–2024.
+- **CBSE Class XII, Science**, 2020; reported score: 97%.
+
+## Honors and Learning
+
+- B.Tech CSE branch Rank 1 / college topper, as recorded in the existing résumé.
+- JEE Advanced 2020: All India Rank 11870.
+- Claude Certified Associate — Foundations, Anthropic (2026), listed in the existing résumé; issuer verification was not performed.
+- Udemy Business learning via TCS in Python, MCP, generative AI, machine learning, responsible AI, Agile, and communication.
+
+Employment, education, and learning are drawn from existing personal résumé records. Project descriptions reflect reviewed public source; linked contribution bullets identify specific changes, not sole authorship of upstream products. Detailed provenance and verification limits are kept in `article-digest.md`.

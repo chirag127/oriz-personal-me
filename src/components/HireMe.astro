@@ -1,8 +1,7 @@
 ---
+import { SITE } from '~/lib/site'
 /**
- * Closing plate for every page. The copy and the eight links are the canonical
- * contact block mandated by AGENTS.md; only the treatment changes, so no page can
- * drift into a different footer.
+ * Closing contact block for every page.
  *
  * `compact` collapses to a single row for pages where the footer would compete
  * with the only thing on the page (account, the résumé).
@@ -21,12 +20,12 @@ const year = new Date().getFullYear()
 
   <div class="hire-body">
     <div class="hire-lead">
-      <h3 id="hire-title">Hire me</h3>
-      <p class="hire-line">Chirag Singhal — building free, open APIs and tools.</p>
+      <h3 id="hire-title">Get in touch</h3>
+      <p class="hire-line">{SITE.name} — software engineering and open-source tools.</p>
     </div>
 
     <p class="hire-links">
-      <a class="hire-cta" href="mailto:chirag@oriz.in">chirag@oriz.in</a>
+      <a class="hire-cta" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <a href="https://github.com/chirag127">GitHub</a>
       <a href="https://www.linkedin.com/in/chirag127/">LinkedIn</a>
       <a href="https://x.com/singhal127">X</a>

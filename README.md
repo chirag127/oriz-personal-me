@@ -9,7 +9,7 @@ Chirag Singhal's personal site: work, a media library and life stats. Part of or
 ## What it does
 
 - **Work:** career (with SAP CPQ strengths), projects, skills, education, certifications and honours, open
-  source, writing (oriz.in and DEV feeds), resume (PDF, Typst source and a printable HTML page).
+  source, writing (oriz.in and DEV feeds), resume (current Markdown CV and a printable HTML page).
 - **Library:** music, movies, TV, anime, manga, books, gaming, videos, podcasts and an activity feed.
 - **Me:** now, story, timeline, values, goals, gear, coding activity, journal, health, digital twin, FAQ.
 - Data from about 30 public APIs is fetched on a schedule into `public/data/*.json`. The build only reads

@@ -1,48 +1,43 @@
 ---
 import Layout from '~/layouts/Layout.astro'
+import { ROLES } from '~/data/profile'
 
 const ERAS = [
   { range: '2026', items: [
-    ['Jul', 'Redesigned personal site — editorial minimal, Instrument Bench identity.'],
-    ['Jun', 'Adopted Open Knowledge Format. 793 concept files.'],
-    ['May', 'Shipped agent-fleet parity across Claude Code, OpenCode, Kilo, Antigravity.'],
+    ['Open source', 'Merged contributions to Screenpipe, Orca, OpenCode, Paseo, SkillOpt, OpenWhispr, and other projects. See the linked contribution record.'],
+    ['Projects', 'Browser extensions, publishing integrations, and agent-plugin generation. See the reviewed project portfolio.'],
   ]},
-  { range: '2025', items: [
-    ['Q4', 'Cloudflare-Pages-first hosting locked. 20 apps live.'],
-    ['Q3', 'Astro fleet template extracted from three sites.'],
+  { range: 'Jun 2025 – Present', items: [
+    ['TCS', 'Software Engineer working on SAP CPQ and Lead-to-Cash support, Python validation, and React dashboards.'],
+  ]},
+  { range: 'Jul 2023 – May 2025', items: [
+    ['QRsay.com', 'Full-stack software development for a food-commerce platform.'],
   ]},
   { range: '2020 – 2024', items: [
-    ['—', 'B.Tech CSE. College Topper — rank 1 in the batch. First paid engineering work.'],
+    ['Education', 'B.Tech in Computer Science and Engineering, AKTU.'],
   ]},
   { range: '2020', items: [
-    ['—', 'Class XII (CBSE), 97%. JEE Advanced AIR 11870.'],
+    ['Education', 'CBSE Class XII and JEE Advanced. Academic results are self-reported in the résumé.'],
   ]},
-  { range: '1998 – 2010', items: [
-    ['—', 'Childhood in India. First exposure to computers. Early programming attempts on Windows XP.'],
-  ]},
-]
-
-const ROLES = [
-  { title: 'Software Engineer', org: 'Current role', body: 'Enterprise software, backend systems, quote-to-cash flows.' },
-  { title: 'chirag127 / oriz', org: 'Side work · ongoing', body: 'The workspace, the fleet, the agents. Public, unpaid, ongoing.' },
 ]
 
 const ACHIEVEMENTS = {
-  Software: [
-    'chirag127/* — 40+ public repos, open source',
-    '@chirag127/astro-shell, @chirag127/astro-chrome — npm packages powering 20 sites',
-    'Upstream contributions across Astro, OpenCode, Kilo Code, various MCP servers',
+  'Engineering contributions': [
+    'Database batching and deterministic speaker matching in Screenpipe.',
+    'Transcript recovery in Orca and asynchronous cancellation in OpenCode.',
+    'Provider compatibility, lifecycle fixes, and regression tests across upstream projects.',
   ],
-  Writing: [
-    '793-file Open Knowledge Format bundle, public, cross-referenced',
-    'Daily journal since 2026-05',
+  'Personal projects': [
+    'BookmarkMind provider integration and offline regression coverage.',
+    'Publish Everywhere checkpoint persistence and failure handling.',
+    'Agent Plugins generation and validation tooling.',
   ],
 }
 ---
 <Layout title="Timeline" description="Chirag Singhal — timeline, work history, and public record">
   <div style="padding-top: 2rem; max-width: 640px;">
     <h1 class="page-title">Timeline &amp; Record</h1>
-    <p class="page-sub">Milestones, roles, and externally verifiable output.</p>
+    <p class="page-sub">Work and education from the résumé, with <a href="/work/open-source/">linked public contributions</a>. Employment and academic records are self-reported.</p>
 
     <section style="margin-top:2rem;">
       <p class="kicker">HISTORY</p>
@@ -70,11 +65,11 @@ const ACHIEVEMENTS = {
           <div style="padding: 12px 0; border-bottom: 1px solid var(--border);">
             <div style="font-family:var(--font-display);font-weight:600;font-size:14px;color: var(--foreground);">{r.title}</div>
             <div style="font-family:var(--font-mono);font-size:11px;color:var(--t-muted);margin:2px 0 4px;">{r.org}</div>
-            <p style="font-size:13px;color:var(--t-secondary);line-height:1.6;">{r.body}</p>
+            <p style="font-size:13px;color:var(--t-secondary);line-height:1.6;">{r.points[0]}</p>
           </div>
         ))}
       </div>
-      <p style="font-size:12px;color:var(--t-muted);margin-top:10px;">Full detail on the <a href="/work/career" style="color:var(--primary,#f97316);">career page</a>.</p>
+      <p style="font-size:12px;color:var(--t-muted);margin-top:10px;">Full detail on the <a href="/work/career/" style="color:var(--primary);">career page</a>.</p>
     </section>
 
     <section style="margin-top:2.5rem;">

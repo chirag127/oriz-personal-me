@@ -6,11 +6,11 @@ import { SITE } from '~/lib/site'
   <div class="page-header">
     <div class="kicker">CONTACT</div>
     <h1>Send a message</h1>
-    <p class="muted">I usually reply within a day. The form opens your mail app with the message ready to send.</p>
+    <p class="muted">The form opens your mail app with a draft for you to review and send.</p>
   </div>
 
   <div class="contact">
-    <form id="contact-form" novalidate>
+    <form id="contact-form">
       <label>Name
         <input name="name" required autocomplete="name" placeholder="Your name" />
       </label>
@@ -44,13 +44,12 @@ import { SITE } from '~/lib/site'
 </style>
 
 <script>
-  // A static site has no form backend worth trusting: Web3Forms needs an access
-  // key that would ship in the bundle, and the old form shipped the literal
-  // placeholder, so every submission failed silently. A mailto handoff needs no
-  // key, no server and no account, and the visitor sees the message they send.
+  import { SITE } from '~/lib/site'
+
+  // The visitor reviews and sends the draft in their own mail app.
   const form = document.getElementById('contact-form') as HTMLFormElement | null
   const status = document.getElementById('contact-status')
-  const email = document.querySelector('.hint a')?.textContent ?? 'chirag@oriz.in'
+  const email = SITE.email
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault()

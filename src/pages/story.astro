@@ -3,28 +3,28 @@ import Layout from '~/layouts/Layout.astro'
 
 const ORIGIN = [
   { title: 'The seed', body: 'Started as a scratchpad for personal utilities. Grew into a family of repos with shared branding, shared infrastructure, and shared rules.' },
-  { title: 'The taste', body: 'Free-tier only. No card on file. Donations only. Static by default. Editorial minimal design. Every rule captured in knowledge/.' },
+  { title: 'The taste', body: 'Prefer free and open-source tools, readable interfaces, and static pages where they fit. Keep project decisions and operating guidance alongside the source.' },
   { title: 'The path forward', body: '100-year lens. Build things that outlive the tools that made them.' },
 ]
 
 const HUNDRED_YEAR = [
-  { title: 'Storage', body: 'Git primary. Six-mirror strategy: GitHub, Codeberg, GitLab, Radicle, Sourcehut, self-hosted Gitea. Any three surviving preserves the tree.' },
-  { title: 'Format', body: 'Plain markdown. Open Knowledge Format frontmatter. No proprietary databases. No compiled artifacts that require a runtime.' },
-  { title: 'Hosting', body: 'Static HTML. Free tier on Cloudflare Pages and GitHub Pages. If both die, the git repos still render locally.' },
-  { title: 'License', body: 'CC-BY-4.0 for prose. MIT for code. Explicit reproduction and forking rights.' },
-  { title: 'Handoff', body: 'Executor with age key, sops passphrase, and a one-page runbook. Encrypted dead-drop.' },
+  { title: 'Source', body: 'Keep source code and documentation in version control so projects can be inspected and maintained.' },
+  { title: 'Format', body: 'Prefer readable Markdown, documented data formats, and explicit dependencies. Portability is a goal, not a guarantee.' },
+  { title: 'Hosting', body: 'Use static output where practical and document any server-side requirements. Hosting and provider availability can change.' },
+  { title: 'License', body: 'Check each repository’s license before reusing its code or prose; licenses are not assumed to be identical across projects.' },
+  { title: 'Maintenance', body: 'Keep setup instructions, focused tests, and clear ownership so another maintainer can understand the project.' },
 ]
 
 const HONEST = [
   { title: 'Craft', body: 'How do I balance breadth (many small repos) with depth (fewer, deeper ones)?' },
-  { title: 'Business', body: 'Is donations-only sustainable at family scale, or does it need a supporting engagement layer?' },
-  { title: 'Life', body: 'What’s the smallest set of habits that actually compound? Journaling suggests fewer than I thought.' },
+  { title: 'Sustainability', body: 'How can useful tools stay affordable to operate and straightforward to maintain?' },
+  { title: 'Learning', body: 'Which projects deserve deeper investment, and which are better kept as focused experiments?' },
 ]
 ---
-<Layout title="Story" description="Chirag Singhal — origin story, 100-year strategy, and open questions">
+<Layout title="Story" description="Chirag Singhal — project principles, maintainability goals, and open questions">
   <div style="padding-top: 2rem; max-width: 640px;">
     <h1 class="page-title">Story &amp; Long Game</h1>
-    <p class="page-sub">How the chirag127 / oriz family came to exist — and how it survives.</p>
+    <p class="page-sub">Principles and goals for the chirag127 / ORIZ projects, not claims of guaranteed longevity.</p>
 
     <section style="margin-top:2rem;">
       <p class="kicker">ORIGIN STORY</p>
@@ -39,8 +39,8 @@ const HONEST = [
     </section>
 
     <section style="margin-top:2.5rem;">
-      <p class="kicker">100-YEAR STRATEGY · LONG GAME</p>
-      <p style="font-size:13px;color:var(--t-secondary);line-height:1.6;margin:0.5rem 0 0.75rem;">How the archive survives 100 years without me maintaining it.</p>
+      <p class="kicker">MAINTAINABILITY GOALS</p>
+      <p style="font-size:13px;color:var(--t-secondary);line-height:1.6;margin:0.5rem 0 0.75rem;">How I aim to make projects easier to understand, reuse, and maintain.</p>
       <div style="display:flex;flex-direction:column;gap:0;">
         {HUNDRED_YEAR.map(p => (
           <div style="padding: 12px 0; border-bottom: 1px solid var(--border);">

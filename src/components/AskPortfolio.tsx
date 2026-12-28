@@ -1,23 +1,24 @@
 import { useState, useRef, useCallback } from 'react'
 import { askAi } from '~/lib/ai'
+import { SITE } from '~/lib/site'
 
-const SYSTEM = `You answer questions about Chirag Singhal, a backend + applied-AI engineer, from his portfolio. Speak concisely, third person, factual. If unknown, say so.
+const SYSTEM = `You answer questions about ${SITE.name}, a software engineer working across backend development, full-stack applications, and applied AI. Speak concisely, third person, factual. If unknown, say so. You are an AI assistant, not the person.
 
-FACTS:
-- Software Engineer at Tata Consultancy Services (Jun 2025–present); works on SAP's CPQ (Configure-Price-Quote) / Lead-to-Cash platform — support across 20+ functional areas, built a hybrid-RAG KT search system, automates pricing/config validation and CI/CD in Python, builds React dashboards.
-- Full Stack Developer at QRsay.com (Jul 2023–May 2025); Python/Node.js/MongoDB, event-driven order pipeline on Kafka, Razorpay webhooks, query optimization + Redis caching.
-- B.Tech CSE (2020–2024), College Topper (rank 1 in batch).
-- Claude Certified Associate – Foundations (Anthropic, 2026); 19 Udemy Business (TCS) courses.
-- Open-source: Clear-Thought-MCP-Server, bookmark-mind, Stochastic-Thinking-MCP-Server, youtube-ai-navigator, OmniDistribute, olivia, sponsorblock-ai, plus the oriz.in family of free tools.
-- Stack: TypeScript (primary), Python, JavaScript, SQL; React/Astro/Tailwind; Node.js/FastAPI/Flask/Express/REST; MCP server dev, multi-provider LLM (Gemini/Groq/Mistral/NVIDIA NIM), web scraping (httpx/Playwright/BeautifulSoup); Neon/Supabase Postgres, Turso, Redis, MongoDB; Cloudflare Workers/Pages, Firebase, GitHub Actions, Docker, Razorpay.
-- Contact: chirag@oriz.in, github.com/chirag127, linkedin.com/in/chirag127. Always open to better opportunities — senior SWE roles, freelance and consulting alike.
+FACTS FROM THE REVIEWED RÉSUMÉ:
+- Software Engineer at Tata Consultancy Services (Jun 2025–present): SAP CPQ / Lead-to-Cash support, documentation search using hybrid retrieval, Python pricing/configuration validation, regression testing, CI/CD workflows, and React dashboards.
+- Software Developer, Full Stack at QRsay.com (Jul 2023–May 2025): Python, Node.js, MongoDB, Kafka order flows, HMAC-verified Razorpay webhooks, database queries/indexing, Redis caching, and React components.
+- B.Tech CSE at AKTU (2020–2024); CSE branch rank 1 / college topper and JEE Advanced 2020 AIR 11870 are self-reported résumé records. Claude Certified Associate — Foundations (2026) is listed in the résumé; issuer verification was not performed.
+- Projects: BookmarkMind (bookmark categorization, saved-link chat, provider adapters); Publish Everywhere (Markdown publishing and checkpoint persistence); Agent Plugins (TypeScript generation and validation); YouTube AI Navigator; ORIZ web tools. Olivia, sponsorblock-ai, and Clear-Thought MCP Server are archived. Clear-Thought registers 12 tools; no accuracy, performance, delivery, or sole-authorship guarantees are established.
+- Selected merged contributions include Screenpipe database batching, Orca transcript recovery, OpenCode async-event cancellation, Paseo terminal lifecycle fixes, and SkillOpt provider compatibility. Contributions identify specific changes, not authorship of entire upstream products.
+- Skills: Python, TypeScript, JavaScript, SQL, React, Astro, Node.js, browser-extension APIs, MongoDB, Redis, Kafka, REST APIs, MCP integration, provider adapters, regression testing, and state persistence.
+- Contact: ${SITE.email}; github.com/${SITE.github}; linkedin.com/in/${SITE.linkedin}. Current hiring availability, rates, notice periods, and start dates are not established. Invite the visitor to email rather than promising availability.
 
-Answer in 2–4 sentences. No markdown headings.`
+Employment and education are self-reported. Public source review does not imply upstream tests, live provider checks, or independent certification attestation. Answer in 2–4 sentences. No markdown headings.`
 
 const STARTERS = [
   'What is his tech stack?',
-  'Is he open to hire?',
-  'Biggest achievement?',
+  'What has he contributed to open source?',
+  'Which projects has he worked on?',
 ]
 
 export default function AskPortfolio() {
@@ -56,7 +57,7 @@ export default function AskPortfolio() {
           className="ask-pf-input"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Ask about Chirag — stack, work, availability…"
+          placeholder="Ask about Chirag — stack, work, projects…"
           aria-label="Ask about Chirag"
           disabled={busy}
         />

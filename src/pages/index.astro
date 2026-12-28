@@ -3,6 +3,7 @@ import Layout from '~/layouts/Layout.astro'
 import { getLanyard } from '~/lib/api'
 import Bookmarks from '~/components/Bookmarks'
 import AskPortfolio from '~/components/AskPortfolio'
+import { SITE } from '~/lib/site'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
@@ -73,19 +74,19 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
 
     <div class="hero-copy">
       <p class="hero-eyeball"><span class="glow-dot" aria-hidden="true"></span> {discordStatus === 'online' ? 'signal live' : 'trace armed'} · backend & applied-AI engineer</p>
-      <h1 class="text-hero" style="text-wrap:balance">I build reliable systems and open tools.</h1>
+      <h1 class="text-hero" style="text-wrap:balance">Backend systems. Applied AI. Open tools.</h1>
       <p class="hero-lede">
         Chirag Singhal. Software engineer at TCS on SAP's CPQ / Lead-to-Cash platform, and an open-source builder —
-        MCP servers, browser extensions, and the oriz.in family of free tools. This site is the readout: work, open source, and the feeds of a day.
+        browser extensions, publishing tools, and agent-plugin generation. Explore the reviewed résumé, selected contributions, and personal media snapshots.
       </p>
       <div class="hero-ctas">
         <a href="/work/projects" class="btn-primary">Trace the work →</a>
-        <a href="/resume/chirag-singhal-resume.pdf" class="btn-ghost">Résumé</a>
+        <a href="/resume/" class="btn-ghost">Résumé</a>
       </div>
       <div class="hero-links">
         <a href="https://github.com/chirag127" target="_blank" rel="noopener" class="hero-link">github</a>
         <a href="https://linkedin.com/in/chirag127" target="_blank" rel="noopener" class="hero-link">linkedin</a>
-        <a href="mailto:chirag@oriz.in" class="hero-link">chirag@oriz.in</a>
+        <a href={`mailto:${SITE.email}`} class="hero-link">{SITE.email}</a>
       </div>
     </div>
   </section>
@@ -124,8 +125,8 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
         </a>
       )}
       <div class="readout">
-        <span class="rv">Top 1%</span>
-        <span class="rl">JEE Advanced</span>
+        <span class="rv">11870</span>
+        <span class="rl">JEE Advanced AIR · 2020</span>
       </div>
     </div>
   </section>
@@ -164,19 +165,19 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
       <div class="card-glow disc">
         <span class="disc-idx">01</span>
         <h3 class="disc-title">Backend engineering</h3>
-        <p class="disc-desc">Python, FastAPI, Node.js. Pricing/config validation, event pipelines on Kafka, Razorpay webhooks.</p>
-        <div class="tag-list"><span class="tech-chip">Python</span><span class="tech-chip">FastAPI</span><span class="tech-chip">Kafka</span><span class="tech-chip">Postgres</span></div>
+        <p class="disc-desc">Python and Node.js. Pricing/configuration validation, Kafka order flows, and HMAC-verified Razorpay webhooks.</p>
+        <div class="tag-list"><span class="tech-chip">Python</span><span class="tech-chip">Node.js</span><span class="tech-chip">Kafka</span><span class="tech-chip">MongoDB</span></div>
       </div>
       <div class="card-glow disc">
         <span class="disc-idx">02</span>
         <h3 class="disc-title">Applied AI</h3>
-        <p class="disc-desc">MCP servers, hybrid-RAG KT search, multi-provider LLM integration — Gemini, Groq, Mistral, NVIDIA NIM.</p>
+        <p class="disc-desc">Documentation retrieval, MCP integration, provider adapters, and regression tests for model-provider behavior.</p>
         <div class="tag-list"><span class="tech-chip">MCP</span><span class="tech-chip">RAG</span><span class="tech-chip">LLMs</span></div>
       </div>
       <div class="card-glow disc">
         <span class="disc-idx">03</span>
         <h3 class="disc-title">Open source</h3>
-        <p class="disc-desc">MCP servers, browser extensions, and the oriz.in family of free tools. Small, free, measured in public.</p>
+        <p class="disc-desc">Selected merged contributions in database operations, async cancellation, transcript recovery, and provider compatibility.</p>
         <div class="tag-list"><span class="tech-chip">Astro</span><span class="tech-chip">Workers</span><span class="tech-chip">TS</span></div>
       </div>
     </div>
@@ -189,23 +190,23 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
       <div class="card project-card">
         <div class="project-impact">oriz.in</div>
         <h3 class="project-name">Oriz</h3>
-        <p class="project-desc">Free-forever family of small tools, apps, and content sites. Static + edge compute.</p>
+        <p class="project-desc">Personal web-tool portfolio with reusable interface packages, browser-side tools, and data-oriented applications.</p>
         <div class="tag-list"><span class="tech-chip">Astro</span><span class="tech-chip">Cloudflare</span></div>
         <a href="https://oriz.in" target="_blank" rel="noopener" class="project-link">oriz.in ↗</a>
       </div>
       <div class="card project-card">
-        <div class="project-impact">36★</div>
-        <h3 class="project-name">Clear-Thought-MCP-Server</h3>
-        <p class="project-desc">16 structured-thinking tools as a Model Context Protocol server. Clean TypeScript SDK surface.</p>
+        <div class="project-impact">Archived</div>
+        <h3 class="project-name">Clear-Thought MCP Server</h3>
+        <p class="project-desc">12 structured-thinking tool registrations with session-based Streamable HTTP alongside stdio.</p>
         <div class="tag-list"><span class="tech-chip">TypeScript</span><span class="tech-chip">MCP</span></div>
         <a href="https://github.com/chirag127/Clear-Thought-MCP-server" target="_blank" rel="noopener" class="project-link">github ↗</a>
       </div>
       <div class="card project-card">
-        <div class="project-impact">10★</div>
-        <h3 class="project-name">bookmark-mind</h3>
-        <p class="project-desc">Chrome extension auto-categorising bookmarks with a local LLM call — zero cloud round-trip.</p>
+        <div class="project-impact">Browser extension</div>
+        <h3 class="project-name">BookmarkMind</h3>
+        <p class="project-desc">Bookmark categorization, saved-link chat, model comparison, and snapshot restoration through a shared provider adapter.</p>
         <div class="tag-list"><span class="tech-chip">JS</span><span class="tech-chip">Chrome Ext</span></div>
-        <a href="https://bookmark-mind.oriz.in" target="_blank" rel="noopener" class="project-link">bookmark-mind.oriz.in ↗</a>
+        <a href="https://github.com/chirag127/bookmark-mind-bs-ext" target="_blank" rel="noopener" class="project-link">github ↗</a>
       </div>
     </div>
   </section>
@@ -216,7 +217,7 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
     <div class="timeline" style="padding-left:4px;">
       <div class="timeline-line"></div>
       <div class="timeline-item"><span class="tl-date">Jun 2025</span><span class="tl-text">Software Engineer at TCS — SAP CPQ / Lead-to-Cash, hybrid-RAG KT search</span></div>
-      <div class="timeline-item"><span class="tl-date">2026</span><span class="tl-text">Claude Certified Associate — Foundations (Anthropic)</span></div>
+      <div class="timeline-item"><span class="tl-date">2026</span><span class="tl-text">Claude Certified Associate — Foundations (résumé-listed; issuer not verified)</span></div>
       <div class="timeline-item"><span class="tl-date">2024</span><span class="tl-text">B.Tech CSE — College Topper</span></div>
       <div class="timeline-item timeline-item--dim"><span class="tl-date">2023</span><span class="tl-text">Full-stack at QRsay — Kafka order pipeline, Razorpay webhooks</span></div>
     </div>
@@ -226,7 +227,7 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
   <section class="section-block animate-in">
     <h2 class="kicker">Ask the bench · optional</h2>
     <div class="card ask-card">
-      <p class="ask-note">Query this portfolio. Free third-party AI models answer from the facts on this site: stack, work, availability. No login, no key. Do not enter private data.</p>
+      <p class="ask-note">Ask about stack, work, and projects. Third-party AI models use reviewed résumé facts and can make mistakes. Do not enter private data.</p>
       <AskPortfolio client:visible />
     </div>
   </section>

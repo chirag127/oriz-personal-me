@@ -1,47 +1,43 @@
 ---
 import CardGrid from '@chirag127/oriz-shell/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
+import { ROLES, SUMMARY } from '~/data/profile'
+
+const currentRole = ROLES[0]
 ---
+
 <Layout title="Work" description="Chirag Singhal — software engineering career, projects and skills">
-  <div style="padding-top: 2rem; max-width: 640px;">
+  <div class="work-overview">
     <h1 class="page-title">Work</h1>
-    <p class="page-sub">Software engineering career, projects, and skills overview.</p>
+    <p class="page-sub">{SUMMARY}</p>
 
-    <!-- Current role card -->
-    <div class="glass-card" style="padding: 16px; margin-bottom: 1.5rem;">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-        <span class="pulse-dot"></span>
-        <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color: var(--primary);">Current</span>
-      </div>
-      <div style="font-family:var(--font-display);font-weight:600;font-size:15px;color: var(--foreground);">Software Engineer</div>
-      <div style="font-size:13px;color:var(--t-secondary);margin-top:2px;">Tata Consultancy Services · Jun 2025 – Present</div>
-      <p style="font-size:12px;color:var(--t-tertiary);margin-top:8px;">SAP CPQ / Lead-to-Cash support across 20+ functional areas; hybrid-RAG KT search, Python pricing/config validation, React.js dashboards.</p>
-    </div>
+    <section class="card current-role" aria-labelledby="current-role-h">
+      <div class="kicker">CURRENT ROLE</div>
+      <h2 id="current-role-h">{currentRole.title}</h2>
+      <p>{currentRole.org} · {currentRole.start} – {currentRole.end}</p>
+      <p>{currentRole.points[0]}</p>
+      <p class="record-note">Employment details are self-reported.</p>
+    </section>
 
-    <!-- Quick stats -->
-    <div style="display:flex;gap:24px;margin-bottom:1.5rem;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-      {[['2+','Years Exp'],['7','Projects'],['15+','Technologies']].map(([v,l],i) => (
-        <>
-          <div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:1.5rem;color: var(--foreground);line-height:1;">{v}</div>
-            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--t-muted);margin-top:2px;">{l}</div>
-          </div>
-          {i < 2 && <div style="width:1px;background:var(--border);"></div>}
-        </>
-      ))}
-    </div>
-
-    <!-- Page links -->
     <CardGrid
       cols={2}
       label="Work pages"
       items={[
         { href: '/work/career/', title: 'Career', description: 'TCS and QRsay timeline.', arrow: true },
-        { href: '/work/projects/', title: 'Projects', description: 'Open-source repos and what they do.', arrow: true },
-        { href: '/work/skills/', title: 'Skills', description: 'Tech stack by category.', arrow: true },
-        { href: '/work/education/', title: 'Education', description: 'Degree and class rank.', arrow: true },
-        { href: '/work/certifications/', title: 'Certifications', description: 'Claude certification and Udemy courses.', arrow: true },
+        { href: '/work/projects/', title: 'Projects', description: 'Reviewed public projects, including clearly labeled archives.', arrow: true },
+        { href: '/work/open-source/', title: 'Open Source', description: 'Specific merged contributions with upstream PR links.', arrow: true },
+        { href: '/work/skills/', title: 'Skills', description: 'Practices connected to employment and reviewed source.', arrow: true },
+        { href: '/work/education/', title: 'Education', description: 'Self-reported academic records.', arrow: true },
+        { href: '/work/certifications/', title: 'Certifications and Learning', description: 'Personal records with verification limits.', arrow: true },
       ]}
     />
   </div>
 </Layout>
+
+<style>
+  .work-overview { padding-top: 2rem; max-width: 820px; }
+  .current-role { padding: 1.25rem; margin: 1.5rem 0; }
+  .current-role h2 { margin: 0.5rem 0; font-family: var(--font-display); font-size: 1.1rem; color: var(--foreground); }
+  .current-role p { font-size: 0.9rem; line-height: 1.6; color: var(--muted-foreground); }
+  .current-role .record-note { font-size: 0.8rem; }
+</style>
