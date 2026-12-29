@@ -1,6 +1,5 @@
 ---
 import Layout from '~/layouts/Layout.astro'
-import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oz-ai'
 import TwinPage from '~/components/TwinPage'
 ---
 
@@ -14,7 +13,6 @@ import TwinPage from '~/components/TwinPage'
     </div>
 
     <div class="twin-chat-wrap"><TwinPage client:only="react" /></div>
-    <p class="twin-note">{AI_THIRD_PARTY_NOTICE}</p>
 
   </div>
 
@@ -27,7 +25,6 @@ import TwinPage from '~/components/TwinPage'
   .twin-sub { font-size: 14px; color: var(--t-2); margin: 0; }
   .twin-header { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
   .twin-chat-wrap { flex: 1; min-height: 0; }
-  .twin-note { font-size: 13px; color: var(--muted-foreground); margin: 0; }
 </style>
 
 <style>

@@ -1,32 +1,28 @@
 ---
 import Layout from '~/layouts/Layout.astro'
-import { getLanyard } from '~/lib/api'
 import Bookmarks from '~/components/Bookmarks'
 import AskPortfolio from '~/components/AskPortfolio'
 import { SITE } from '~/lib/site'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
-const lanyard = await getLanyard().catch(() => null)
-const discordStatus = lanyard?.discord_status ?? 'offline'
-
 const read = (f: string, fallback: any) => {
   try { return JSON.parse(readFileSync(join(process.cwd(), 'public/data', f), 'utf-8')) } catch { return fallback }
 }
 
-const ghUser      = read('github-user.json', { public_repos: 0, followers: 0 })
+const ghUser      = read('github-user.json', null)
 const traktStats  = read('trakt-stats.json', { movies: { watched: 0 }, shows: { watched: 0 } })
 const lfmUser     = read('lastfm-user.json', { playcount: '0' })
-const wakaStats   = read('wakatime-stats-7d.json', { human_readable: '0 hrs', languages: [] })
+const wakaStats   = read('wakatime-stats-7d.json', { human_readable: '', languages: [] })
 const lbNow       = read('lb-playing-now.json', null)
 const recentMovies= read('trakt-movies-enriched.json', [])
 
 const topLang    = wakaStats.languages?.[0]?.name ?? null
 const lastMovie  = recentMovies?.[0] ?? null
-const hasLiveData = Boolean(lbNow?.track || (lastMovie?._tmdb?.poster_path) || topLang)
+const hasActivityData = Boolean(lbNow?.track_metadata?.track_name || lastMovie?._tmdb?.poster || topLang)
 const scrobbles  = Number(lfmUser.playcount || 0).toLocaleString()
 
-// Hero strip: real facts from the committed snapshots. Each line shows only when its feed has data.
+// Facts from committed snapshots; each line appears only when its source has data.
 const repos      = read('github-repos.json', []) as any[]
 const lbAll      = read('lb-stats-all.json', { artists: [] })
 const npmPkgs    = read('npm-packages.json', []) as any[]
@@ -50,117 +46,28 @@ const hasScrobbles = Number(lfmUser.playcount || 0) > 0
 const hasFilms = Number(traktStats.movies?.watched || 0) > 0
 ---
 
-<Layout title="Chirag Singhal — Backend & Applied AI Engineer" description="Chirag Singhal, software engineer — SAP CPQ / Lead-to-Cash at TCS, MCP servers, browser extensions, and the oriz.in family of free tools. Portfolio, open source, and live coding/media feeds. Free, no signup.">
+<Layout title="Chirag Singhal — Backend & Applied AI Engineer" description="Chirag Singhal, software engineer at TCS working on SAP CPQ and Lead-to-Cash, backend systems, applied AI, and open-source tools.">
 
-  <!-- HERO: the bench powers on. A trace draws across the phosphor screen. -->
   <section class="hero animate-in">
-    <div class="signal-strip hero-strip">
-      {heroFacts.length > 0 && (
-        <ul class="hero-facts" aria-label="Latest from the feeds">
-          {heroFacts.map((x) => (
-            <li class="hero-fact">
-              <span class="hf-k">{x.k}</span>
-              <a class="hf-v" href={x.href} {...(x.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{x.v}</a>
-              {x.sub && <span class="hf-sub">{x.sub}</span>}
-            </li>
-          ))}
-        </ul>
-      )}
-      <svg class="waveform" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">
-        <path class="trace" fill="none" stroke="currentColor" stroke-width="2"
-          d="M0,60 L120,60 L150,60 L165,20 L180,100 L195,40 L210,60 L340,60 L360,60 L375,35 L390,85 L405,60 L560,60 L580,60 L595,10 L610,110 L625,60 L700,60 L715,30 L730,90 L745,60 L800,60" />
-      </svg>
-    </div>
-
     <div class="hero-copy">
-      <p class="hero-eyeball"><span class="glow-dot" aria-hidden="true"></span> {discordStatus === 'online' ? 'signal live' : 'trace armed'} · backend & applied-AI engineer</p>
-      <h1 class="text-hero" style="text-wrap:balance">Backend systems. Applied AI. Open tools.</h1>
+      <p class="hero-eyeball">Backend & applied AI engineer</p>
+      <h1 class="text-hero" style="text-wrap:balance">Chirag Singhal</h1>
       <p class="hero-lede">
-        Chirag Singhal. Software engineer at TCS on SAP's CPQ / Lead-to-Cash platform, and an open-source builder —
-        browser extensions, publishing tools, and agent-plugin generation. Explore the reviewed résumé, selected contributions, and personal media snapshots.
+        Software engineer at TCS working on SAP CPQ and Lead-to-Cash. I build backend systems, applied AI integrations, and open-source tools.
       </p>
       <div class="hero-ctas">
-        <a href="/work/projects" class="btn-primary">Trace the work →</a>
-        <a href="/resume/" class="btn-ghost">Résumé</a>
+        <a href="/work/projects" class="btn-primary">View projects →</a>
+        <a href="/resume/" class="btn-ghost">View résumé</a>
       </div>
       <div class="hero-links">
-        <a href="https://github.com/chirag127" target="_blank" rel="noopener" class="hero-link">github</a>
-        <a href="https://linkedin.com/in/chirag127" target="_blank" rel="noopener" class="hero-link">linkedin</a>
+        <a href="https://github.com/chirag127" target="_blank" rel="noopener" class="hero-link">GitHub</a>
+        <a href="https://linkedin.com/in/chirag127" target="_blank" rel="noopener" class="hero-link">LinkedIn</a>
         <a href={`mailto:${SITE.email}`} class="hero-link">{SITE.email}</a>
       </div>
     </div>
   </section>
-
-  <!-- READOUT BANK: instrument gauges, not a stat strip -->
   <section class="section-block animate-in">
-    <h2 class="kicker">Channel readout</h2>
-    <div class="readout-bank">
-      {hasWaka && (
-        <a href="/wakatime" class="readout">
-          <span class="rv">{wakaStats.human_readable}</span>
-          <span class="rl">coding · 7d</span>
-          {topLang && <span class="ru">{topLang}</span>}
-        </a>
-      )}
-      <a href="/work/open-source" class="readout">
-        <span class="rv">{ghUser.public_repos}+</span>
-        <span class="rl">github repos</span>
-      </a>
-      {hasScrobbles && (
-        <a href="/library/music/stats" class="readout">
-          <span class="rv">{scrobbles}</span>
-          <span class="rl">scrobbles</span>
-        </a>
-      )}
-      {hasFilms && (
-        <a href="/library/movies/watched" class="readout">
-          <span class="rv">{traktStats.movies?.watched ?? 0}</span>
-          <span class="rl">films logged</span>
-        </a>
-      )}
-      {ghUser.followers > 0 && (
-        <a href="https://github.com/chirag127?tab=followers" class="readout" target="_blank" rel="noopener">
-          <span class="rv">{ghUser.followers}</span>
-          <span class="rl">github followers</span>
-        </a>
-      )}
-      <div class="readout">
-        <span class="rv">11870</span>
-        <span class="rl">JEE Advanced AIR · 2020</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- INPUT SIGNALS: live feeds -->
-  {hasLiveData && (
-    <section class="section-block animate-in">
-      <h2 class="kicker">Input signals · live</h2>
-      <div class="signal-row">
-        {lbNow?.track && (
-          <div class="card signal-card">
-            <span class="live-badge">now playing</span>
-            <span class="signal-val">{lbNow.track} — {lbNow.artist}</span>
-          </div>
-        )}
-        {topLang && (
-          <div class="card signal-card">
-            <span class="live-badge">this week</span>
-            <span class="signal-val">Coding {topLang} · {wakaStats.human_readable}</span>
-          </div>
-        )}
-        {lastMovie?._tmdb?.poster_path && (
-          <a href="/library/movies/watched" class="poster-card poster-card--sm">
-            <img src={`https://image.tmdb.org/t/p/w185${lastMovie._tmdb.poster_path}`} alt={lastMovie.movie?.title ?? 'Last watched'} loading="lazy" />
-            <div class="overlay"><div class="overlay-title">{lastMovie.movie?.title}</div></div>
-          </a>
-        )}
-      </div>
-    </section>
-  )}
-
-  <!-- WHAT I MEASURE (what I do, in the bench idiom) -->
-  <section class="section-block animate-in">
-    <h2 class="kicker">Instruments</h2>
+    <h2 class="kicker">What I do</h2>
     <div class="grid-3 disc-grid">
       <div class="card-glow disc">
         <span class="disc-idx">01</span>
@@ -183,9 +90,8 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
     </div>
   </section>
 
-  <!-- SHIPPING LOG: featured builds -->
   <section class="section-block animate-in">
-    <h2 class="kicker">Shipping log</h2>
+    <h2 class="kicker">Featured projects</h2>
     <div class="projects-grid">
       <div class="card project-card">
         <div class="project-impact">oriz.in</div>
@@ -211,9 +117,8 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
     </div>
   </section>
 
-  <!-- TIMEBASE: highlights as a swept trace -->
   <section class="section-block animate-in">
-    <h2 class="kicker">Timebase</h2>
+    <h2 class="kicker">Experience & education</h2>
     <div class="timeline" style="padding-left:4px;">
       <div class="timeline-line"></div>
       <div class="timeline-item"><span class="tl-date">Jun 2025</span><span class="tl-text">Software Engineer at TCS — SAP CPQ / Lead-to-Cash, hybrid-RAG KT search</span></div>
@@ -223,9 +128,83 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
     </div>
   </section>
 
-  <!-- ASK THE BENCH: optional AI probe over portfolio content -->
+  <section class="section-block animate-in" aria-labelledby="snapshots-heading">
+    <h2 id="snapshots-heading" class="kicker">Activity snapshots</h2>
+    <p class="snapshot-note">These figures and activity come from saved data, not live feeds, and may be out of date. The seven-day coding window is relative to when its snapshot was captured.</p>
+    {heroFacts.length > 0 && (
+      <ul class="hero-facts" aria-label="Highlights from saved snapshots">
+        {heroFacts.map((x) => (
+          <li class="hero-fact">
+            <span class="hf-k">{x.k}</span>
+            <a class="hf-v" href={x.href} {...(x.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{x.v}</a>
+            {x.sub && <span class="hf-sub">{x.sub}</span>}
+          </li>
+        ))}
+      </ul>
+    )}
+    <div class="readout-bank">
+      {hasWaka && (
+        <a href="/wakatime" class="readout">
+          <span class="rv">{wakaStats.human_readable}</span>
+          <span class="rl">coding · 7-day snapshot</span>
+          {topLang && <span class="ru">{topLang}</span>}
+        </a>
+      )}
+      {ghUser?.public_repos != null && (
+        <a href="/work/open-source" class="readout">
+          <span class="rv">{ghUser.public_repos}</span>
+          <span class="rl">GitHub repositories</span>
+        </a>
+      )}
+      {hasScrobbles && (
+        <a href="/library/music/stats" class="readout">
+          <span class="rv">{scrobbles}</span>
+          <span class="rl">scrobbles</span>
+        </a>
+      )}
+      {hasFilms && (
+        <a href="/library/movies/watched" class="readout">
+          <span class="rv">{traktStats.movies?.watched ?? 0}</span>
+          <span class="rl">films logged</span>
+        </a>
+      )}
+      {ghUser?.followers > 0 && (
+        <a href="https://github.com/chirag127?tab=followers" class="readout" target="_blank" rel="noopener">
+          <span class="rv">{ghUser.followers}</span>
+          <span class="rl">GitHub followers</span>
+        </a>
+      )}
+      <div class="readout">
+        <span class="rv">11870</span>
+        <span class="rl">JEE Advanced AIR · 2020</span>
+      </div>
+    </div>
+    {hasActivityData && (
+      <div class="signal-row">
+        {lbNow?.track_metadata?.track_name && (
+          <div class="card signal-card">
+            <span class="snapshot-label">Track in saved snapshot</span>
+            <span class="signal-val">{lbNow.track_metadata.track_name} — {lbNow.track_metadata.artist_name}</span>
+          </div>
+        )}
+        {topLang && (
+          <div class="card signal-card">
+            <span class="snapshot-label">Coding snapshot · 7 days</span>
+            <span class="signal-val">{topLang} · {wakaStats.human_readable}</span>
+          </div>
+        )}
+        {lastMovie?._tmdb?.poster && (
+          <a href="/library/movies/watched" class="poster-card poster-card--sm">
+            <img src={lastMovie._tmdb.poster} alt={lastMovie.movie?.title ?? 'Last watched film'} loading="lazy" />
+            <div class="overlay"><div class="overlay-title">{lastMovie.movie?.title}</div></div>
+          </a>
+        )}
+      </div>
+    )}
+  </section>
+
   <section class="section-block animate-in">
-    <h2 class="kicker">Ask the bench · optional</h2>
+    <h2 class="kicker">Ask about my work · optional</h2>
     <div class="card ask-card">
       <p class="ask-note">Ask about stack, work, and projects. Third-party AI models use reviewed résumé facts and can make mistakes. Do not enter private data.</p>
       <AskPortfolio client:visible />
@@ -237,18 +216,16 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
 
 </Layout>
 
-<style is:global>
-  .hero { padding-top: 1rem; }
-  .hero-strip { padding: 34px 0 0; margin-bottom: 1.75rem; }
-  .hero-strip .waveform { height: 120px; }
-  .hero-facts { list-style: none; margin: 0; padding: 0 16px 6px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+<style>
+  .hero { padding-top: clamp(1.5rem, 4vw, 3rem); }
+  .hero-facts { list-style: none; margin: 0 0 1rem; padding: 1rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; background: var(--panel); border: 1px solid var(--hair); border-radius: var(--r-md); }
   .hero-fact { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .hf-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-foreground); }
-  .hf-v { font-weight: 600; font-size: 14px; color: var(--foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+  .hf-v { font-weight: 600; font-size: 14px; color: var(--foreground); overflow-wrap: anywhere; text-decoration: none; }
   .hf-v:hover { text-decoration: underline; text-underline-offset: 3px; }
   .hf-sub { font-size: 12px; color: var(--muted-foreground); }
   @media (max-width: 900px) { .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 480px) { .hero-facts { grid-template-columns: 1fr; } .hero-strip .waveform { height: 72px; } }
+  @media (max-width: 480px) { .hero-facts { grid-template-columns: 1fr; } }
   .hero-copy { max-width: 640px; }
   .hero-eyeball {
     font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
@@ -261,7 +238,8 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
   .hero-link { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); letter-spacing: 0.04em; transition: color var(--ease); }
   .hero-link:hover { color: var(--phosphor); }
 
-  .section-block { margin-top: 3rem; }
+  .section-block { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .snapshot-note { max-width: 680px; color: var(--ink-2); font-size: 14px; line-height: 1.6; margin: 0 0 1rem; }
 
   .readout-bank { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
   .readout { text-decoration: none; transition: border-color var(--ease), transform var(--ease); }
@@ -269,7 +247,8 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
   @media (max-width: 900px) { .readout-bank { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 480px) { .readout-bank { grid-template-columns: 1fr; } }
 
-  .signal-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+  .signal-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; margin-top: 1rem; }
+  .snapshot-label { font-family: var(--font-mono); color: var(--ink-3); font-size: 11px; }
   .signal-card { display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 220px; padding: 14px 16px; }
   .signal-val { font-size: 13px; color: var(--ink); line-height: 1.4; }
   .poster-card--sm { width: 74px; flex-shrink: 0; }
@@ -293,46 +272,43 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
   .tl-text { font-size: 13px; color: var(--ink-2); }
   .timeline-item--dim .tl-date { color: var(--ink-3); }
 
-  .pin-card { max-width: 620px; }
-  .pin-note { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin-bottom: 1rem; }
-
   .ask-card { max-width: 620px; }
   .ask-note { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin-bottom: 1rem; }
-  .ask-pf-bar {
+  .ask-card :global(.ask-pf-bar) {
     display: flex; align-items: center; gap: 8px;
     background: var(--panel); border: 1px solid var(--hair);
     border-radius: var(--r-md); padding: 6px 10px;
     transition: border-color var(--ease);
   }
-  .ask-pf-bar:focus-within { border-color: var(--border-active); }
-  .ask-pf-prompt { font-family: var(--font-mono); color: var(--phosphor); font-size: 14px; }
-  .ask-pf-input {
+  .ask-card :global(.ask-pf-bar:focus-within) { border-color: var(--border-active); }
+  .ask-card :global(.ask-pf-prompt) { font-family: var(--font-mono); color: var(--phosphor); font-size: 14px; }
+  .ask-card :global(.ask-pf-input) {
     flex: 1; background: transparent; border: 0; outline: 0;
     color: var(--ink); font-family: var(--font-sans); font-size: 14px;
   }
-  .ask-pf-input::placeholder { color: var(--ink-3); }
-  .ask-pf-send {
+  .ask-card :global(.ask-pf-input::placeholder) { color: var(--ink-3); }
+  .ask-card :global(.ask-pf-send) {
     font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--phosphor); background: transparent;
     border: 1px solid color-mix(in srgb, var(--phosphor) 40%, transparent);
     border-radius: var(--r-sm); padding: 4px 10px; cursor: pointer;
     transition: background var(--ease), color var(--ease);
   }
-  .ask-pf-send:hover:not(:disabled) { background: var(--phosphor-glow); }
-  .ask-pf-send:disabled { opacity: 0.4; cursor: default; }
-  .ask-pf-starters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .ask-pf-chip {
+  .ask-card :global(.ask-pf-send:hover:not(:disabled)) { background: var(--phosphor-glow); }
+  .ask-card :global(.ask-pf-send:disabled) { opacity: 0.4; cursor: default; }
+  .ask-card :global(.ask-pf-starters) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ask-card :global(.ask-pf-chip) {
     font-family: var(--font-mono); font-size: 11px; color: var(--ink-3);
     background: transparent; border: 1px solid var(--hair);
     border-radius: 999px; padding: 3px 10px; cursor: pointer;
     transition: color var(--ease), border-color var(--ease);
   }
-  .ask-pf-chip:hover:not(:disabled) { color: var(--phosphor); border-color: var(--border-active); }
-  .ask-pf-chip:disabled { opacity: 0.4; cursor: default; }
-  .ask-pf-out {
+  .ask-card :global(.ask-pf-chip:hover:not(:disabled)) { color: var(--phosphor); border-color: var(--border-active); }
+  .ask-card :global(.ask-pf-chip:disabled) { opacity: 0.4; cursor: default; }
+  .ask-card :global(.ask-pf-out) {
     display: block; margin-top: 12px; padding: 12px 14px;
     background: var(--panel-2); border-left: 2px solid var(--phosphor);
     border-radius: var(--r-sm); font-size: 13.5px; color: var(--ink); line-height: 1.6;
   }
-  .ask-pf-scan { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+  .ask-card :global(.ask-pf-scan) { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
 </style>

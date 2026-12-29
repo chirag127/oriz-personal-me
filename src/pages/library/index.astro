@@ -1,113 +1,69 @@
 ---
-/**
- * /library — the index. Every library route is listed here exactly once, so the
- * hub stays the complete map even when a section is empty and the rail hides it.
- */
 import CardGrid from '@chirag127/oriz-astro/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
-import { readFileSync, existsSync } from 'fs'
-import { join } from 'path'
+import { loadLibraryList, mediaShelf, readingBooks } from '~/lib/library'
 
-const count = (file: string): number => {
-  const p = join(process.cwd(), 'public/data', file)
-  if (!existsSync(p)) return 0
-  try {
-    const d = JSON.parse(readFileSync(p, 'utf-8'))
-    return Array.isArray(d) ? d.length : d && typeof d === 'object' ? Object.keys(d).length : 0
-  } catch { return 0 }
-}
-
-type Link = { href: string; label: string; desc: string; files?: string[] }
-
+type Link = { href: string; label: string; desc: string; count?: number }
 const groups: { title: string; note: string; links: Link[] }[] = [
   {
-    title: 'Music',
-    note: 'Last.fm scrobbles, ListenBrainz as the second source',
-    links: [
-      { href: '/library/music/', label: 'Overview', desc: 'Recent scrobbles and what is playing now.' },
-      { href: '/library/music/top-artists/', label: 'Top artists', desc: 'Most played artists on Last.fm.', files: ['lastfm-top-artists.json'] },
-      { href: '/library/music/top-tracks/', label: 'Top tracks', desc: 'Most played tracks on Last.fm.', files: ['lastfm-top-tracks.json'] },
-      { href: '/library/music/stats/', label: 'Stats', desc: 'Lifetime listening numbers.', files: ['lastfm-user.json'] },
+    title: 'Music', note: 'Last.fm scrobbles, ListenBrainz as the second source', links: [
+      { href: '/library/music/', label: 'Overview', desc: 'Recent listening snapshots.' },
+      { href: '/library/music/top-artists/', label: 'Top artists', desc: 'Most played artists.' },
+      { href: '/library/music/top-tracks/', label: 'Top tracks', desc: 'Most played tracks.' },
+      { href: '/library/music/stats/', label: 'Stats', desc: 'Lifetime listening numbers.' },
     ],
   },
   {
-    title: 'Film and TV',
-    note: 'Watch history from Trakt, schedules and discovery from TMDB',
-    links: [
-      { href: '/library/movies/', label: 'Movies', desc: 'Every film logged on Trakt.', files: ['trakt-movies.json'] },
-      { href: '/library/movies/watched/', label: 'Watched', desc: 'Films watched, newest first.', files: ['trakt-movies.json'] },
-      { href: '/library/movies/watchlist/', label: 'Watchlist', desc: 'Films saved to watch next.', files: ['trakt-watchlist.json'] },
-      { href: '/library/tv/', label: 'TV shows', desc: 'Every show logged on Trakt.', files: ['trakt-shows.json'] },
-      { href: '/library/tv/watching/', label: 'Watching', desc: 'Shows in progress.', files: ['trakt-shows.json'] },
-      { href: '/library/tv/completed/', label: 'Completed', desc: 'Shows watched to the end.', files: ['trakt-shows.json'] },
+    title: 'Film and TV', note: 'Watch history from Trakt, schedules and discovery from TMDB', links: [
+      { href: '/library/movies/', label: 'Movies', desc: 'Recent films logged on Trakt.' },
+      { href: '/library/movies/watched/', label: 'Watched', desc: 'Films watched, newest first.' },
+      { href: '/library/movies/watchlist/', label: 'Watchlist', desc: 'Films saved to watch next.' },
+      { href: '/library/tv/', label: 'TV shows', desc: 'Shows logged on Trakt.' },
+      { href: '/library/tv/watching/', label: 'Recently watched', desc: 'Shows with recent watched episodes.' },
+      { href: '/library/tv/completed/', label: 'Logged shows', desc: 'Shows with watched episodes.' },
     ],
   },
   {
-    title: 'Anime and manga',
-    note: 'AniList first, MyAnimeList as the second source',
-    links: [
-      { href: '/library/anime/', label: 'Anime', desc: 'Anime lists from AniList.', files: ['anilist-anime-completed.json', 'anilist-anime-watching.json', 'anilist-anime-plan.json'] },
-      { href: '/library/anime/completed/', label: 'Finished anime', desc: 'Anime watched to the end.', files: ['anilist-anime-completed.json', 'mal-anime-completed.json'] },
-      { href: '/library/anime/plan-to-watch/', label: 'Plan to watch', desc: 'Anime saved for later.', files: ['anilist-anime-plan.json', 'mal-anime-plan.json'] },
-      { href: '/library/manga/', label: 'Manga', desc: 'Manga lists from AniList.', files: ['anilist-manga-completed.json', 'anilist-manga-reading.json', 'anilist-manga-plan.json'] },
-      { href: '/library/manga/completed/', label: 'Finished manga', desc: 'Manga read to the end.', files: ['anilist-manga-completed.json', 'mal-manga-completed.json'] },
-      { href: '/library/manga/plan-to-read/', label: 'Plan to read', desc: 'Manga saved for later.', files: ['anilist-manga-plan.json', 'mal-manga-plan.json'] },
+    title: 'Anime and manga', note: 'AniList first, MyAnimeList as the second source', links: [
+      { href: '/library/anime/', label: 'Anime', desc: 'Anime shelves and current watching.' },
+      { href: '/library/anime/completed/', label: 'Finished anime', desc: 'Anime watched to the end.', count: mediaShelf('anime', 'completed').length },
+      { href: '/library/anime/plan-to-watch/', label: 'Plan to watch', desc: 'Anime saved for later.', count: mediaShelf('anime', 'plan').length },
+      { href: '/library/manga/', label: 'Manga', desc: 'Manga shelves and current reading.' },
+      { href: '/library/manga/completed/', label: 'Finished manga', desc: 'Manga read to the end.', count: mediaShelf('manga', 'completed').length },
+      { href: '/library/manga/plan-to-read/', label: 'Plan to read', desc: 'Manga saved for later.', count: mediaShelf('manga', 'plan').length },
     ],
   },
   {
-    title: 'Books',
-    note: 'Shelves from Hardcover, covers from Hardcover and Open Library',
-    links: [
+    title: 'Books', note: 'Shelves from Hardcover and Open Library', links: [
       { href: '/library/books/', label: 'Overview', desc: 'All book shelves in one place.' },
-      { href: '/library/books/read/', label: 'Read', desc: 'Books finished.', files: ['hardcover-read.json'] },
-      { href: '/library/books/want-to-read/', label: 'Want to read', desc: 'Books saved for later.', files: ['hardcover-want.json'] },
-      { href: '/library/books/reading/', label: 'Reading', desc: 'Books in progress.', files: ['hardcover-reading.json', 'moonreader-books.json'] },
+      { href: '/library/books/read/', label: 'Read', desc: 'Books finished.', count: loadLibraryList('hardcover-read.json').length },
+      { href: '/library/books/want-to-read/', label: 'Want to read', desc: 'Books saved for later.', count: loadLibraryList('hardcover-want.json').length },
+      { href: '/library/books/reading/', label: 'Reading', desc: 'Books in progress.', count: readingBooks().length },
     ],
   },
   {
-    title: 'Everything else',
-    note: 'Games, videos, podcasts, and the combined feed',
-    links: [
-      { href: '/library/shelf/', label: 'Everything on the shelf', desc: 'Books, anime and manga in one list.', files: ['hardcover-read.json', 'hardcover-want.json', 'anilist-anime-completed.json', 'anilist-manga-completed.json'] },
-      { href: '/library/gaming/', label: 'Gaming', desc: 'Games I play.', files: ['games-enriched.json', 'games-manual.json'] },
-      { href: '/library/videos/', label: 'Videos', desc: 'Recent YouTube videos.', files: ['youtube-recent.json'] },
-      { href: '/library/podcasts/', label: 'Podcasts', desc: 'Shows I listen to.', files: ['podcasts-enriched.json'] },
-      { href: '/library/activity/', label: 'Activity feed', desc: 'Everything new, newest first.' },
+    title: 'Everything else', note: 'Games, videos, podcasts, and the combined feed', links: [
+      { href: '/library/shelf/', label: 'Everything on the shelf', desc: 'Books, anime and manga in one list.' },
+      { href: '/library/gaming/', label: 'Gaming', desc: 'Games I play.' },
+      { href: '/library/videos/', label: 'Videos', desc: 'Recent YouTube videos.' },
+      { href: '/library/podcasts/', label: 'Podcasts', desc: 'Shows I listen to.' },
+      { href: '/library/activity/', label: 'Activity feed', desc: 'Recent music, movies and anime.' },
       { href: '/library/discover/', label: 'Discover', desc: 'Trending films and shows from TMDB.' },
     ],
   },
 ]
-
-// Rows overlap (Watched and Movies read the same snapshot), so the headline total
-// counts each snapshot once rather than adding the per-row numbers together.
-const allFiles = new Set<string>()
-for (const g of groups) for (const l of g.links) for (const f of l.files ?? []) allFiles.add(f)
-const grandTotal = [...allFiles].reduce((n, f) => n + count(f), 0)
 ---
 
 <Layout title="Library" description="Every library section, with what is actually in it." active="/library/">
   <div class="page-header">
     <div class="kicker">LIBRARY</div>
     <h1>Media library</h1>
-    <p class="muted">
-      {grandTotal} items across {groups.length} collections. Counts come from the last data refresh;
-      <a href="/sources/">see which services are reporting</a>.
-    </p>
+    <p class="muted">Browse {groups.length} collections from the latest snapshots; <a href="/sources/">see which services are reporting</a>.</p>
   </div>
-
   {groups.map((g) => (
     <section class="group">
-      <div class="group-head">
-        <h2>{g.title}</h2>
-        <p>{g.note}</p>
-      </div>
-      <CardGrid
-        label={g.title}
-        items={g.links.map((l) => {
-          const n = l.files ? [...new Set(l.files)].reduce((s, f) => s + count(f), 0) : null
-          return { title: l.label, href: l.href, description: l.desc, badge: n === null ? undefined : n > 0 ? n : 'empty', arrow: true }
-        })}
-      />
+      <div class="group-head"><h2>{g.title}</h2><p>{g.note}</p></div>
+      <CardGrid label={g.title} items={g.links.map((l) => ({ title: l.label, href: l.href, description: l.desc, badge: l.count === undefined ? undefined : l.count > 0 ? l.count : 'empty', arrow: true }))} />
     </section>
   ))}
 </Layout>
@@ -115,9 +71,6 @@ const grandTotal = [...allFiles].reduce((n, f) => n + count(f), 0)
 <style>
   .group { margin-bottom: 2rem; }
   .group-head { margin-bottom: 8px; }
-  .group-head h2 {
-    margin: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--ink);
-  }
+  .group-head h2 { margin: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--ink); }
   .group-head p { margin: 2px 0 0; font-size: 0.76rem; color: var(--ink-3); }
-
 </style>

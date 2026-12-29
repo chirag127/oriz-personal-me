@@ -102,48 +102,7 @@ function decode(s: string) {
     </div>
   ) : (
     <div class="empty-view">
-      <div class="card setup-card">
-        <span class="kicker">SETUP GUIDE</span>
-        <h2>Connect your watch history</h2>
-        <p class="muted-sm">YouTube Data API v3 doesn't expose watch history. Use Google Takeout instead.</p>
-        <ol class="steps">
-          <li>
-            <span class="step-num">1</span>
-            <div>
-              <strong>Go to <a href="https://takeout.google.com" target="_blank" rel="noopener">takeout.google.com</a></strong>
-              <p>Sign in with your Google account.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <div>
-              <strong>Select "YouTube and YouTube Music"</strong>
-              <p>Deselect everything else. Under YouTube, choose <code>history</code> → <code>watch-history</code>.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <div>
-              <strong>Export as JSON</strong>
-              <p>Format: <code>JSON</code>. Delivery: Google Drive. Frequency: monthly.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num">4</span>
-            <div>
-              <strong>Run the parser</strong>
-              <p>The workflow at <code>.github/workflows/process-takeout.yml</code> writes <code>public/data/youtube-stats.json</code> and <code>youtube-recent.json</code>.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num">5</span>
-            <div>
-              <strong>Deploy</strong>
-              <p>This page re-reads the JSON at build time. Trigger a deploy or wait for the daily cron.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
+      <p class="muted-sm">No watch history is available in the latest snapshot.</p>
     </div>
   )}
 </Layout>
@@ -306,39 +265,6 @@ function decode(s: string) {
     margin-top: -0.5rem;
   }
 
-  /* Empty / setup */
   .empty-view { display: flex; flex-direction: column; gap: 1.25rem; }
-  .setup-card h2 { font-size: 1.1rem; font-weight: 600; margin: 0.3rem 0 0.5rem; }
   .muted-sm { font-size: 0.825rem; color: var(--muted-foreground); margin: 0 0 1.25rem; }
-  .steps {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-  .steps li { display: flex; gap: 0.9rem; align-items: flex-start; }
-  .step-num {
-    flex-shrink: 0;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--muted-foreground);
-  }
-  .steps li strong { font-size: 0.85rem; display: block; margin-bottom: 0.15rem; }
-  .steps li p { font-size: 0.78rem; color: var(--muted-foreground); margin: 0; }
-  .steps li a { color: inherit; }
-  .steps code {
-    font-size: 0.7rem;
-    background: rgba(255,255,255,0.06);
-    padding: 0.1em 0.35em;
-    border-radius: 4px;
-  }
 </style>

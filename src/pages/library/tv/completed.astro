@@ -23,10 +23,10 @@ const totalEp    = stats?.episodes?.watched ?? '—'
 const totalHours = Math.round((stats?.episodes?.minutes ?? 0) / 60)
 ---
 
-<Layout title="Completed Shows" active="/library/tv/">
+<Layout title="Logged Shows" active="/library/tv/">
   <div class="page-header">
-    <div class="kicker">TV · COMPLETED</div>
-    <h1>Completed Shows</h1>
+    <div class="kicker">TV · LOGGED</div>
+    <h1>Logged Shows</h1>
     <p class="muted">{totalShows} shows · {totalEp} episodes · {totalHours}h · via <a href="https://trakt.tv/users/chirag127" target="_blank" rel="noopener">Trakt.tv ↗</a></p>
   </div>
 
@@ -57,7 +57,7 @@ const totalHours = Math.round((stats?.episodes?.minutes ?? 0) / 60)
   <div style="margin-top:1.5rem">
     <CardGrid cols={2} label="More pages" items={[
       { title: 'All shows', href: '/library/tv/', description: 'Every show logged on Trakt.', arrow: true },
-      { title: 'Watching', href: '/library/tv/watching/', description: 'Shows in progress.', arrow: true },
+      { title: 'Recently watched', href: '/library/tv/watching/', description: 'Shows with recent watched episodes.', arrow: true },
     ]} />
   </div>
 </Layout>

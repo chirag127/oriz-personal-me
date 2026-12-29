@@ -8,6 +8,7 @@
  */
 import CardGrid from '@chirag127/oriz-astro/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
+import { readingBooks } from '~/lib/library'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
@@ -16,20 +17,16 @@ function loadJson(name: string) {
   catch { return [] }
 }
 
-let reading   = loadJson('hardcover-reading.json')
-const read      = loadJson('hardcover-read.json')
+const reading = readingBooks()
+const read = loadJson('hardcover-read.json')
 const wantToRead = loadJson('hardcover-want.json')
-
-if (!reading.length) {
-  try { reading = JSON.parse(readFileSync(join(process.cwd(), 'public/data/ol-reading.json'), 'utf-8')) } catch {}
-}
 ---
 
 <Layout title="Books" active="/library/books/">
   <div class="page-header">
     <div class="kicker">LIBRARY · BOOKS</div>
     <h1>Books</h1>
-    <p class="muted">via <a href="https://hardcover.app/@chirag127" target="_blank" rel="noopener">Hardcover ↗</a></p>
+    <p class="muted">Shelves from <a href="https://hardcover.app/@chirag127" target="_blank" rel="noopener">Hardcover ↗</a>; reading falls back to Open Library.</p>
   </div>
 
   <div class="stats-row">
@@ -44,23 +41,24 @@ if (!reading.length) {
     <>
       <div class="kicker" style="margin-bottom:0.5rem">CURRENTLY READING</div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:1.5rem">
-        {reading.map((b: any) => (
-          <a href={`https://hardcover.app/books/${b.slug}`} target="_blank" rel="noopener" class="book-row">
-            {b.cover && <img src={b.cover} alt={b.title} class="book-cover" loading="lazy" />}
+        {reading.map((b) => (
+          <div class="book-row">
+            {b.cover && <img src={b.cover} alt="" class="book-cover" loading="lazy" />}
             <div>
-              <div class="book-title">{b.title}</div>
-              <div class="book-author">{b.author}</div>
+              {b.href ? <a class="book-title" href={b.href} target="_blank" rel="noopener">{b.title}</a> : <div class="book-title">{b.title}</div>}
+              <div class="book-author">{b.sub}</div>
             </div>
-          </a>
+          </div>
         ))}
       </div>
     </>
   ) : (
-    <p class="muted" style="margin-bottom:1.5rem">No books in progress · <a href="https://hardcover.app/@chirag127" target="_blank" rel="noopener">Add on Hardcover ↗</a></p>
+    <p class="muted" style="margin-bottom:1.5rem">No books in progress in the latest snapshots.</p>
   )}
 
   <div style="margin-top:1.5rem">
     <CardGrid cols={2} label="More pages" items={[
+      { title: 'Reading', href: '/library/books/reading/', description: 'Books in progress.', badge: reading.length, arrow: true },
       { title: 'Read', href: '/library/books/read/', description: 'Books finished.', badge: read.length, arrow: true },
       { title: 'Want to read', href: '/library/books/want-to-read/', description: 'Books saved for later.', badge: wantToRead.length, arrow: true },
     ]} />

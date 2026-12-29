@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oz-ai';
 import { askAi, retrieve, type CtxRecord, type Message } from '~/lib/ai';
 import { SITE } from '~/lib/site';
 
@@ -187,6 +188,10 @@ export function ChatWindow({ onClose, inline = false }: { onClose?: () => void; 
         <div ref={bottomRef} />
       </div>
 
+      <p id={inline ? 'twin-inline-notice' : 'twin-floating-notice'} style={{
+        padding: '0 12px 8px', margin: 0, color: '#c1d0d8', fontSize: 11, lineHeight: 1.4, flexShrink: 0,
+      }}>{AI_THIRD_PARTY_NOTICE}</p>
+
       {/* Starter chips */}
       {showStarters && (
         <div style={{ padding: '0 12px 8px', display: 'flex', flexWrap: 'wrap', gap: 5, flexShrink: 0 }}>
@@ -215,6 +220,8 @@ export function ChatWindow({ onClose, inline = false }: { onClose?: () => void; 
             lineHeight: 1.5, transition: 'border-color 0.15s',
           }}
           placeholder="Ask me anything…"
+          aria-label="Ask the AI portfolio guide"
+          aria-describedby={inline ? 'twin-inline-notice' : 'twin-floating-notice'}
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(input); }}}

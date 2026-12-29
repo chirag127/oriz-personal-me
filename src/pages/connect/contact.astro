@@ -11,32 +11,37 @@ import { SITE } from '~/lib/site'
 
   <div class="contact">
     <form id="contact-form">
-      <label>Name
-        <input name="name" required autocomplete="name" placeholder="Your name" />
-      </label>
-      <label>Email
-        <input name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
-      </label>
-      <label>Message
-        <textarea name="message" required rows="5" placeholder="What's on your mind?"></textarea>
-      </label>
-      <button type="submit" class="btn-primary">Open in mail app</button>
-      <p class="hint" id="contact-status" role="status" aria-live="polite">
-        Or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> directly.
-      </p>
+      <fieldset id="contact-fields" disabled>
+        <label>Name
+          <input name="name" required autocomplete="name" placeholder="Your name" />
+        </label>
+        <label>Email
+          <input name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label>Message
+          <textarea name="message" required rows="5" placeholder="What's on your mind?"></textarea>
+        </label>
+        <button type="submit" class="btn-primary">Open in mail app</button>
+      </fieldset>
+      <p class="hint" id="contact-status" role="status" aria-live="polite"></p>
+      <noscript><p class="hint">JavaScript is needed to prepare a draft.</p></noscript>
+      <p class="hint">Or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> directly.</p>
     </form>
   </div>
 </Layout>
 
 <style>
   .contact { max-width: 480px; }
-  form { display: flex; flex-direction: column; gap: 14px; }
+  form, fieldset { display: flex; flex-direction: column; gap: 14px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--ink-2); }
   input, textarea {
     background: var(--panel); border: 1px solid var(--hair); border-radius: var(--r-md);
     padding: 9px 12px; font: inherit; font-size: 13.5px; color: var(--ink);
   }
-  input:focus, textarea:focus { border-color: var(--phosphor-dim); outline: none; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, .hint a:focus-visible {
+    outline: 2px solid var(--phosphor); outline-offset: 2px;
+  }
   textarea { resize: vertical; }
   .btn-primary { align-self: flex-start; margin-top: 2px; }
   .hint { font-size: 12px; color: var(--ink-3); margin: 0; }
@@ -48,6 +53,7 @@ import { SITE } from '~/lib/site'
 
   // The visitor reviews and sends the draft in their own mail app.
   const form = document.getElementById('contact-form') as HTMLFormElement | null
+  const fields = document.getElementById('contact-fields') as HTMLFieldSetElement | null
   const status = document.getElementById('contact-status')
   const email = SITE.email
 
@@ -66,7 +72,8 @@ import { SITE } from '~/lib/site'
     const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     window.location.href = href
     if (status) {
-      status.textContent = 'Your mail app should be open. If nothing happened, write to ' + email + ' directly.'
+      status.textContent = 'Your mail app should be open. If nothing happened, use the direct email link below.'
     }
   })
+  if (form && fields) fields.disabled = false
 </script>

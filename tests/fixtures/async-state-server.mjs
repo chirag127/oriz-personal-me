@@ -18,7 +18,7 @@ const mode = new URL(location.href).searchParams.get('mode');
 const Component = mode === 'twin' ? TwinPage : mode === 'floating' ? TwinWidget : mode === 'ask' ? AskPortfolio : Bookmarks;
 createRoot(document.getElementById('root')).render(<Component />);
 `
-const result = await build({ absWorkingDir: root, stdin: { contents: entry, loader: 'tsx', resolveDir: root }, bundle: true, write: false, platform: 'browser', format: 'esm', jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' }, alias: { '~': resolve(root, 'src') } })
+const result = await build({ absWorkingDir: root, stdin: { contents: entry, loader: 'tsx', resolveDir: root }, bundle: true, write: false, platform: 'browser', format: 'esm', jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{}' }, alias: { '~': resolve(root, 'src') } })
 const bundle = result.outputFiles[0].text
 createServer((req, res) => {
   if (req.url === '/fixture.js') {

@@ -1,6 +1,8 @@
 ---
 import Layout from '~/layouts/Layout.astro'
 import { RESUME_PROJECTS } from '~/data/profile'
+
+const technologies = [...new Set(RESUME_PROJECTS.flatMap((project) => project.tech))].sort((a, b) => a.localeCompare(b))
 ---
 
 <Layout title="Projects" description="Chirag Singhal — reviewed browser extensions, publishing tools, agent tooling and data projects." active={Astro.url.pathname}>
@@ -10,7 +12,18 @@ import { RESUME_PROJECTS } from '~/data/profile'
     <p class="muted">Selected public projects, reviewed on December 28, 2026. Descriptions reflect source review, not live-provider testing or measured impact. Archived projects are labeled explicitly.</p>
   </div>
 
-  <div class="projects-grid">
+  <form class="discovery" id="project-discovery" role="search" aria-label="Filter projects" hidden>
+    <div class="discovery-fields">
+      <div class="discovery-field"><label for="project-search">Search projects</label><input id="project-search" type="search" name="q" autocomplete="off" /></div>
+      <div class="discovery-field"><label for="project-technology">Technology</label><select id="project-technology" name="technology"><option value="">All technologies</option>{technologies.map((technology) => <option value={technology}>{technology}</option>)}</select></div>
+      <div class="discovery-field"><label for="project-status">Status</label><select id="project-status" name="status"><option value="">All statuses</option><option value="current">Current</option><option value="archived">Archived</option></select></div>
+      <button type="button" data-discovery-clear>Clear filters</button>
+    </div>
+    <p data-discovery-result role="status" aria-live="polite" aria-atomic="true"></p>
+    <p data-discovery-empty hidden>No projects match. Clear filters to see all projects.</p>
+  </form>
+
+  <div class="projects-grid" id="project-results">
     {RESUME_PROJECTS.map((project) => (
       <article class="card project-card">
         <div class="project-head">
@@ -29,8 +42,23 @@ import { RESUME_PROJECTS } from '~/data/profile'
   <p class="page-foot">For specific upstream changes, see <a href="/work/open-source/">selected merged contributions</a>. The <a href="https://github.com/chirag127?tab=repositories" target="_blank" rel="noopener noreferrer">full GitHub inventory</a> also includes forks and historical work; it is not an authorship or proficiency measure.</p>
 </Layout>
 
+<script>
+  import { RESUME_PROJECTS } from '~/data/profile'
+  import { matchesProject, setupWorkDiscovery } from '~/lib/work-discovery'
+
+  const form = document.querySelector<HTMLFormElement>('#project-discovery')!
+  setupWorkDiscovery({ form, cards: document.querySelectorAll<HTMLElement>('#project-results > article'), items: RESUME_PROJECTS, keys: ['q', 'technology', 'status'], matches: matchesProject, noun: 'project' })
+</script>
+
 <style>
   .page-header { max-width: 70ch; margin-bottom: 2rem; }
+  .discovery { margin-bottom: 1.5rem; }
+  .discovery-fields { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; }
+  .discovery-field { display: grid; gap: 0.3rem; flex: 1 1 10rem; font-size: 0.85rem; }
+  .discovery input, .discovery select, .discovery button { min-width: 0; min-height: 2.75rem; border: 1px solid var(--border); border-radius: 0.375rem; padding: 0.5rem 0.65rem; background: var(--background); color: var(--foreground); font: inherit; }
+  .discovery button { cursor: pointer; }
+  .discovery p { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--muted-foreground); }
+  [hidden] { display: none !important; }
   .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .project-card { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.25rem; }
   .project-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }

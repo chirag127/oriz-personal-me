@@ -1,9 +1,7 @@
 ---
-/*
- * Data pre-fetched to: public/data/moonreader-books.json
- * Source: Moon+ Reader Pro backup (moonreader-backup.zip dropped into public/data/ manually)
- */
 import Layout from '~/layouts/Layout.astro'
+import PosterGrid from '~/components/PosterGrid.astro'
+import { readingBooks } from '~/lib/library'
 import { readFileSync, existsSync } from 'fs'
 import { join } from 'path'
 
@@ -13,21 +11,23 @@ try {
   if (existsSync(dataPath)) books = JSON.parse(readFileSync(dataPath, 'utf-8'))
 } catch {}
 
+const reading = readingBooks()
 const inProgress = books.filter((b: any) => b.progress_pct > 0 && b.progress_pct < 100)
 const completed  = books.filter((b: any) => b.progress_pct === 100)
 ---
 
-<Layout title="Reading (Moon+)" active="/library/books/">
+<Layout title="Reading" active="/library/books/">
   <div class="page-header">
     <div class="kicker">BOOKS · READING</div>
     <h1>Currently Reading</h1>
-    <p class="muted">Moon+ Reader Pro · {inProgress.length} in progress, {completed.length} completed</p>
+    <p class="muted">{reading.length} books in the current reading shelf · Hardcover or Open Library</p>
   </div>
 
-  {books.length === 0 ? (
-    <p class="empty-state">Drop <code>moonreader-backup.zip</code> into <code>public/data/</code> to see your reading progress here.</p>
-  ) : (
+  <PosterGrid items={reading} empty="No books in progress in the latest snapshots." />
+
+  {(inProgress.length > 0 || completed.length > 0) && (
     <>
+      <h2 class="section-heading">Moon+ Reader progress (separate snapshot)</h2>
       {inProgress.length > 0 && (
         <section>
           <h2 class="section-heading">In Progress</h2>

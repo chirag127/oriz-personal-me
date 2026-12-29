@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback } from 'react'
+import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oz-ai'
 import { askAi } from '~/lib/ai'
 import { SITE } from '~/lib/site'
 
@@ -48,6 +49,7 @@ export default function AskPortfolio() {
 
   return (
     <div className="ask-pf">
+      <p id="ask-pf-notice" style={{ fontSize: 12, lineHeight: 1.5, margin: '0 0 10px', color: 'var(--ink-2)' }}>{AI_THIRD_PARTY_NOTICE}</p>
       <form
         className="ask-pf-bar"
         onSubmit={(e) => { e.preventDefault(); ask(q) }}
@@ -59,6 +61,7 @@ export default function AskPortfolio() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Ask about Chirag — stack, work, projects…"
           aria-label="Ask about Chirag"
+          aria-describedby="ask-pf-notice"
           disabled={busy}
         />
         <button className="ask-pf-send" type="submit" disabled={busy || !q.trim()}>

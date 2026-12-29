@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   // chirag127.com: static pages from dist/ plus a small Hono Worker for /api/*.
   // Deploy from this repo: `pnpm run worker:deploy` (build, then wrangler deploy).
-  "name": "oriz-site-me",
+  "name": "oriz-personal-me",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,

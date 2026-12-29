@@ -37,7 +37,7 @@ const hours         = Math.round((stats?.movies?.minutes ?? 0) / 60)
         <a href={`https://www.themoviedb.org/movie/${m.movie?.ids?.tmdb}`} target="_blank" rel="noopener" class="poster-card">
           {m._tmdb?.poster ? (
             <div class="poster-wrap">
-              <img src={`https://image.tmdb.org/t/p/w185${m._tmdb.poster}`} alt={m.movie?.title ?? ''}
+              <img src={m._tmdb.poster} alt={m.movie?.title ?? ''}
                 class="poster-img" loading="lazy" onerror="this.style.display='none'" />
               {m._tmdb?.rating && <span class="rating-badge">{m._tmdb.rating.toFixed(1)}</span>}
             </div>

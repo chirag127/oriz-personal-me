@@ -38,7 +38,7 @@ const feed: FeedItem[] = [
   ...anime.slice(0, 3).map((a: any) => ({
     type: 'ANIME',
     typeLabel: '◉',
-    title: a.node?.title ?? a.title ?? '',
+    title: a.entry?.title ?? a.node?.title ?? a.title ?? '',
     sub: 'watching',
     ts: undefined,
   })),
@@ -48,11 +48,7 @@ feed.sort((a, b) => (b.ts ?? 0) - (a.ts ?? 0))
 
 function timeAgo(uts?: number) {
   if (!uts) return ''
-  const diff = Math.floor(Date.now() / 1000 - uts)
-  if (diff < 60) return `${diff}s ago`
-  if (diff < 3600) return `${Math.floor(diff/60)}m ago`
-  if (diff < 86400) return `${Math.floor(diff/3600)}h ago`
-  return `${Math.floor(diff/86400)}d ago`
+  return new Date(uts * 1000).toISOString().slice(0, 10)
 }
 
 ---

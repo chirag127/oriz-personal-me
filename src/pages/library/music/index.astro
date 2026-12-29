@@ -16,13 +16,9 @@ const lbNow: any     = loadJson('lb-playing-now.json', null)
 
 const tracks = recent.filter((t: any) => !t['@attr']?.nowplaying).slice(0, 20)
 
-function timeAgo(uts: string | number) {
-  if (!uts) return ''
-  const diff = Math.floor((Date.now() / 1000) - Number(uts))
-  if (diff < 60) return `${diff}s ago`
-  if (diff < 3600) return `${Math.floor(diff/60)}m ago`
-  if (diff < 86400) return `${Math.floor(diff/3600)}h ago`
-  return `${Math.floor(diff/86400)}d ago`
+function eventDate(uts: string | number) {
+  const date = new Date(Number(uts) * 1000)
+  return uts && Number.isFinite(date.getTime()) ? date.toISOString().slice(0, 10) : ''
 }
 ---
 
@@ -40,7 +36,7 @@ function timeAgo(uts: string | number) {
   {lbNow?.track_metadata && (
     <div class="now-playing">
       <span class="np-dot"></span>
-      <span class="np-label">NOW PLAYING</span>
+      <span class="np-label">PLAYING AT LAST REFRESH</span>
       <span class="np-track">
         {lbNow.track_metadata.track_name}
         <span class="np-artist"> — {lbNow.track_metadata.artist_name}</span>
@@ -63,7 +59,7 @@ function timeAgo(uts: string | number) {
             <span class="subject-name">{t.name}</span>
             <span class="subject-sub">{t.artist?.['#text']}</span>
           </div>
-          <span class="subject-meta">{timeAgo(t.date?.uts)}</span>
+          <span class="subject-meta">{eventDate(t.date?.uts)}</span>
         </li>
       ))}
     </ol>
@@ -80,11 +76,10 @@ function timeAgo(uts: string | number) {
   .page-header { margin-bottom: 1.5rem; }
   .page-header h1 { font-size: 1.5rem; margin: 0.25rem 0; }
   .now-playing { display: flex; align-items: center; gap: 0.5rem; padding: 8px 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; margin-bottom: 1rem; }
-  .np-dot { width: 6px; height: 6px; background: #6366f1; border-radius: 50%; animation: pulse 2s infinite; flex-shrink: 0; }
+  .np-dot { width: 6px; height: 6px; background: #6366f1; border-radius: 50%; flex-shrink: 0; }
   .np-label { font-size: 0.65rem; font-family: var(--font-mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); flex-shrink: 0; }
   .np-track { font-size: 0.875rem; color: var(--foreground); }
   .np-artist { color: var(--muted-foreground); }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
   .subject-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
   .subject-row { display: flex; align-items: center; gap: 0.75rem; padding: 5px 8px; border-radius: 5px; }
   .subject-row:hover { background: rgba(255,255,255,0.03); }

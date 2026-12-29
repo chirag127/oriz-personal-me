@@ -1,46 +1,31 @@
 ---
-import { readFileSync } from 'fs'
-import { join } from 'path'
 import Layout from '~/layouts/Layout.astro'
+import { mediaShelf } from '~/lib/library'
 
-function readData(filename: string): any[] {
-  try { return JSON.parse(readFileSync(join(process.cwd(), 'public/data', filename), 'utf-8')) } catch { return [] }
-}
-
-const jikan     = readData('jikan-manga-completed.json')
-const completed = jikan.length ? jikan : readData('mal-manga-completed.json')
-const isJikan   = jikan.length > 0
-
-function getTitle(item: any) { return isJikan ? item?.entry?.title : item?.node?.title }
-function getScore(item: any) { return isJikan ? item?.score : item?.list_status?.score }
-function getCover(item: any) { return isJikan ? item?.entry?.images?.jpg?.image_url : item?.node?.main_picture?.medium }
+const completed = mediaShelf('manga', 'completed')
 ---
 
 <Layout title="Completed Manga" active="/library/manga/">
   <div class="page-header">
     <div class="kicker">MANGA · COMPLETED</div>
     <h1>Completed</h1>
-    <p class="muted">{completed.length} volumes read</p>
+    <p class="muted">{completed.length} series completed</p>
   </div>
 
   {completed.length === 0 ? (
     <div class="empty-state">
-      <p>No completed manga data — MAL list may be private or empty.</p>
+      <p>No completed manga in the latest snapshots.</p>
     </div>
   ) : (
     <ol class="subject-list">
-      {completed.map((m: any, i: number) => {
-        const cover = getCover(m)
-        const score = getScore(m)
-        return (
-          <li class="subject-row">
-            <span class="rank">{i + 1}</span>
-            {cover && <img src={cover} alt="" class="cover" loading="lazy" />}
-            <span class="subject-name">{getTitle(m)}</span>
-            <span class="subject-meta">{score > 0 ? `★ ${score}` : ''}</span>
-          </li>
-        )
-      })}
+      {completed.map((m, i) => (
+        <li class="subject-row">
+          <span class="rank">{i + 1}</span>
+          {m.cover && <img src={m.cover} alt="" class="cover" loading="lazy" />}
+          {m.href ? <a class="subject-name" href={m.href} target="_blank" rel="noopener">{m.title}</a> : <span class="subject-name">{m.title}</span>}
+          {m.score != null && m.score > 0 && <span class="subject-meta">★ {m.score}</span>}
+        </li>
+      ))}
     </ol>
   )}
 </Layout>

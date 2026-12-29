@@ -6,53 +6,12 @@
  */
 import Layout from '~/layouts/Layout.astro'
 import PosterGrid from '~/components/PosterGrid.astro'
-import { readFileSync, existsSync } from 'fs'
-import { join } from 'path'
+import { loadLibraryList, mediaShelf, selectReadingBooks } from '~/lib/library'
 
-const load = (file: string): any[] => {
-  const p = join(process.cwd(), 'public/data', file)
-  if (!existsSync(p)) return []
-  try {
-    const d = JSON.parse(readFileSync(p, 'utf-8'))
-    return Array.isArray(d) ? d : []
-  } catch { return [] }
-}
-
-const fromHardcover = (list: any[]) =>
-  list.map((b: any) => ({
-    title: b.title,
-    cover: b.cover,
-    color: b.color,
-    sub: b.author,
-    rating: b.rating,
-    href: b.slug ? `https://hardcover.app/books/${b.slug}` : undefined,
-  }))
-
-const fromAniList = (list: any[]) =>
-  list.map((e: any) => ({
-    title: e?.media?.title?.english || e?.media?.title?.romaji || '',
-    cover: e?.media?.coverImage?.large || e?.media?.coverImage?.medium,
-    sub: e?.media?.episodes ? `${e.media.episodes} episodes` : e?.media?.chapters ? `${e.media.chapters} chapters` : undefined,
-    rating: e?.score ? e.score / 20 : null,
-    href: e?.media?.id ? `https://anilist.co/${e?.media?.chapters ? 'manga' : 'anime'}/${e.media.id}` : undefined,
-  }))
-
-const fromMAL = (list: any[]) =>
-  list.map((e: any) => ({
-    title: e?.node?.title ?? '',
-    cover: e?.node?.main_picture?.large || e?.node?.main_picture?.medium,
-    sub: e?.node?.num_episodes ? `${e.node.num_episodes} episodes` : undefined,
-    rating: e?.node?.mean ? e.node.mean / 2 : null,
-    href: e?.node?.id ? `https://myanimelist.net/anime/${e.node.id}` : undefined,
-  }))
-
-const animeSource = load('anilist-anime-completed.json')
-const anime = animeSource.length ? fromAniList(animeSource) : fromMAL(load('mal-anime-completed.json'))
-const mangaSource = load('anilist-manga-completed.json')
-const manga = mangaSource.length ? fromAniList(mangaSource) : fromMAL(load('mal-manga-completed.json'))
-
-const booksRead = fromHardcover(load('hardcover-read.json'))
-const booksWant = fromHardcover(load('hardcover-want.json'))
+const anime = mediaShelf('anime', 'completed')
+const manga = mediaShelf('manga', 'completed')
+const booksRead = selectReadingBooks(loadLibraryList('hardcover-read.json'), [])
+const booksWant = selectReadingBooks(loadLibraryList('hardcover-want.json'), [])
 
 const sections = [
   { id: 'books-read', title: 'Books read', items: booksRead, owner: '/library/books/read/', ownerLabel: 'All read books' },
@@ -69,7 +28,7 @@ const total = sections.reduce((n, s) => n + s.items.length, 0)
     <div class="kicker">LIBRARY · EVERYTHING</div>
     <h1>Everything on the shelf</h1>
     <p class="muted">
-      {total} items across {sections.length} {sections.length === 1 ? 'medium' : 'media'}. Each section links to the page that owns the full list.
+      {total} items across {sections.length} {sections.length === 1 ? 'shelf' : 'shelves'}. Each section links to the page that owns the full list.
     </p>
   </div>
 

@@ -39,7 +39,7 @@ const recent        = movies.slice(0, 6)
         {recent.map((m: any) => (
           <a href={`https://www.themoviedb.org/movie/${m.movie?.ids?.tmdb}`} target="_blank" rel="noopener" class="poster-card">
             {m._tmdb?.poster ? (
-              <img src={`https://image.tmdb.org/t/p/w185${m._tmdb.poster}`} alt={m.movie?.title ?? ''}
+              <img src={m._tmdb.poster} alt={m.movie?.title ?? ''}
                 class="poster-img" loading="lazy" onerror="this.style.display='none'" />
             ) : (
               <div class="poster-placeholder"></div>

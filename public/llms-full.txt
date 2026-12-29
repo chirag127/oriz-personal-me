@@ -213,9 +213,7 @@ Jul 2023 - May 2025
 
 ## Honors and Learning
 
-- B.Tech CSE branch Rank 1 / college topper, as recorded in the existing résumé.
+- B.Tech CSE branch Rank 1 / college topper..
 - JEE Advanced 2020: All India Rank 11870.
-- Claude Certified Associate — Foundations, Anthropic (2026), listed in the existing résumé; issuer verification was not performed.
+- Claude Certified Associate — Foundations, Anthropic (2026),
 - Udemy Business learning via TCS in Python, MCP, generative AI, machine learning, responsible AI, Agile, and communication.
-
-Employment, education, and learning are drawn from existing personal résumé records. Project descriptions reflect reviewed public source; linked contribution bullets identify specific changes, not sole authorship of upstream products. Detailed provenance and verification limits are kept in `article-digest.md`.

@@ -1,31 +1,18 @@
 ---
-import { readFileSync } from 'fs'
-import { join } from 'path'
 import CardGrid from '@chirag127/oriz-astro/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
+import { mediaShelf } from '~/lib/library'
 
-function readData(filename: string): any[] {
-  try { return JSON.parse(readFileSync(join(process.cwd(), 'public/data', filename), 'utf-8')) } catch { return [] }
-}
-
-const jikanReading  = readData('jikan-manga-reading.json')
-const reading       = jikanReading.length ? jikanReading : readData('mal-manga-reading.json')
-const jikanComp     = readData('jikan-manga-completed.json')
-const completed     = jikanComp.length ? jikanComp : readData('mal-manga-completed.json')
-const jikanPlan     = readData('jikan-manga-plan.json')
-const planToRead    = jikanPlan.length ? jikanPlan : readData('mal-manga-plan.json')
-const isJikan       = jikanReading.length > 0 || jikanComp.length > 0 || jikanPlan.length > 0
-
-function getTitle(item: any) { return isJikan ? item?.entry?.title : item?.node?.title }
-function getScore(item: any) { return isJikan ? item?.score : item?.list_status?.score }
-function getCover(item: any) { return isJikan ? item?.entry?.images?.jpg?.image_url : item?.node?.main_picture?.medium }
+const reading = mediaShelf('manga', 'reading')
+const completed = mediaShelf('manga', 'completed')
+const planToRead = mediaShelf('manga', 'plan')
 ---
 
 <Layout title="Manga" active="/library/manga/">
   <div class="page-header">
     <div class="kicker">LIBRARY · MANGA</div>
     <h1>Manga</h1>
-    <p class="muted">via <a href="https://myanimelist.net/profile/chirag127" target="_blank" rel="noopener">MyAnimeList ↗</a></p>
+    <p class="muted">From AniList or MyAnimeList snapshots.</p>
   </div>
 
   <div class="stats-row">
@@ -40,23 +27,19 @@ function getCover(item: any) { return isJikan ? item?.entry?.images?.jpg?.image_
     <>
       <div class="kicker" style="margin-bottom:0.5rem">CURRENTLY READING</div>
       <ol class="subject-list" style="margin-bottom:1.5rem">
-        {reading.map((m: any, i: number) => {
-          const cover = getCover(m)
-          const score = getScore(m)
-          return (
-            <li class="subject-row">
-              <span class="rank">{i + 1}</span>
-              {cover && <img src={cover} alt="" class="cover" loading="lazy" />}
-              <span class="subject-name">{getTitle(m)}</span>
-              {score > 0 && <span class="subject-meta">★ {score}</span>}
-            </li>
-          )
-        })}
+        {reading.map((m, i) => (
+          <li class="subject-row">
+            <span class="rank">{i + 1}</span>
+            {m.cover && <img src={m.cover} alt="" class="cover" loading="lazy" />}
+            {m.href ? <a class="subject-name" href={m.href} target="_blank" rel="noopener">{m.title}</a> : <span class="subject-name">{m.title}</span>}
+            {m.score != null && m.score > 0 && <span class="subject-meta">★ {m.score}</span>}
+          </li>
+        ))}
       </ol>
     </>
   ) : (
     <div class="empty-state" style="margin-bottom:1.5rem">
-      <p>No reading data — MAL list may be private or empty.</p>
+      <p>No reading data in the latest snapshots.</p>
     </div>
   )}
 

@@ -48,7 +48,11 @@ async (page) => {
 
   let contextRoute;
   await page.route('**/ai/context.json', route => { contextRoute = route; });
+  aiCalls = [];
   await page.goto(origin + '/?mode=twin');
+  const notice = 'AI answers come from third-party AI services. Your prompts are sent to those services, and some of them may store or read them. Do not enter private or sensitive data.';
+  await page.getByText(notice, { exact: true }).waitFor({ state: 'visible' });
+  check(aiCalls.length === 0, 'Twin sent data to an AI provider before submission');
   const input = page.getByPlaceholder('Ask me anything…');
   await input.fill('Which library books?');
   await page.getByRole('button', { name: 'Send', exact: true }).click();
@@ -63,12 +67,17 @@ async (page) => {
   aiCalls = [];
   await page.goto(origin + '/?mode=floating');
   await page.getByRole('button', { name: 'Ask Chirag AI', exact: true }).click();
+  await page.getByText(notice, { exact: true }).waitFor({ state: 'visible' });
+  check(aiCalls.length === 0, 'Floating chat sent data to an AI provider before submission');
   await page.getByPlaceholder('Ask me anything…').fill('Which library books?');
   await page.getByRole('button', { name: 'Send', exact: true }).click();
   await page.getByText('Synthetic answer.', { exact: true }).waitFor();
   check(aiCalls.length > 0, 'F03: context failure prevents existing context-free fallback');
 
+  aiCalls = [];
   await page.goto(origin + '/?mode=ask');
+  await page.getByText(notice, { exact: true }).waitFor({ state: 'visible' });
+  check(aiCalls.length === 0, 'Ask portfolio sent data to an AI provider before submission');
   await page.getByRole('button', { name: 'What is his tech stack?', exact: true }).click();
   await page.locator('.ask-pf-out').filter({ hasText: 'Synthetic answer.' }).waitFor();
   await page.unroute('**/api/me/bookmarks');

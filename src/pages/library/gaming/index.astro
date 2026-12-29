@@ -38,10 +38,7 @@ const LANG_COLORS: Record<string, string> = {
     <div class="card" style="margin-bottom:1.5rem">
       <div class="kicker" style="margin-bottom:0.5rem">MY GAMES</div>
       <div class="empty-state">
-        <p>No games tracked yet — add entries to <code>public/data/games-manual.json</code>.</p>
-        <p style="font-size:0.75rem;margin-top:0.5rem;color:var(--muted-foreground)">
-          Format: <code>{"{"}"title","platform","status","rating","year_played","cover_url"{"}"}</code>
-        </p>
+        <p>No games tracked yet.</p>
       </div>
     </div>
   ) : (
@@ -100,7 +97,8 @@ const LANG_COLORS: Record<string, string> = {
   <!-- WakaTime coding sidebar -->
   {waka7d.human_readable && (
     <div class="card">
-      <div class="kicker" style="margin-bottom:0.75rem">CODING THIS WEEK</div>
+      <div class="kicker" style="margin-bottom:0.75rem">CODING · 7-DAY SNAPSHOT</div>
+      <p>The seven-day window is relative to when this snapshot was captured and may be out of date.</p>
       <div class="stats-row" style="margin-bottom:1rem">
         <div class="stat">
           <span class="stat-number">{waka7d.human_readable}</span>

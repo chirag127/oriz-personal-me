@@ -28,28 +28,28 @@ function extractYear(d: string): string {
 }
 ---
 
-<Layout title="Discover" description="What's trending in movies and TV — TMDB data">
+<Layout title="Discover" description="Saved TMDB snapshots of movies and TV trends">
 
-  <div class="page-updated">DATA · 2026-07-07</div>
+  <div class="page-updated">TMDB SNAPSHOT</div>
 
   <div class="kicker">LIBRARY · DISCOVER</div>
   <h1 class="page-title">Discover</h1>
-  <p class="page-subtitle">What's trending in movies &amp; TV.</p>
+  <p class="page-subtitle">Saved snapshots of movie and TV trends; they may be out of date.</p>
 
   <!-- NOW PLAYING IN CINEMAS -->
   {nowPlaying.length > 0 && (
     <section class="section-block animate-in">
       <div class="section-header">
-        <span class="kicker">NOW PLAYING IN CINEMAS</span>
+        <span class="kicker">CINEMAS · SAVED SNAPSHOT</span>
         <span class="badge badge--rose">{nowPlaying.length} films</span>
       </div>
-      <div class="scroll-row" tabindex="0" role="region" aria-label="Now playing in cinemas">
+      <div class="scroll-row" tabindex="0" role="region" aria-label="Cinemas saved snapshot">
         {nowPlaying.slice(0, 20).map((m: any) => (
           <div class="poster-card">
             <div class="poster-wrap">
               {m.poster && (
                 <img
-                  src={`https://image.tmdb.org/t/p/w342${m.poster}`}
+                  src={m.poster}
                   alt={m.title}
                   class="poster-img"
                   loading="lazy"
@@ -71,7 +71,7 @@ function extractYear(d: string): string {
   {trendingMovies.length > 0 && (
     <section class="section-block animate-in">
       <div class="section-header">
-        <span class="kicker">TRENDING THIS WEEK — MOVIES</span>
+        <span class="kicker">TRENDING MOVIES · SAVED WEEKLY SNAPSHOT</span>
         <span class="badge badge--indigo">{trendingMovies.length} films</span>
       </div>
       <div class="posters-grid">
@@ -80,7 +80,7 @@ function extractYear(d: string): string {
             <div class="poster-wrap-grid">
               {m.poster && (
                 <img
-                  src={`https://image.tmdb.org/t/p/w342${m.poster}`}
+                  src={m.poster}
                   alt={m.title}
                   class="poster-img-grid"
                   loading="lazy"
@@ -88,7 +88,7 @@ function extractYear(d: string): string {
                 />
               )}
               {m.backdrop && (
-                <div class="poster-hover-overlay" style={`background-image:url(https://image.tmdb.org/t/p/w780${m.backdrop})`}>
+                <div class="poster-hover-overlay" style={`background-image:url(${m.backdrop})`}>
                   <div class="overlay-content">
                     <div class="overlay-title">{m.title}</div>
                     {m.overview && <p class="overlay-overview">{m.overview?.substring(0, 120)}…</p>}
@@ -111,7 +111,7 @@ function extractYear(d: string): string {
   {trendingTV.length > 0 && (
     <section class="section-block animate-in">
       <div class="section-header">
-        <span class="kicker">TRENDING TV</span>
+        <span class="kicker">TRENDING TV · SAVED SNAPSHOT</span>
         <span class="badge badge--violet">{trendingTV.length} shows</span>
       </div>
       <div class="posters-grid">
@@ -120,7 +120,7 @@ function extractYear(d: string): string {
             <div class="poster-wrap-grid">
               {m.poster && (
                 <img
-                  src={`https://image.tmdb.org/t/p/w342${m.poster}`}
+                  src={m.poster}
                   alt={m.title}
                   class="poster-img-grid"
                   loading="lazy"
@@ -128,7 +128,7 @@ function extractYear(d: string): string {
                 />
               )}
               {m.backdrop && (
-                <div class="poster-hover-overlay" style={`background-image:url(https://image.tmdb.org/t/p/w780${m.backdrop})`}>
+                <div class="poster-hover-overlay" style={`background-image:url(${m.backdrop})`}>
                   <div class="overlay-content">
                     <div class="overlay-title">{m.title}</div>
                     {m.overview && <p class="overlay-overview">{m.overview?.substring(0, 120)}…</p>}
@@ -151,7 +151,7 @@ function extractYear(d: string): string {
   {topRatedMovies.length > 0 && (
     <section class="section-block animate-in">
       <div class="section-header">
-        <span class="kicker">TOP RATED ALL TIME — MOVIES</span>
+        <span class="kicker">TOP RATED ALL TIME — MOVIES · SAVED SNAPSHOT</span>
       </div>
       <div class="card ranked-list">
         {topRatedMovies.slice(0, 20).map((m: any, i: number) => (
@@ -159,7 +159,7 @@ function extractYear(d: string): string {
             <span class="rank">#{i + 1}</span>
             {m.poster && (
               <img
-                src={`https://image.tmdb.org/t/p/w92${m.poster}`}
+                src={m.poster}
                 alt={m.title}
                 class="ranked-poster"
                 loading="lazy"
@@ -179,8 +179,8 @@ function extractYear(d: string): string {
   {onTheAir.length > 0 && (
     <section class="section-block animate-in">
       <div class="section-header">
-        <span class="kicker">ON THE AIR</span>
-        <span class="badge badge--emerald">LIVE</span>
+        <span class="kicker">ON THE AIR · SAVED SNAPSHOT</span>
+        <span class="badge badge--emerald">SNAPSHOT</span>
       </div>
       <div class="card ranked-list">
         {onTheAir.slice(0, 15).map((m: any, i: number) => (
@@ -188,7 +188,7 @@ function extractYear(d: string): string {
             <span class="rank">#{i + 1}</span>
             {m.poster && (
               <img
-                src={`https://image.tmdb.org/t/p/w92${m.poster}`}
+                src={m.poster}
                 alt={m.title}
                 class="ranked-poster"
                 loading="lazy"

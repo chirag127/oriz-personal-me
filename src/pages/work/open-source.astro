@@ -1,6 +1,8 @@
 ---
 import Layout from '~/layouts/Layout.astro'
 import { CONTRIBUTIONS } from '~/data/profile'
+
+const projects = [...new Set(CONTRIBUTIONS.map((contribution) => contribution.project))].sort((a, b) => a.localeCompare(b))
 ---
 
 <Layout title="Open Source" description="Selected merged contributions by Chirag Singhal, linked to the specific upstream pull requests." active="/work/open-source/">
@@ -11,7 +13,17 @@ import { CONTRIBUTIONS } from '~/data/profile'
     <p class="review-note">The linked patches were reviewed on December 28, 2026. Attribution identifies the contributor, not sole authorship of upstream products. Test descriptions refer to repository content; upstream tests and benchmarks were not run during the review.</p>
   </div>
 
-  <div class="contributions">
+  <form class="discovery" id="contribution-discovery" role="search" aria-label="Filter contributions" hidden>
+    <div class="discovery-fields">
+      <div class="discovery-field"><label for="contribution-search">Search contributions</label><input id="contribution-search" type="search" name="q" autocomplete="off" /></div>
+      <div class="discovery-field"><label for="contribution-project">Project</label><select id="contribution-project" name="project"><option value="">All projects</option>{projects.map((project) => <option value={project}>{project}</option>)}</select></div>
+      <button type="button" data-discovery-clear>Clear filters</button>
+    </div>
+    <p data-discovery-result role="status" aria-live="polite" aria-atomic="true"></p>
+    <p data-discovery-empty hidden>No contributions match. Clear filters to see all contributions.</p>
+  </form>
+
+  <div class="contributions" id="contribution-results">
     {CONTRIBUTIONS.map((contribution) => (
       <article class="card contribution">
         <div class="contribution-head">
@@ -27,8 +39,23 @@ import { CONTRIBUTIONS } from '~/data/profile'
   <p class="page-foot">Browse <a href="/work/projects/">personal projects</a> separately, or visit <a href="https://github.com/chirag127" target="_blank" rel="noopener noreferrer">my GitHub profile</a>. Repository totals, followers and stars are not measures of authorship or impact.</p>
 </Layout>
 
+<script>
+  import { CONTRIBUTIONS } from '~/data/profile'
+  import { matchesContribution, setupWorkDiscovery } from '~/lib/work-discovery'
+
+  const form = document.querySelector<HTMLFormElement>('#contribution-discovery')!
+  setupWorkDiscovery({ form, cards: document.querySelectorAll<HTMLElement>('#contribution-results > article'), items: CONTRIBUTIONS, keys: ['q', 'project'], matches: matchesContribution, noun: 'contribution' })
+</script>
+
 <style>
   .page-header { max-width: 75ch; margin-bottom: 2rem; }
+  .discovery { margin-bottom: 1.5rem; }
+  .discovery-fields { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; }
+  .discovery-field { display: grid; gap: 0.3rem; flex: 1 1 10rem; font-size: 0.85rem; }
+  .discovery input, .discovery select, .discovery button { min-width: 0; min-height: 2.75rem; border: 1px solid var(--border); border-radius: 0.375rem; padding: 0.5rem 0.65rem; background: var(--background); color: var(--foreground); font: inherit; }
+  .discovery button { cursor: pointer; }
+  .discovery p { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--muted-foreground); }
+  [hidden] { display: none !important; }
   .review-note { font-size: 0.85rem; line-height: 1.6; color: var(--muted-foreground); }
   .contributions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .contribution { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; }

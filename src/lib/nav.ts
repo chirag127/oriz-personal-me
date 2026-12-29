@@ -50,7 +50,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       ] },
       { label: 'Watch', links: [
         lib('movies', 'Movies', [['watched', 'Watched'], ['watchlist', 'Watchlist']]),
-        lib('tv', 'TV shows', [['watching', 'Watching'], ['completed', 'Completed']]),
+        lib('tv', 'TV shows', [['watching', 'Recently watched'], ['completed', 'Logged shows']]),
         lib('anime', 'Anime', [['completed', 'Completed'], ['plan-to-watch', 'Plan to watch']]),
         { href: '/library/videos/', label: 'Videos' },
       ] },
@@ -117,7 +117,12 @@ export function isCurrent(path: string, href: string): boolean {
 
 /** True when `path` is inside the section `g` (any of its pages or sub-pages). */
 export function inSection(path: string, g: NavGroup): boolean {
-  const p = norm(path)
+  const pathWithSlash = norm(path)
+  const p = pathWithSlash.startsWith('/projects/')
+    ? `/work${pathWithSlash}`
+    : pathWithSlash.startsWith('/contact/')
+      ? `/connect${pathWithSlash}`
+      : pathWithSlash
   return g.groups.some((sg) => sg.links.some((l) => p.startsWith(norm(l.href)) || (l.sub ?? []).some((s) => p.startsWith(norm(s.href)))))
 }
 

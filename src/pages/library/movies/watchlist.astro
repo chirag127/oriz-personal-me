@@ -30,7 +30,7 @@ try { watchlist = JSON.parse(readFileSync(join(process.cwd(), 'public/data/trakt
         <a href={`https://www.themoviedb.org/movie/${w.movie?.ids?.tmdb}`} target="_blank" rel="noopener" class="poster-card">
           {w._tmdb?.poster ? (
             <div class="poster-wrap">
-              <img src={`https://image.tmdb.org/t/p/w185${w._tmdb.poster}`} alt={w.movie?.title ?? ''}
+              <img src={w._tmdb.poster} alt={w.movie?.title ?? ''}
                 class="poster-img" loading="lazy" onerror="this.style.display='none'" />
               <span class="watchlist-badge">IN WATCHLIST</span>
             </div>

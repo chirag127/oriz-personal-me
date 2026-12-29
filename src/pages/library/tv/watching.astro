@@ -19,10 +19,10 @@ for (const item of showsRaw) {
 const shows = [...unique.values()].slice(0, 20)
 ---
 
-<Layout title="Watching" active="/library/tv/">
+<Layout title="Recently watched shows" active="/library/tv/">
   <div class="page-header">
-    <div class="kicker">TV · WATCHING</div>
-    <h1>Currently Watching</h1>
+    <div class="kicker">TV · RECENTLY WATCHED</div>
+    <h1>Recently Watched Shows</h1>
     <p class="muted">Recently active shows · via <a href="https://trakt.tv/users/chirag127" target="_blank" rel="noopener">Trakt.tv ↗</a></p>
   </div>
 
@@ -56,7 +56,7 @@ const shows = [...unique.values()].slice(0, 20)
   <div style="margin-top:1.5rem">
     <CardGrid cols={2} label="More pages" items={[
       { title: 'All shows', href: '/library/tv/', description: 'Every show logged on Trakt.', arrow: true },
-      { title: 'Completed', href: '/library/tv/completed/', description: 'Shows watched to the end.', arrow: true },
+      { title: 'Logged shows', href: '/library/tv/completed/', description: 'All shows with watched episodes.', arrow: true },
     ]} />
   </div>
 </Layout>

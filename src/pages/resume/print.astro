@@ -31,7 +31,9 @@ import { Content as Resume } from '../../../resume/cv.md'
   .resume-print :global(li) { margin-block: 0.35rem; }
   .resume-print :global(a) { color: var(--foreground); text-decoration: underline; text-underline-offset: 2px; }
   @media print {
-    .resume-print { max-width: none; font-size: 10.5pt; line-height: 1.4; }
+    .resume-print { max-width: none; color: #111; background: #fff; font-size: 10.5pt; line-height: 1.4; }
+    .resume-print :global(h1), .resume-print :global(h2), .resume-print :global(h3), .resume-print :global(a) { color: #111; }
+    .resume-print :global(h2) { border-color: #555; }
     .resume-print :global(h1) { font-size: 20pt; }
     .resume-print :global(h2), .resume-print :global(h3) { break-after: avoid; }
     .resume-print :global(li) { break-inside: avoid; }
