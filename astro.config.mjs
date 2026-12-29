@@ -19,8 +19,8 @@ env.ORIZ_PATH_PREFIX = ''
 // Analytics (owner, 2026-12-20): only the cookieless Cloudflare beacon, on public pages, with no consent banner.
 // No GA4, Clarity, PostHog or Sentry. Layout.astro renders the beacon from PUBLIC_ME_CF_BEACON (oriz-site CI
 // passes NEXT_PUBLIC_CF_BEACON_TOKEN) and skips the Access-protected owner pages.
-// The kit BaseLayout would render its own beacon on every page (PUBLIC_CF_BEACON) and its own banner
-// (PUBLIC_POSTHOG_KEY, ads). Empty values here win over any .env file, so the kit renders neither.
+// Layout explicitly disables shared PageFrame analytics. Clear inherited shared analytics and ads settings
+// as well; the leaf beacon above remains the only opt-in and excludes owner pages.
 // No Firebase keys: owner pages use Cloudflare Access and /api/me/* (worker/), not a browser sign-in.
 env.PUBLIC_ME_CF_BEACON = env.PUBLIC_ME_CF_BEACON || env.PUBLIC_CF_BEACON || env.NEXT_PUBLIC_CF_BEACON_TOKEN || ''
 for (const name of ['PUBLIC_CF_BEACON', 'PUBLIC_POSTHOG_KEY', 'PUBLIC_POSTHOG_HOST', 'PUBLIC_ADS_ENABLED', 'PUBLIC_ADSENSE_CLIENT']) env[name] = ''

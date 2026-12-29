@@ -1,8 +1,9 @@
 /* chirag127.com: the oriz.in shadcn theme (light, dark, system) from oriz-kit.
    The legacy component classes below keep the 70+ pages working. Their old
    colour names now point at the kit tokens, so they follow the theme. */
-@import '@chirag127/oriz-design/globals.css';
-@import '@chirag127/oriz-shell/shell.css';
+@import '@chirag127/oriz-theme/globals.css';
+@import '@chirag127/oriz-theme/shell.css';
+@import '@chirag127/oriz-astro/sources.css';
 
 :root {
   --void: var(--background); --panel: var(--card); --panel-2: var(--muted); --panel-3: var(--accent);

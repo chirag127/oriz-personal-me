@@ -18,8 +18,9 @@ Chirag Singhal's personal site: work, a media library and life stats. Part of or
 ## Tech
 
 - Astro 7 static output with React 19 islands and Tailwind v4.
-- Look and layout from oriz-kit (`@chirag127/oriz-shell`, `@chirag127/oriz-design`): shadcn/ui with a Light,
-  Dark and System theme that is applied before the first paint.
+- Look and layout from the canonical oriz-kit packages (`@chirag127/oriz-astro`, `@chirag127/oriz-theme`):
+  shadcn/ui with a Light, Dark and System theme that is applied before the first paint. Verified tarballs
+  and their presentation dependencies are vendored locally; no sibling kit checkout is needed.
 - Owner pages (`/account/`, `/networth/`, pinned pages) sit behind Cloudflare Access. A small Hono Worker
   (`worker/`) serves `/api/me/*` from D1 and checks the Access token on every request.
 - Net worth is owner-only and is never in the build. `scripts/upload-networth.mjs` writes it to D1 from a JSON

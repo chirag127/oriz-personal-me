@@ -4,7 +4,7 @@
 // Analytics: only the cookieless Cloudflare beacon on public pages, no consent banner and no Google tag
 // (owner, 2026-12-20).
 import '../styles/global.css'
-import PageFrame from '@chirag127/oriz-shell/PageFrame.astro'
+import PageFrame from '@chirag127/oriz-astro/PageFrame.astro'
 import TwinWidget from '../components/TwinChat'
 import HireMe from '../components/HireMe.astro'
 import { beaconToken, CF_BEACON_SRC } from '../lib/beacon'
@@ -40,19 +40,25 @@ const nav = TOP_NAV.map((n) => ({ label: n.label, href: n.href }))
 const header = {
   name: 'Oriz Me',
   homeHref: '/',
-  section: 'Me',
   nav,
   navLabel: 'Sections',
   allLabel: 'Home',
   searchItems: ALL_LINKS.map((l) => ({ label: l.label, href: l.href, group: 'All pages' })),
 }
-// The kit footer adds the Legal column (Privacy policy, Terms of use, Cookies); public/_redirects sends /legal/* to oriz.in.
+// Legal destinations and license are explicit consumer-owned footer configuration.
 const footer = {
   name: 'Oriz Me',
   blurb: `${SITE.name}: work, library and life stats. Part of oriz.in.`,
   sectionTitle: 'Sections',
   links: nav,
   more: [{ label: 'Source code', href: SOURCE_URL }],
+  home: { label: 'Oriz home', href: 'https://oriz.in/' },
+  legal: [
+    { label: 'Privacy policy', href: '/legal/privacy/' },
+    { label: 'Terms of use', href: '/legal/terms/' },
+    { label: 'Cookies', href: '/legal/cookies/' },
+  ],
+  license: 'MIT',
   sourceHref: SOURCE_URL,
 }
 ---
@@ -64,6 +70,7 @@ const footer = {
   siteUrl="https://chirag127.com"
   jsonLd={[person]}
   noindex={noindex}
+  analytics={false}
   ogImage="/og.png"
   header={header}
   sidebar={{ label: 'All pages', items: [{ label: 'Home', href: '/' }], groups: sidebarGroups(path) }}
