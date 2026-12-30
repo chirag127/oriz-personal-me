@@ -15,14 +15,90 @@ for (const path of PAGES) {
   })
 }
 
-test('theme follows the stored choice before paint, and the system setting by default', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' })
-  await page.goto('/')
-  await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+for (const preference of [null, 'invalid', 'light', 'dark', 'system'] as const) {
+  test(`theme respects ${preference ?? 'missing'} preference`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.addInitScript((value) => {
+      if (sessionStorage.getItem('__themeTestSetup') !== 'done') {
+        if (value !== null) localStorage.setItem('theme', value)
+        sessionStorage.setItem('__themeTestSetup', 'done')
+      }
+      const writes: string[] = []
+      ;(window as Window & { __themeWrites: string[] }).__themeWrites = writes
+      const setItem = Storage.prototype.setItem
+      const removeItem = Storage.prototype.removeItem
+      const clear = Storage.prototype.clear
+      Storage.prototype.setItem = function (key, item) {
+        if (this === localStorage && key === 'theme') writes.push(`set:${item}`)
+        return setItem.call(this, key, item)
+      }
+      Storage.prototype.removeItem = function (key) {
+        if (this === localStorage && key === 'theme') writes.push('remove')
+        return removeItem.call(this, key)
+      }
+      Storage.prototype.clear = function () {
+        if (this === localStorage) writes.push('clear')
+        return clear.call(this)
+      }
+    }, preference)
+    await page.goto('/')
+    const html = page.locator('html')
+    if (preference === 'dark' || preference === 'system') {
+      await expect(html).toHaveClass(/\bdark\b/)
+    } else {
+      await expect(html).not.toHaveClass(/\bdark\b/)
+    }
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(preference)
+    expect(await page.evaluate(() => (window as Window & { __themeWrites: string[] }).__themeWrites)).toEqual([])
 
-  await page.addInitScript(() => localStorage.setItem('theme', 'light'))
+    await page.emulateMedia({ colorScheme: 'light' })
+    if (preference === 'dark') {
+      await expect(html).toHaveClass(/\bdark\b/)
+    } else {
+      await expect(html).not.toHaveClass(/\bdark\b/)
+    }
+    await page.emulateMedia({ colorScheme: 'dark' })
+    if (preference === 'dark' || preference === 'system') {
+      await expect(html).toHaveClass(/\bdark\b/)
+    } else {
+      await expect(html).not.toHaveClass(/\bdark\b/)
+    }
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(preference)
+    expect(await page.evaluate(() => (window as Window & { __themeWrites: string[] }).__themeWrites)).toEqual([])
+    await page.reload()
+    if (preference === 'dark' || preference === 'system') {
+      await expect(html).toHaveClass(/\bdark\b/)
+    } else {
+      await expect(html).not.toHaveClass(/\bdark\b/)
+    }
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(preference)
+    expect(await page.evaluate(() => (window as Window & { __themeWrites: string[] }).__themeWrites)).toEqual([])
+  })
+}
+
+test('theme defaults to light when storage is unavailable', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() { throw new DOMException('Storage unavailable', 'SecurityError') },
+    })
+  })
   await page.goto('/')
   await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+})
+
+test('theme menu persists system and follows the operating system', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Theme' }).or(page.locator('summary[aria-label="Theme"]')).first().click()
+  await page.locator('[data-theme-choice="system"]').click()
+  await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('system')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+  await page.reload()
+  await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('system')
 })
 
 test('theme menu switches to dark and remembers it', async ({ page }) => {
@@ -206,6 +282,7 @@ for (const width of [390, 1280]) {
       test.setTimeout(150_000)
       await page.setViewportSize({ width, height: 900 })
       await page.emulateMedia({ colorScheme: scheme })
+      await page.addInitScript((value) => localStorage.setItem('theme', value), scheme)
       const bad: string[] = []
       for (const path of AXE_PAGES) {
         await page.goto(path)
@@ -221,6 +298,7 @@ for (const width of [390, 1280]) {
 for (const scheme of ['light', 'dark'] as const) {
   test(`home has no serious accessibility violations (${scheme})`, async ({ page }, info) => {
     await page.emulateMedia({ colorScheme: scheme })
+    await page.addInitScript((value) => localStorage.setItem('theme', value), scheme)
     await page.goto('/')
     await settle(page)
     await page.screenshot({ path: info.outputPath(`home-${scheme}.png`), fullPage: false })

@@ -26,7 +26,7 @@
   "dependencies": {
     "@astrojs/react": "7.1.10",
     "@astrojs/sitemap": "3.7.8",
-    "@chirag127/oriz-astro": "file:vendor/chirag127-oriz-astro-0.1.0.tgz",
+    "@chirag127/oriz-astro": "file:vendor/chirag127-oriz-astro-0.1.0-light-default.tgz",
     "@chirag127/oriz-theme": "file:vendor/chirag127-oriz-theme-0.1.0.tgz",
     "@chirag127/oz-ai": "file:vendor/chirag127-oz-ai-3.0.0.tgz",
     "@tailwindcss/vite": "4.3.5",
