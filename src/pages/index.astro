@@ -46,22 +46,24 @@ const hasScrobbles = Number(lfmUser.playcount || 0) > 0
 const hasFilms = Number(traktStats.movies?.watched || 0) > 0
 ---
 
-<Layout title="Chirag Singhal — Backend & Applied AI Engineer" description="Chirag Singhal, software engineer at TCS working on SAP CPQ and Lead-to-Cash, backend systems, applied AI, and open-source tools.">
+<Layout title="Chirag Singhal — Software Engineer | Full-Stack Applications, Applied AI & SAP CPQ" description="Chirag Singhal builds full-stack and AI-powered applications. At TCS, he works on SAP CPQ and Lead-to-Cash.">
 
   <section class="hero animate-in">
     <div class="hero-copy">
-      <p class="hero-eyeball">Backend & applied AI engineer</p>
+      <p class="hero-eyeball">Software Engineer | Full-Stack Applications, Applied AI & SAP CPQ</p>
       <h1 class="text-hero" style="text-wrap:balance">Chirag Singhal</h1>
       <p class="hero-lede">
-        Software engineer at TCS working on SAP CPQ and Lead-to-Cash. I build backend systems, applied AI integrations, and open-source tools.
+        I build full-stack and AI-powered applications. At TCS, I work on SAP CPQ and Lead-to-Cash workflows, including Python automation, configuration and pricing validation, integrations, and React dashboards.
       </p>
       <div class="hero-ctas">
         <a href="/work/projects" class="btn-primary">View projects →</a>
         <a href="/resume/" class="btn-ghost">View résumé</a>
+        <a href={`mailto:${SITE.email}`} class="btn-ghost">Email me</a>
+        <a href="https://www.linkedin.com/in/chirag127/" target="_blank" rel="noopener" class="btn-ghost">Connect on LinkedIn</a>
       </div>
       <div class="hero-links">
-        <a href="https://github.com/chirag127" target="_blank" rel="noopener" class="hero-link">GitHub</a>
-        <a href="https://linkedin.com/in/chirag127" target="_blank" rel="noopener" class="hero-link">LinkedIn</a>
+        <a href={`https://github.com/${SITE.github}`} target="_blank" rel="noopener" class="hero-link">GitHub @{SITE.github}</a>
+        <a href="https://www.linkedin.com/in/chirag127/" target="_blank" rel="noopener" class="hero-link">LinkedIn</a>
         <a href={`mailto:${SITE.email}`} class="hero-link">{SITE.email}</a>
       </div>
     </div>
@@ -71,19 +73,19 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
     <div class="grid-3 disc-grid">
       <div class="card-glow disc">
         <span class="disc-idx">01</span>
-        <h3 class="disc-title">Backend engineering</h3>
-        <p class="disc-desc">Python and Node.js. Pricing/configuration validation, Kafka order flows, and HMAC-verified Razorpay webhooks.</p>
-        <div class="tag-list"><span class="tech-chip">Python</span><span class="tech-chip">Node.js</span><span class="tech-chip">Kafka</span><span class="tech-chip">MongoDB</span></div>
+        <h3 class="disc-title">Full-stack applications</h3>
+        <p class="disc-desc">Web interfaces, React dashboards, and Python and Node.js APIs. SAP CPQ configuration and pricing validation, Kafka order flows, and HMAC-verified Razorpay webhooks.</p>
+        <div class="tag-list"><span class="tech-chip">React</span><span class="tech-chip">Python</span><span class="tech-chip">Node.js</span><span class="tech-chip">SAP CPQ</span></div>
       </div>
       <div class="card-glow disc">
         <span class="disc-idx">02</span>
         <h3 class="disc-title">Applied AI</h3>
-        <p class="disc-desc">Documentation retrieval, MCP integration, provider adapters, and regression tests for model-provider behavior.</p>
+        <p class="disc-desc">AI-powered applications and browser tools: hybrid-RAG knowledge search, bookmark chat, MCP integration, and shared model-provider adapters.</p>
         <div class="tag-list"><span class="tech-chip">MCP</span><span class="tech-chip">RAG</span><span class="tech-chip">LLMs</span></div>
       </div>
       <div class="card-glow disc">
         <span class="disc-idx">03</span>
-        <h3 class="disc-title">Open source</h3>
+        <h3 class="disc-title">Developer tools & open source</h3>
         <p class="disc-desc">Selected merged contributions in database operations, async cancellation, transcript recovery, and provider compatibility.</p>
         <div class="tag-list"><span class="tech-chip">Astro</span><span class="tech-chip">Workers</span><span class="tech-chip">TS</span></div>
       </div>
@@ -122,7 +124,7 @@ const hasFilms = Number(traktStats.movies?.watched || 0) > 0
     <div class="timeline" style="padding-left:4px;">
       <div class="timeline-line"></div>
       <div class="timeline-item"><span class="tl-date">Jun 2025</span><span class="tl-text">Software Engineer at TCS — SAP CPQ / Lead-to-Cash, hybrid-RAG KT search</span></div>
-      <div class="timeline-item"><span class="tl-date">2026</span><span class="tl-text">Claude Certified Associate — Foundations (résumé-listed; issuer not verified)</span></div>
+      <div class="timeline-item"><span class="tl-date">2026</span><span class="tl-text">Claude Certified Associate — Foundations</span></div>
       <div class="timeline-item"><span class="tl-date">2024</span><span class="tl-text">B.Tech CSE — College Topper</span></div>
       <div class="timeline-item timeline-item--dim"><span class="tl-date">2023</span><span class="tl-text">Full-stack at QRsay — Kafka order pipeline, Razorpay webhooks</span></div>
     </div>

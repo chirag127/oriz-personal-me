@@ -16,7 +16,7 @@ interface Props {
   description?: string
   /** Kept for older pages; the sidebar marks the current page from the URL. */
   active?: string
-  /** Kept for older pages; owner access now lives on /account/ (Cloudflare Access). */
+  /** Kept for older pages; owner access now lives on /account/. */
   showAuth?: boolean
   noindex?: boolean
 }
@@ -25,11 +25,14 @@ const { title, description = DEFAULT_DESCRIPTION, noindex = false } = Astro.prop
 const path = Astro.url.pathname
 const beacon = beaconToken(path, import.meta.env.PUBLIC_ME_CF_BEACON)
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`
+const siteUrl = (Astro.site ?? new URL(SITE.url)).origin
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${siteUrl}/#person`,
   name: SITE.name,
-  url: SITE.url,
+  alternateName: SITE.github,
+  url: `${siteUrl}/`,
   email: SITE.email,
   jobTitle: SITE.role,
   worksFor: { '@type': 'Organization', name: SITE.employer },
@@ -40,6 +43,7 @@ const nav = TOP_NAV.map((n) => ({ label: n.label, href: n.href }))
 const header = {
   name: 'Oriz Me',
   homeHref: '/',
+  account: { href: '/account/' },
   nav,
   navLabel: 'Sections',
   allLabel: 'Home',
@@ -66,8 +70,8 @@ const footer = {
 <PageFrame
   title={fullTitle}
   description={description}
-  siteName="Oriz"
-  siteUrl="https://chirag127.com"
+  siteName={SITE.name}
+  siteUrl={siteUrl}
   jsonLd={[person]}
   noindex={noindex}
   analytics={false}

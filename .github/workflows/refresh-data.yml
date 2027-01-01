@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Fetch all data
+      - name: Fetch public data
         run: npx -y tsx@4.19.2 scripts/fetch-data.ts
         env:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
@@ -31,18 +31,67 @@ jobs:
           TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
           DISCORD_USER_ID: ${{ secrets.DISCORD_USER_ID }}
           GH_USERNAME: ${{ secrets.GH_USERNAME }}
-          HABITICA_USER_ID: ${{ secrets.HABITICA_USER_ID }}
-          HABITICA_API_TOKEN: ${{ secrets.HABITICA_API_TOKEN }}
-          TOGGL_API_TOKEN: ${{ secrets.TOGGL_API_TOKEN }}
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
           PRODUCTHUNT_TOKEN: ${{ secrets.PRODUCTHUNT_TOKEN }}
           REDDIT_USERNAME: chirag127
           DEVTO_USERNAME: chirag127
 
-      - name: Commit updated data files
+      - name: Reject private public-data exports
+        run: |
+          node <<'EOF'
+          const { readdirSync } = require('node:fs');
+          const { join } = require('node:path');
+          const privateExport = /^(?:habitica(?:[-.]|$)|toggl(?:[-.]|$)|notion(?:[-.]|$)|fit(?:[-.]|$)|health(?:[-.]|$)|sleep(?:[-.]|$)|maps(?:[-.]|$)|location(?:[-.]|$)|journal(?:[-.]|$)|takeout(?:[-.]|$)|moonreader(?:[-.]|$)|gmail(?:[-.]|$)|google-calendar(?:[-.]|$)|calendar(?:[-.]|$)|youtube-(?:recent|stats)\.|games-igdb-token\.)/i;
+          function containsPrivateExport(directory) {
+            return readdirSync(directory, { withFileTypes: true }).some(entry =>
+              privateExport.test(entry.name) ||
+              /\.(?:zip|tar|gz|tgz|7z|rar|sqlite|sqlite3|db|mbox|csv|gpx|kml|kmz)$/i.test(entry.name) ||
+              entry.isSymbolicLink() ||
+              (entry.isDirectory() && containsPrivateExport(join(directory, entry.name)))
+            );
+          }
+          if (containsPrivateExport('public/data')) {
+            console.error('Private exports must be quarantined outside public/data before refreshing.');
+            process.exit(1);
+          }
+          EOF
+
+      - name: Commit approved public data files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/
+          # Explicit filenames prevent newly introduced exports from being published implicitly.
+          files=(
+            anilist-anime-watching.json anilist-anime-completed.json anilist-anime-plan.json
+            anilist-manga-reading.json anilist-manga-completed.json anilist-manga-plan.json anilist-stats.json
+            bgg-collection.json blog-posts.json devto-articles.json
+            games-manual.json games-enriched.json igdb-trending.json
+            github-user.json github-repos.json
+            goodreads-rss.json goodreads-currently-reading.json goodreads-read.json goodreads-to-read.json
+            hardcover-reading.json hardcover-read.json hardcover-want.json hardcover-dnf.json
+            hashnode-articles.json
+            jikan-anime-watching.json jikan-anime-completed.json jikan-anime-plan.json
+            jikan-manga-reading.json jikan-manga-completed.json jikan-manga-plan.json
+            lanyard.json lastfm-recent.json lastfm-top-artists.json lastfm-top-tracks.json lastfm-user.json lastfm-window.json
+            lb-recent.json lb-playing-now.json lb-stats-month.json lb-stats-year.json lb-stats-all.json
+            mal-anime-watching.json mal-anime-completed.json mal-anime-plan.json mal-anime-dropped.json
+            mal-manga-reading.json mal-manga-completed.json mal-manga-plan.json
+            mdblist-user.json mdblist-lists.json npm-packages.json
+            ol-read.json ol-reading.json ol-want.json
+            podcasts-shows.json podcasts-manual.json podcasts-enriched.json producthunt-products.json
+            reddit-profile.json reddit-posts.json spotify-top-artists.json spotify-top-tracks.json steam-profile.json
+            tmdb-trending-movies.json tmdb-trending-tv.json tmdb-popular-movies.json tmdb-popular-tv.json
+            tmdb-now-playing.json tmdb-on-the-air.json tmdb-top-rated-movies.json tmdb-top-rated-tv.json
+            trakt-movies.json trakt-shows.json trakt-watchlist.json trakt-stats.json
+            trakt-movies-enriched.json trakt-shows-enriched.json trakt-watchlist-enriched.json
+            wakatime-stats-7d.json wakatime-stats-30d.json wakatime-all-time.json wakatime-projects.json
+            youtube-subscriptions.json
+          )
+          for file in "${files[@]}"; do
+            path="public/data/$file"
+            if [[ -e "$path" ]] || git ls-files --error-unmatch "$path" >/dev/null 2>&1; then
+              git add -- "$path"
+            fi
+          done
           git diff --staged --quiet || git commit -m "chore(data): refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push

@@ -38,4 +38,4 @@ export const GITHUB_URL = `https://github.com/${SITE.github}`
 export const LINKEDIN_URL = `https://www.linkedin.com/in/${SITE.linkedin}/`
 export const X_URL = `https://x.com/${SITE.x}`
 
-export const DEFAULT_DESCRIPTION = `${SITE.name} — ${SITE.role} · Backend · AI Systems · Open Source`
+export const DEFAULT_DESCRIPTION = `${SITE.name} — ${SITE.role} · Full-Stack Applications · Applied AI · SAP CPQ`

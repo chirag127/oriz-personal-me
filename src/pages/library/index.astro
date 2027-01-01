@@ -1,6 +1,7 @@
 ---
 import CardGrid from '@chirag127/oriz-astro/CardGrid.astro'
 import Layout from '~/layouts/Layout.astro'
+import PrivateDatasets from '~/components/PrivateDatasets'
 import { loadLibraryList, mediaShelf, readingBooks } from '~/lib/library'
 
 type Link = { href: string; label: string; desc: string; count?: number }
@@ -66,6 +67,11 @@ const groups: { title: string; note: string; links: Link[] }[] = [
       <CardGrid label={g.title} items={g.links.map((l) => ({ title: l.label, href: l.href, description: l.desc, badge: l.count === undefined ? undefined : l.count > 0 ? l.count : 'empty', arrow: true }))} />
     </section>
   ))}
+  <section class="my-6 max-w-prose text-sm">
+    <h2 class="text-lg font-semibold">Private reading records</h2>
+    <p>Saved reading records are available only to the verified owner. Signing in does not grant private access. To discuss a page, contact me on <a class="underline" href="https://www.linkedin.com/in/chirag127/">LinkedIn</a> or <a class="underline" href="mailto:hi@chirag127.com?subject=Reading%20records%20request&amp;body=Pages%20requested%3A%0AReason%20and%20intended%20use%3A">email a request</a> naming the pages, reason and intended use.</p>
+  </section>
+  <PrivateDatasets client:only="react" datasets={[{ id: 'moonreader-books', label: 'Saved reading records' }]} />
 </Layout>
 
 <style>

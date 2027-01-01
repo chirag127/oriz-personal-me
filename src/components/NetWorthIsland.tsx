@@ -1,7 +1,8 @@
-// Owner-only net worth. The figures live in D1 (table networth) and come from GET /api/me/networth, which
-// Cloudflare Access protects and the Worker checks again (owner email only). Nothing is in the public build.
-import { useEffect, useState } from 'react'
-import { meGet } from '~/lib/me-api'
+// Net worth is decrypted only after explicit interaction and an exact dataset grant.
+// No private figures are included in the public build.
+import { useEffect, useRef, useState } from 'react'
+import { getPrivateArtifact } from '~/lib/private-artifact'
+import { authConfigured, subscribeAuth } from '~/lib/auth-client'
 
 interface NetWorthData {
   generated: string
@@ -28,13 +29,23 @@ interface NetWorthData {
   total: number
 }
 
+function isNetWorthData(value: unknown): value is NetWorthData {
+  if (!value || typeof value !== 'object') return false
+  const data = value as Partial<NetWorthData>
+  const finite = (n: unknown) => typeof n === 'number' && Number.isFinite(n)
+  return typeof data.generated === 'string' && finite(data.total) && !!data.i2i && !!data.indmoney
+    && ['totalAmountInvested', 'totalCredit', 'fundAvailable', 'currentValue', 'totalReceivedTillDate', 'activeLoans', 'closedLoans', 'totalLoans', 'totalInvestmentActiveOnLoan'].every((key) => finite(data.i2i![key as keyof NetWorthData['i2i']]))
+    && typeof data.i2i.avgIntRate === 'string'
+    && ['total_networth', 'mf', 'savings_account', 'gold', 'silver', 'liabilities'].every((key) => finite(data.indmoney![key as keyof NetWorthData['indmoney']]))
+}
+
 function fmt(n: number) {
   return '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 })
 }
 
 function PieChart({ i2iVal, indVal }: { i2iVal: number; indVal: number }) {
   const total = i2iVal + indVal
-  const i2iPct = (i2iVal / total) * 100
+  const i2iPct = total === 0 ? 0 : (i2iVal / total) * 100
   // SVG donut: radius 40, cx/cy 50
   const r = 40
   const circ = 2 * Math.PI * r
@@ -248,20 +259,44 @@ function Dashboard({ data }: { data: NetWorthData }) {
 
 export default function NetWorthIsland() {
   const [r, setR] = useState<{ status: number; data: NetWorthData | null } | null>(null)
+  const generation = useRef(0)
+  const [enabled, setEnabled] = useState(false)
 
   useEffect(() => {
-    meGet<{ data?: NetWorthData }>('networth').then((x) => setR({ status: x.status, data: x.data?.data ?? null }))
-  }, [])
+    if (!enabled) return
+    let activeRead: AbortController | undefined
+    const unsubscribe = subscribeAuth((user) => {
+      const current = ++generation.current
+      activeRead?.abort()
+      activeRead = undefined
+      setR(user ? null : { status: 401, data: null })
+      if (!user) return
+      activeRead = new AbortController()
+      void getPrivateArtifact<{ data?: NetWorthData }>('networth', activeRead.signal).then((x) => {
+        if (current !== generation.current) return
+        const data = x.data?.data
+        const valid = isNetWorthData(data)
+        setR({ status: x.status === 200 && !valid ? 0 : x.status, data: valid ? data : null })
+      })
+    })
+    return () => {
+      ++generation.current
+      activeRead?.abort()
+      unsubscribe()
+    }
+  }, [enabled])
 
+  if (!enabled) return <button type="button" className="min-h-11 rounded-md border px-4 text-sm" onClick={() => setEnabled(true)}>Load private net worth</button>
+  if (!authConfigured) return <p className="text-sm text-muted-foreground">Google sign-in is not configured. Private records are unavailable.</p>
   if (!r) return <p className="text-sm text-muted-foreground">Loading…</p>
   if (r.status === 200 && r.data) return <Dashboard data={r.data} />
-  if (r.status === 404) return <p className="text-sm text-muted-foreground">Private. No net worth data has been uploaded yet.</p>
+  if (r.status === 404) return <p className="text-sm text-muted-foreground">No accessible net worth snapshot is available. Missing records are not zero.</p>
   if (r.status === 401 || r.status === 403) {
     return (
       <p className="text-sm text-muted-foreground">
-        Private page. Owner access only. <a className="underline underline-offset-4" href="/account/">Account</a>
+        Private page. Access requires a grant for this dataset version. <a className="underline underline-offset-4" href="/account/">Account</a>
       </p>
     )
   }
-  return <p className="text-sm text-muted-foreground">Private page. Owner access only. The data could not be read here.</p>
+  return <p className="text-sm text-muted-foreground">Private page. Access requires a grant for this dataset version. The data could not be read here.</p>
 }

@@ -12,8 +12,8 @@ Chirag Singhal's personal site: work, a media library and life stats. Part of or
   source, writing (oriz.in and DEV feeds), resume (current Markdown CV and a printable HTML page).
 - **Library:** music, movies, TV, anime, manga, books, gaming, videos, podcasts and an activity feed.
 - **Me:** now, story, timeline, values, goals, gear, coding activity, journal, health, digital twin, FAQ.
-- Data from about 30 public APIs is fetched on a schedule into `public/data/*.json`. The build only reads
-  these snapshots, so there is no runtime backend.
+- Data from about 30 public APIs is fetched on a schedule into `public/data/*.json`. The public build only
+  reads these snapshots. Private browser features use the separate Firebase services described below.
 
 ## Tech
 
@@ -21,10 +21,14 @@ Chirag Singhal's personal site: work, a media library and life stats. Part of or
 - Look and layout from the canonical oriz-kit packages (`@chirag127/oriz-astro`, `@chirag127/oriz-theme`):
   shadcn/ui with a Light, Dark and System theme that is applied before the first paint. Verified tarballs
   and their presentation dependencies are vendored locally; no sibling kit checkout is needed.
-- Owner pages (`/account/`, `/networth/`, pinned pages) sit behind Cloudflare Access. A small Hono Worker
-  (`worker/`) serves `/api/me/*` from D1 and checks the Access token on every request.
-- Net worth is owner-only and is never in the build. `scripts/upload-networth.mjs` writes it to D1 from a JSON
-  file kept outside the repo.
+- Private pages use browser Firebase Auth in the independent `chirag127-com` project on Spark, not oriz.in
+  SSO. Firestore Security Rules restrict membership, per-user bookmarks and recipient-specific grants.
+  Signing in or being a member does not itself grant access to a dataset.
+- Approved private dataset versions are encrypted locally and decrypted in the authorized browser using
+  exact dataset/version keys retrieved from Firestore. Plaintext, private grant files and recovery keys
+  stay outside this repository and the build; no master key ships to the browser.
+- This architecture is implemented in local source. Firebase provisioning, deployed rules, live grants,
+  ciphertext publication and the production cutover remain unverified. No dynamic Worker or D1 is required.
 - AI (digital twin, home Ask box) uses `@chirag127/oz-ai`: free keyless providers, client side, no keys.
 - Analytics: only Cloudflare Web Analytics (cookieless, no consent banner), on public pages. No Google tag, no ads.
 
@@ -41,14 +45,26 @@ pnpm test:e2e
 
 ## Configuration
 
-Names only; see `.env.example`. `PUBLIC_*` values ship to the browser by design. Feed keys are build-time CI
-secrets for `refresh-data.yml`.
+See `.env.example`. `PUBLIC_*` values ship to the browser by design, including Firebase web configuration;
+never put private owner identity, recipient keys or administrative credentials there. Feed keys are
+build-time CI secrets for `refresh-data.yml`. Missing Firebase configuration must not grant private access.
+
+Use `node scripts/prepare-private-artifact.mjs --input <absolute-external-json> --output-dir <existing-absolute-external-directory> --dataset <dataset-id> --version <new-version>`
+only for approved local preparation. It produces separate ciphertext and private grant material; it does
+not publish assets or administer Firestore grants. Each new version needs an independent key. Revocation
+blocks future authorized reads, but cannot recall keys or plaintext already retained by a recipient.
+
+[Content governance](okf/content-governance.md) preserves independent visibility/suitability review,
+minimum necessary retention and separate approval for public projections or ciphertext publication.
+Existing remote databases, private originals, quarantine and schema evidence must be preserved.
 
 ## Deploy
 
-This repo deploys its own Worker `oriz-site-me` (`wrangler.jsonc`) at the root of chirag127.com:
-`pnpm run worker:deploy` builds and runs `wrangler deploy`. Static pages are plain assets; only `/api/*` runs Worker code.
-Worker secrets: `ACCESS_AUD`, `OWNER_EMAIL` (see `.dev.vars.example`).
+`wrangler.jsonc` configures Cloudflare static assets from `dist/` at the root of chirag127.com, without a
+Worker entrypoint, dynamic routes or D1 binding. The current command name remains `pnpm run worker:deploy`:
+it builds and runs `wrangler deploy`; the name is historical, not a dynamic Worker requirement. Deployment
+requires coordinator authorization. Local configuration does not verify the live domain or cloud state.
+There are no Cloudflare Access Worker secrets or `.dev.vars` requirements in this architecture.
 
 ## License
 

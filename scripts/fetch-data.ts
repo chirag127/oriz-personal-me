@@ -38,7 +38,6 @@ const DATA_DIR = join(__dirname, '..', 'public', 'data')
 
 // ---- env vars ---------------------------------------------------------------
 const TRAKT_ID     = process.env.TRAKT_CLIENT_ID     ?? ''
-const TRAKT_TOKEN  = process.env.TRAKT_ACCESS_TOKEN  ?? ''  // Bearer token for private data
 const TRAKT_USER   = process.env.TRAKT_USERNAME      ?? 'chirag127'
 const MAL_ID      = process.env.MAL_CLIENT_ID      ?? ''
 const MAL_USER    = process.env.MAL_USERNAME        ?? 'chirag127'
@@ -51,10 +50,7 @@ const HC_TOKEN    = process.env.HARDCOVER_TOKEN    ?? ''
 const HC_USER     = process.env.HARDCOVER_USERNAME ?? 'chirag127'
 const GH_USER     = process.env.GH_USERNAME        ?? 'chirag127'
 const TMDB_TOKEN  = process.env.TMDB_READ_ACCESS_TOKEN ?? ''  // Bearer read-access token
-const HAB_USER    = process.env.HABITICA_USER_ID    ?? ''
-const HAB_TOKEN   = process.env.HABITICA_API_TOKEN  ?? ''
 const BGG_USER    = process.env.BGG_USERNAME        ?? ''
-const TOGGL_TOKEN  = process.env.TOGGL_API_TOKEN     ?? ''
 const WAKA_KEY    = process.env.WAKATIME_API_KEY    ?? ''
 const MDBLIST_KEY = process.env.MDBLIST_API_KEY     ?? ''
 const ANILIST_USER  = process.env.ANILIST_USERNAME   ?? 'chirag127'
@@ -63,8 +59,6 @@ const PI_KEY        = process.env.PODCASTINDEX_API_KEY    ?? ''
 const PI_SECRET     = process.env.PODCASTINDEX_API_SECRET ?? ''
 const IGDB_CLIENT_ID     = process.env.IGDB_CLIENT_ID     ?? ''
 const IGDB_CLIENT_SECRET = process.env.IGDB_CLIENT_SECRET ?? ''
-const NOTION_TOKEN  = process.env.NOTION_TOKEN            ?? ''
-const NOTION_DB_ID  = process.env.NOTION_JOURNAL_DB_ID    ?? ''
 const STEAM_KEY     = process.env.STEAM_API_KEY           ?? ''
 const STEAM_ID      = process.env.STEAM_ID                ?? ''
 const DEVTO_USER    = process.env.DEVTO_USERNAME          ?? 'chirag127'
@@ -97,34 +91,40 @@ function loadStale(filename: string): unknown {
 }
 
 async function safeFetch(url: string, headers: Record<string, string> = {}): Promise<unknown> {
+  let target = 'invalid URL'
   try {
+    const parsed = new URL(url)
+    target = parsed.origin + parsed.pathname
     const r = await fetch(url, { headers, signal: AbortSignal.timeout(15000) })
-    if (!r.ok) { console.warn(`    ⚠ HTTP ${r.status}: ${url}`) ; return null }
+    if (!r.ok) { console.warn(`    ⚠ HTTP ${r.status}: ${target}`) ; return null }
     // Some feeds answer 200 with an empty body; r.json() would throw and take the
     // whole feed down, so parse the text ourselves and treat empty as no data.
     const text = await r.text()
     if (!text.trim()) return null
-    try { return JSON.parse(text) } catch { console.warn(`    ⚠ non-JSON body: ${url}`); return null }
-  } catch (e: any) {
-    console.warn(`    ⚠ Fetch failed: ${url} — ${e.message}`)
+    try { return JSON.parse(text) } catch { console.warn(`    ⚠ non-JSON body: ${target}`); return null }
+  } catch {
+    console.warn(`    ⚠ Fetch failed: ${target}`)
     return null
   }
 }
 
 async function safePost(url: string, headers: Record<string, string>, body: unknown): Promise<unknown> {
+  let target = 'invalid URL'
   try {
+    const parsed = new URL(url)
+    target = parsed.origin + parsed.pathname
     const r = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...headers },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(20000),
     })
-    if (!r.ok) { console.warn(`    ⚠ HTTP ${r.status}: ${url}`) ; return null }
+    if (!r.ok) { console.warn(`    ⚠ HTTP ${r.status}: ${target}`) ; return null }
     const text = await r.text()
     if (!text.trim()) return null
-    try { return JSON.parse(text) } catch { console.warn(`    ⚠ non-JSON body: ${url}`); return null }
-  } catch (e: any) {
-    console.warn(`    ⚠ Post failed: ${url} — ${e.message}`)
+    try { return JSON.parse(text) } catch { console.warn(`    ⚠ non-JSON body: ${target}`); return null }
+  } catch {
+    console.warn(`    ⚠ Post failed: ${target}`)
     return null
   }
 }
@@ -452,7 +452,10 @@ async function fetchGitHub() {
   for (let page = 1; page <= 5; page++) {
     const batch = await safeFetch(`https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=100&page=${page}`)
     if (!Array.isArray(batch) || batch.length === 0) break
-    repos.push(...batch)
+    for (const repo of batch) {
+      if (repo.private === true || repo.name.toLowerCase().replace(/[^a-z0-9]/g, '') === 'saphelpmcp') continue
+      repos.push(repo)
+    }
     if (batch.length < 100) break
   }
   save('github-user.json', user ?? {})
@@ -467,29 +470,6 @@ async function fetchNpm() {
 async function fetchLanyard() {
   const data = await safeFetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`)
   save('lanyard.json', (data as any)?.success ? (data as any).data : null)
-}
-
-async function fetchHabitica() {
-  if (!HAB_USER || !HAB_TOKEN) { console.log('  ⚠ HABITICA_USER_ID or HABITICA_API_TOKEN not set — skipping Habitica'); return }
-  const h: Record<string,string> = {
-    'x-api-user': HAB_USER,
-    'x-api-key': HAB_TOKEN,
-    'x-client': `${HAB_USER}-chirag127.com`,
-  }
-  const base = 'https://habitica.com/api/v3'
-
-  const [user, habits, dailies, todos] = await Promise.all([
-    safeFetch(`${base}/user`, h),
-    safeFetch(`${base}/tasks/user?type=habits`, h),
-    safeFetch(`${base}/tasks/user?type=dailys`, h),
-    safeFetch(`${base}/tasks/user?type=todos`, h),
-  ])
-
-  const hu = (user as any)?.data ?? {}
-  save('habitica-user.json', { stats: hu.stats, profile: { name: hu.profile?.name }, achievements: hu.achievements, auth: { local: { username: hu.auth?.local?.username } } })
-  save('habitica-habits.json',  (habits as any)?.data ?? [])
-  save('habitica-dailies.json', (dailies as any)?.data ?? [])
-  save('habitica-todos.json',   (todos as any)?.data ?? [])
 }
 
 async function fetchBGG() {
@@ -527,82 +507,6 @@ async function fetchBGG() {
     if (name) items.push({ id, name, year, image: image.startsWith('//') ? 'https:'+image : image, thumb: thumb.startsWith('//') ? 'https:'+thumb : thumb, minPlayers: minP, maxPlayers: maxP, avgRating: avg, numPlays })
   }
   save('bgg-collection.json', items)
-}
-async function fetchToggl() {
-  if (!TOGGL_TOKEN) { console.log('  ⚠ TOGGL_API_TOKEN not set — skipping Toggl'); return }
-  const auth = Buffer.from(`${TOGGL_TOKEN}:api_token`).toString('base64')
-  const h: Record<string,string> = { Authorization: `Basic ${auth}` }
-
-  const me = await safeFetch('https://api.track.toggl.com/api/v9/me', h)
-  if (!me) return
-
-  const workspaceId = (me as any).default_workspace_id
-  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
-  const today = new Date().toISOString().split('T')[0]
-
-  const [recent, summary] = await Promise.all([
-    safeFetch(`https://api.track.toggl.com/api/v9/me/time_entries?start_date=${thirtyDaysAgo}`, h),
-    safePost(
-      `https://api.track.toggl.com/reports/api/v3/workspace/${workspaceId}/summary/time_entries`,
-      h,
-      { start_date: thirtyDaysAgo, end_date: today }
-    ),
-  ])
-
-  save('toggl-recent.json',  Array.isArray(recent) ? recent : [])
-  save('toggl-summary.json', summary ?? {})
-}
-
-async function fetchMoonReader() {
-  // Moon+ Reader Pro backup parser
-  // User drops moonreader-backup.zip into public/data/ manually
-  // Backup contains reading_progress.xml with: book title, current page, total pages
-  const zipPath = join(DATA_DIR, 'moonreader-backup.zip')
-  if (!existsSync(zipPath)) {
-    console.log('  ⚠ moonreader-backup.zip not found — skipping Moon+ Reader')
-    save('moonreader-books.json', [])
-    return
-  }
-
-  // Extract reading_progress.xml from zip
-  const { execSync } = await import('child_process')
-  try {
-    execSync(`unzip -p "${zipPath}" "reading_progress.xml" > "${join(DATA_DIR, 'moonreader-progress.xml')}" 2>/dev/null || true`)
-    const xmlContent = existsSync(join(DATA_DIR, 'moonreader-progress.xml'))
-      ? readFileSync(join(DATA_DIR, 'moonreader-progress.xml'), 'utf-8')
-      : ''
-
-    if (!xmlContent || xmlContent.length < 50) {
-      save('moonreader-books.json', [])
-      return
-    }
-
-    // Parse XML: extract book entries
-    // Format: <book title="..." totalPage="N" curPage="N" bookPath="..." />
-    const books: any[] = []
-    const bookMatches = xmlContent.match(/<book[^>]*>/g) ?? []
-    for (const tag of bookMatches) {
-      const title = tag.match(/title="([^"]+)"/)?.[1] ?? ''
-      const total = parseInt(tag.match(/totalPage="(\d+)"/)?.[1] ?? '0')
-      const current = parseInt(tag.match(/curPage="(\d+)"/)?.[1] ?? '0')
-      const path = tag.match(/bookPath="([^"]+)"/)?.[1] ?? ''
-      const progress = total > 0 ? Math.round((current / total) * 100) : 0
-      if (title && total > 0) {
-        books.push({ title, current_page: current, total_pages: total, progress_pct: progress, path })
-      }
-    }
-    // Sort by progress descending (currently reading = high progress but not 100%)
-    books.sort((a, b) => {
-      if (a.progress_pct === 100 && b.progress_pct !== 100) return 1
-      if (b.progress_pct === 100 && a.progress_pct !== 100) return -1
-      return b.current_page - a.current_page
-    })
-    save('moonreader-books.json', books)
-    console.log(`  Moon+ Reader: ${books.length} books (${books.filter(b => b.progress_pct > 0 && b.progress_pct < 100).length} in progress)`)
-  } catch (e: any) {
-    console.warn(`  ⚠ Moon+ Reader parse failed: ${e.message}`)
-    save('moonreader-books.json', [])
-  }
 }
 
 async function fetchJikan() {
@@ -973,31 +877,6 @@ async function fetchGoogleApis() {
 
   const gh = { Authorization: `Bearer ${access}` }
 
-  // Gmail
-  const [gmailProfile, gmailInbox] = await Promise.all([
-    safeFetch('https://gmail.googleapis.com/gmail/v1/users/me/profile', gh),
-    safeFetch('https://gmail.googleapis.com/gmail/v1/users/me/labels/INBOX', gh),
-  ])
-  if (gmailProfile) {
-    save('gmail-profile.json', { email: (gmailProfile as any).emailAddress, total_messages: (gmailProfile as any).messagesTotal, total_threads: (gmailProfile as any).threadsTotal })
-    save('gmail-inbox.json', { unread: (gmailInbox as any)?.messagesUnread ?? 0, total: (gmailInbox as any)?.messagesTotal ?? 0 })
-  }
-
-  // Calendar
-  const calList = await safeFetch('https://www.googleapis.com/calendar/v3/calendarList', gh)
-  if (calList) {
-    const now = new Date().toISOString()
-    const events = await safeFetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events?maxResults=10&orderBy=startTime&singleEvents=true&timeMin=${now}`, gh) as any
-    save('calendar-events.json', (events?.items ?? []).map((e: any) => ({
-      id: e.id,
-      title: e.summary ?? '',
-      start: e.start?.dateTime ?? e.start?.date ?? '',
-      end: e.end?.dateTime ?? e.end?.date ?? '',
-      location: e.location ?? '',
-      description: (e.description ?? '').slice(0, 200),
-    })))
-  }
-
   // YouTube subscriptions (requires youtube.readonly scope)
   const ytSubs = await safeFetch('https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&mine=true&maxResults=50&order=relevance', gh) as any
   if (ytSubs) {
@@ -1012,41 +891,6 @@ async function fetchGoogleApis() {
   }
 }
 
-async function fetchNotion() {
-  const token = process.env.NOTION_TOKEN ?? NOTION_TOKEN
-  const dbId  = process.env.NOTION_JOURNAL_DB_ID ?? NOTION_DB_ID
-  if (!token || !dbId) { console.log('  ⚠ NOTION_TOKEN/DB not set — skipping Notion'); return }
-
-  const data = await safePost(
-    `https://api.notion.com/v1/databases/${dbId}/query`,
-    { 'Authorization': `Bearer ${token}`, 'Notion-Version': '2022-06-28' },
-    { page_size: 50, sorts: [{ timestamp: 'created_time', direction: 'descending' }] }
-  )
-
-  const pages = (data as any)?.results ?? []
-  const entries = pages.map((p: any) => {
-    const props = p.properties ?? {}
-    return {
-      id:      p.id,
-      date:    props.Date?.date?.start ?? props.Created?.created_time?.slice(0,10) ?? '',
-      title:   props.Title?.title?.[0]?.plain_text ?? props.Name?.title?.[0]?.plain_text ?? '',
-      mood:    props.Mood?.select?.name ?? '',
-      energy:  props.Energy?.select?.name ?? '',
-      tags:    (props.Tags?.multi_select ?? []).map((t: any) => t.name),
-      notes:   (props.Notes?.rich_text ?? []).map((t: any) => t.plain_text).join(''),
-      url:     p.url ?? '',
-    }
-  })
-
-  save('notion-journal.json', entries)
-  save('notion-stats.json', {
-    total: entries.length,
-    moods: entries.reduce((acc: any, e: any) => { if (e.mood) acc[e.mood] = (acc[e.mood]||0)+1; return acc }, {}),
-    last_entry: entries[0]?.date ?? '',
-  })
-}
-
-
 async function fetchIGDB() {
   const CLIENT_ID     = IGDB_CLIENT_ID
   const CLIENT_SECRET = IGDB_CLIENT_SECRET
@@ -1058,20 +902,16 @@ async function fetchIGDB() {
     return
   }
 
-  // 1. Get/refresh Twitch access token (cache in games-igdb-token.json)
-  let token = ''
-  const cached = loadStale('games-igdb-token.json') as any
-  if (cached?.access_token && cached?.expires_at > Date.now()) {
-    token = cached.access_token
-  } else {
-    const t = await safePost(
-      `https://id.twitch.tv/oauth2/token?client_id=${CLIENT_ID}&client_secret=${CLIENT_SECRET}&grant_type=client_credentials`,
-      {}, {}
-    ) as any
-    if (!t?.access_token) { console.warn('    ⚠ IGDB token exchange failed'); return }
-    token = t.access_token
-    save('games-igdb-token.json', { access_token: t.access_token, expires_at: Date.now() + (t.expires_in - 300) * 1000 })
+  // Keep the Twitch access token in memory, never in public data.
+  const t = await safePost(
+    `https://id.twitch.tv/oauth2/token?client_id=${CLIENT_ID}&client_secret=${CLIENT_SECRET}&grant_type=client_credentials`,
+    {}, {}
+  )
+  if (typeof t !== 'object' || t === null || !('access_token' in t) || typeof t.access_token !== 'string' || !t.access_token) {
+    console.warn('    ⚠ IGDB token exchange failed')
+    return
   }
+  const token = t.access_token
 
   const h = { 'Client-ID': CLIENT_ID, 'Authorization': `Bearer ${token}` }
 
@@ -1203,15 +1043,10 @@ async function main() {
   console.log(`  TMDB_READ_ACCESS_TOKEN:${TMDB_TOKEN ? '✓ set' : '✗ missing'}`)
   console.log(`  WAKATIME_API_KEY:      ${WAKA_KEY  ? '✓ set' : '✗ missing'}`)
   console.log(`  DISCORD_USER_ID:       ${DISCORD_ID}`)
-  console.log(`  HABITICA_USER_ID:      ${HAB_USER ? '✓ set' : '✗ missing'}`)
-  console.log(`  HABITICA_API_TOKEN:    ${HAB_TOKEN ? '✓ set' : '✗ missing'}`)
   console.log(`  BGG_USERNAME:          ${BGG_USER || '✗ missing'}`)
-  console.log(`  TOGGL_API_TOKEN:       ${TOGGL_TOKEN ? '✓ set' : '✗ missing'}`)
   console.log(`  ANILIST_USERNAME:      ${ANILIST_USER}`)
   console.log(`  OL_USERNAME:           ${OL_USER}`)
   console.log(`  PODCASTINDEX_API_KEY:  ${PI_KEY ? '✓ set' : '✗ missing'}`)
-  console.log(`  NOTION_TOKEN:          ${NOTION_TOKEN ? '✓ set' : '✗ missing'}`)
-  console.log(`  NOTION_JOURNAL_DB_ID:  ${NOTION_DB_ID ? '✓ set' : '✗ missing'}`)
   console.log(`  IGDB_CLIENT_ID:        ${IGDB_CLIENT_ID ? '✓ set' : '✗ missing'}`)
   console.log(`  STEAM_API_KEY:         ${STEAM_KEY ? '✓ set' : '✗ missing'}`)
   console.log(`  STEAM_ID:              ${STEAM_ID || '✗ missing'}`)
@@ -1238,14 +1073,11 @@ async function main() {
     fetchWakaTime().then(() => console.log('✅ WakaTime done')).catch(e => console.error('❌ WakaTime', e.message)),
     fetchPodcasts().then(() => console.log('✅ Podcasts done')).catch(e => console.error('❌ Podcasts', e.message)),
     fetchMdbList().then(() => console.log('✅ MDBList done')).catch(e => console.error('❌ MDBList', e.message)),
-    fetchHabitica().then(() => console.log('✅ Habitica done')).catch(e => console.error('❌ Habitica', e.message)),
     fetchBGG().then(() => console.log('✅ BGG done')).catch(e => console.error('❌ BGG', e.message)),
-    fetchToggl().then(() => console.log('✅ Toggl done')).catch(e => console.error('❌ Toggl', e.message)),
     fetchJikan().then(() => console.log('✅ Jikan done')).catch(e => console.error('❌ Jikan', e.message)),
     fetchAniList().then(() => console.log('✅ AniList done')).catch(e => console.error('❌ AniList', e.message)),
     fetchPodcasts().then(() => console.log('✅ Podcast Index done')).catch(e => console.error('❌ Podcast Index', e.message)),
     fetchOpenLibrary().then(() => console.log('✅ OpenLibrary done')).catch(e => console.error('❌ OpenLibrary', e.message)),
-    fetchNotion().then(() => console.log('✅ Notion done')).catch(e => console.error('❌ Notion', e.message)),
     fetchIGDB().then(() => console.log('✅ IGDB done')).catch(e => console.error('❌ IGDB', e.message)),
     fetchReddit().then(() => console.log('✅ Reddit done')).catch(e => console.error('❌ Reddit', e.message)),
     fetchSteam().then(() => console.log('✅ Steam done')).catch(e => console.error('❌ Steam', e.message)),
@@ -1253,7 +1085,6 @@ async function main() {
     fetchHashnode().then(() => console.log('✅ Hashnode done')).catch(e => console.error('❌ Hashnode', e.message)),
     fetchProductHunt().then(() => console.log('✅ ProductHunt done')).catch(e => console.error('❌ ProductHunt', e.message)),
     fetchSpotify().then(() => console.log('✅ Spotify done')).catch(e => console.error('❌ Spotify', e.message)),
-    fetchMoonReader().then(() => console.log('✅ Moon+ Reader done')).catch(e => console.error('❌ Moon+ Reader', e.message)),
     fetchGoogleApis().then(() => console.log('✅ Google APIs done')).catch(e => console.error('❌ Google APIs', e.message)),
   ])
   // Trakt first, then TMDB (enrichment reads trakt-*.json)

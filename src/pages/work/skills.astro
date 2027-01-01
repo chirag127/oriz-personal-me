@@ -3,11 +3,11 @@ import Layout from '~/layouts/Layout.astro'
 import { SKILL_GROUPS } from '~/data/profile'
 ---
 
-<Layout title="Skills" description="Chirag Singhal — skills connected to employment records, reviewed projects and specific contributions." active={Astro.url.pathname}>
+<Layout title="Skills" description="Chirag Singhal — technologies and practices applied across career experience, projects and open-source contributions." active={Astro.url.pathname}>
   <div class="page-header">
     <div class="kicker">WORK · SKILLS</div>
     <h1>Skills</h1>
-    <p class="muted">Technologies and practices connected to my employment records, reviewed projects and specific contributions. Repository topics and star counts are not used as proficiency scores.</p>
+    <p class="muted">Technologies and practices I use across my career, projects and open-source contributions.</p>
   </div>
 
   <div class="skills-grid">
@@ -21,7 +21,7 @@ import { SKILL_GROUPS } from '~/data/profile'
     ))}
   </div>
 
-  <p class="page-foot">See the <a href="/work/career/">career timeline</a> for self-reported domain experience, <a href="/work/projects/">projects</a> for reviewed implementations, and <a href="/work/open-source/">merged contributions</a> for linked changes and regression coverage. The review did not run upstream tests or benchmarks.</p>
+  <p class="page-foot">Explore my <a href="/work/career/">career timeline</a>, <a href="/work/projects/">projects</a> and <a href="/work/open-source/">open-source contributions</a> to see these skills in practice.</p>
 </Layout>
 
 <style>

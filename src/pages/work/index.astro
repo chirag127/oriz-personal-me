@@ -16,19 +16,20 @@ const currentRole = ROLES[0]
       <h2 id="current-role-h">{currentRole.title}</h2>
       <p>{currentRole.org} · {currentRole.start} – {currentRole.end}</p>
       <p>{currentRole.points[0]}</p>
-      <p class="record-note">Employment details are self-reported.</p>
     </section>
 
     <CardGrid
       cols={2}
       label="Work pages"
       items={[
+        { href: '/resume/', title: 'Resume', description: 'Experience, projects and skills in one place.', arrow: true },
+        { href: '/connect/contact/', title: 'Contact', description: 'Get in touch about a role or interview.', arrow: true },
         { href: '/work/career/', title: 'Career', description: 'TCS and QRsay timeline.', arrow: true },
-        { href: '/work/projects/', title: 'Projects', description: 'Reviewed public projects, including clearly labeled archives.', arrow: true },
+        { href: '/work/projects/', title: 'Projects', description: 'Public projects, including clearly labeled archives.', arrow: true },
         { href: '/work/open-source/', title: 'Open Source', description: 'Specific merged contributions with upstream PR links.', arrow: true },
-        { href: '/work/skills/', title: 'Skills', description: 'Practices connected to employment and reviewed source.', arrow: true },
-        { href: '/work/education/', title: 'Education', description: 'Self-reported academic records.', arrow: true },
-        { href: '/work/certifications/', title: 'Certifications and Learning', description: 'Personal records with verification limits.', arrow: true },
+        { href: '/work/skills/', title: 'Skills', description: 'Practices used in professional work and public projects.', arrow: true },
+        { href: '/work/education/', title: 'Education', description: 'Academic background and qualifications.', arrow: true },
+        { href: '/work/certifications/', title: 'Certifications and Learning', description: 'Certifications, courses and learning records.', arrow: true },
       ]}
     />
   </div>
@@ -39,5 +40,4 @@ const currentRole = ROLES[0]
   .current-role { padding: 1.25rem; margin: 1.5rem 0; }
   .current-role h2 { margin: 0.5rem 0; font-family: var(--font-display); font-size: 1.1rem; color: var(--foreground); }
   .current-role p { font-size: 0.9rem; line-height: 1.6; color: var(--muted-foreground); }
-  .current-role .record-note { font-size: 0.8rem; }
 </style>

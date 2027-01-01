@@ -1,118 +1,28 @@
 ---
 import Layout from '~/layouts/Layout.astro'
-import { readFileSync } from 'fs'
-import { join } from 'path'
-
-let entries: any[] = []
-let stats: any = { total: 0, moods: {}, last_entry: '' }
-
-try { entries = JSON.parse(readFileSync(join(process.cwd(), 'public/data/notion-journal.json'), 'utf-8')) } catch {}
-try { stats   = JSON.parse(readFileSync(join(process.cwd(), 'public/data/notion-stats.json'), 'utf-8')) } catch {}
-
-// Emoji-keyed mood colors (MD3 token names)
-const moodMeta: Record<string, { color: string; bg: string; label: string }> = {
-  '😊': { color: '#059669', bg: '#d1fae5', label: 'Happy' },
-  '😐': { color: '#d97706', bg: '#fef3c7', label: 'Okay' },
-  '😞': { color: '#e11d48', bg: '#ffe4e6', label: 'Sad' },
-  '😤': { color: '#dc2626', bg: '#fee2e2', label: 'Frustrated' },
-  '😴': { color: '#64748b', bg: '#f1f5f9', label: 'Tired' },
-}
-
-function moodStyle(mood: string) {
-  const m = moodMeta[mood]
-  if (!m) return { color: '#6366f1', bg: '#eef2ff' }
-  return m
-}
-
-const moodEntries: [string, number][] = Object.entries(stats.moods ?? {})
-  .sort((a, b) => (b[1] as number) - (a[1] as number)) as [string, number][]
-
-const hasData = entries.length > 0
+import PrivateDatasets from '~/components/PrivateDatasets'
 ---
 
-<Layout title="Journal" description="Daily logs via Notion — mood, energy, and notes.">
+<Layout title="Journal" description="An overview of private dated journal entries and reflections, with sign-in and contact options.">
   <div class="journal-root">
-
     <p class="kicker">ME · JOURNAL</p>
     <h1>Journal</h1>
-    <p class="subtitle">Daily logs via Notion.</p>
-
-    {!hasData ? (
-      <div class="setup-card">
-        <div class="setup-icon" aria-hidden="true">📓</div>
-        <h2 class="setup-title">Connect your Notion journal</h2>
-        <p class="setup-desc">No entries yet. Share your Notion database with the integration:</p>
-        <ol class="setup-steps">
-          <li>Open your Notion page → click <kbd>···</kbd> (top right) → <strong>Connections</strong> → add the <strong>all</strong> integration</li>
-          <li>Data appears here after the next daily refresh</li>
-        </ol>
-        <a class="setup-link" href="https://app.notion.com" target="_blank" rel="noopener">
-          Open app.notion.com →
-        </a>
-      </div>
-    ) : (
-      <>
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-value">{stats.total}</div>
-            <div class="stat-label">ENTRIES</div>
-          </div>
-          {stats.last_entry && (
-            <div class="stat-card">
-              <div class="stat-value mono">{stats.last_entry}</div>
-              <div class="stat-label">LAST ENTRY</div>
-            </div>
-          )}
-          {moodEntries.length > 0 && (
-            <div class="stat-card mood-breakdown">
-              <div class="stat-label">MOOD BREAKDOWN</div>
-              <div class="chip-row">
-                {moodEntries.map(([mood, count]) => {
-                  const s = moodStyle(mood)
-                  return (
-                    <span class="chip" style={`background:${s.bg};color:${s.color}`}>
-                      {mood} <span class="chip-count">{count}</span>
-                    </span>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div class="entries-list">
-          {entries.map((e: any) => {
-            const ms = e.mood ? moodStyle(e.mood) : null
-            const preview = e.notes ? e.notes.slice(0, 120) + (e.notes.length > 120 ? '…' : '') : null
-            return (
-              <div class="entry-card">
-                <div class="entry-header">
-                  <span class="entry-date mono">{e.date}</span>
-                  {e.mood && ms && (
-                    <span class="mood-badge" style={`background:${ms.bg};color:${ms.color}`}>
-                      {e.mood}
-                    </span>
-                  )}
-                  {e.energy && <span class="energy-chip">{e.energy}</span>}
-                </div>
-                {e.title && <div class="entry-title">{e.title}</div>}
-                {e.tags?.length > 0 && (
-                  <div class="chip-row">
-                    {e.tags.map((t: string) => <span class="chip">{t}</span>)}
-                  </div>
-                )}
-                {preview && <p class="entry-notes">{preview}</p>}
-                {e.url && (
-                  <a href={e.url} target="_blank" rel="noopener" class="entry-link">Open in Notion →</a>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </>
-    )}
-
+    <p class="subtitle">A private space for dated journal entries and personal reflections. This public page explains the section without publishing its contents.</p>
+    <section aria-labelledby="journal-preview">
+      <h2 id="journal-preview">About this section</h2>
+      <p>The journal is for looking back on experiences, recording reflections, and keeping the context of a particular moment. Individual entries, dates, and personal details are not included in this public preview.</p>
+    </section>
+    <section aria-labelledby="journal-access">
+      <h2 id="journal-access">Private access</h2>
+      <p>Private records are restricted to the verified owner. Signing in does not grant other visitors access.</p>
+      <a class="sign-in" href="/account/">Sign in with Google</a>
+    </section>
+    <section aria-labelledby="journal-contact">
+      <h2 id="journal-contact">Interested in a specific page?</h2>
+      <p>Contact me on <a href="https://www.linkedin.com/in/chirag127/">LinkedIn</a> or <a href="mailto:hi@chirag127.com?subject=Journal%20page%20request&amp;body=Page%20requested%3A%20%0AReason%20and%20intended%20use%3A%20">email hi@chirag127.com</a>. Include the page you would like to discuss and your reason or intended use. Requests do not automatically grant access; contacting me does not send anything until you choose to send your message.</p>
+    </section>
   </div>
+  <PrivateDatasets client:only="react" datasets={[{ id: 'notion-journal', label: 'Journal entries' }, { id: 'notion-stats', label: 'Journal summaries' }]} />
 </Layout>
 
 <style>
@@ -141,202 +51,42 @@ const hasData = entries.length > 0
     margin: 0;
   }
 
-  .subtitle {
+  .subtitle,
+  section p {
     font-size: 15px;
+    line-height: 1.7;
     color: var(--t-2);
     margin: 0;
   }
 
-  /* Setup card */
-  .setup-card {
-    background: var(--surface-1);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 2rem 1.5rem;
+  section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 0.75rem;
   }
 
-  .setup-icon {
-    font-size: 2rem;
-  }
-
-  .setup-title {
+  h2 {
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     color: var(--t-1);
     margin: 0;
   }
 
-  .setup-desc {
-    font-size: 14px;
-    color: var(--t-2);
-    margin: 0;
-  }
-
-  .setup-steps {
-    font-size: 14px;
-    color: var(--t-2);
-    margin: 0;
-    padding-left: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .setup-steps li {
-    line-height: 1.6;
-  }
-
-  kbd {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1px 5px;
-    font-size: 12px;
-    font-family: var(--font-mono, monospace);
-  }
-
-  .setup-link {
-    font-size: 13px;
-    font-weight: 600;
+  a {
     color: var(--indigo);
-    text-decoration: none;
-    margin-top: 4px;
+    text-underline-offset: 0.2em;
   }
 
-  .setup-link:hover { text-decoration: underline; }
-
-  /* Stats row */
-  .stats-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  a:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 4px;
   }
 
-  .stat-card {
-    background: var(--surface-1);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 18px;
-    min-width: 120px;
-  }
-
-  .stat-value {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.5rem;
-    color: var(--t-1);
-    line-height: 1.2;
-  }
-
-  .stat-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--t-3);
-    text-transform: uppercase;
-    margin-top: 4px;
-  }
-
-  .mood-breakdown { flex: 1; }
-
-  /* Chips */
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 6px;
-  }
-
-  .chip {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 20px;
-    background: var(--surface-2);
-    color: var(--t-3);
-  }
-
-  .chip-count {
-    opacity: 0.75;
-    font-weight: 400;
-    margin-left: 2px;
-  }
-
-  /* Entry list */
-  .entries-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .entry-card {
-    background: var(--surface-1);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: border-color 0.2s;
-  }
-
-  .entry-card:hover { border-color: var(--indigo); }
-
-  .entry-header {
-    display: flex;
+  .sign-in {
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .entry-date {
-    font-size: 13px;
-    color: var(--t-3);
-  }
-
-  .mono { font-family: var(--font-mono, monospace); }
-
-  .mood-badge {
-    font-size: 13px;
-    padding: 2px 8px;
-    border-radius: 20px;
-    font-weight: 600;
-  }
-
-  .energy-chip {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 20px;
-    background: var(--surface-2);
-    color: var(--t-2);
-  }
-
-  .entry-title {
-    font-family: var(--font-display);
+    min-height: 44px;
     font-weight: 700;
-    font-size: 1rem;
-    color: var(--t-1);
   }
-
-  .entry-notes {
-    font-size: 13px;
-    color: var(--t-2);
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .entry-link {
-    font-size: 12px;
-    color: var(--indigo);
-    text-decoration: none;
-    align-self: flex-start;
-  }
-
-  .entry-link:hover { text-decoration: underline; }
 </style>

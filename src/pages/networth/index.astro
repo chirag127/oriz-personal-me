@@ -1,8 +1,8 @@
 ---
 /*
  * /networth/: owner-only net worth dashboard.
- * The page ships no figures. Cloudflare Access protects /networth/ and /api/me/*. NetWorthIsland reads
- * GET /api/me/networth (same origin), and the Worker checks the Access token is the owner's.
+ * The page ships no figures. NetWorthIsland reads GET /api/me/networth (same origin),
+ * and the server verifies a Firebase owner token before returning private data.
  */
 import Layout from '~/layouts/Layout.astro'
 import NetWorthIsland from '~/components/NetWorthIsland'
@@ -19,6 +19,7 @@ import NetWorthIsland from '~/components/NetWorthIsland'
     <span class="nw-lock-badge">PRIVATE</span>
   </p>
 
+  <p class="max-w-prose text-sm text-muted-foreground">Signing in checks identity; it does not grant private access. To discuss a page, contact me on <a class="underline" href="https://www.linkedin.com/in/chirag127/">LinkedIn</a> or <a class="underline" href="mailto:hi@chirag127.com?subject=Net%20worth%20access%20request&amp;body=Pages%20requested%3A%0AReason%20and%20intended%20use%3A">email an access request</a> with the pages, your reason and intended use.</p>
   <div class="nw-island-wrap">
     <NetWorthIsland client:only="react" />
   </div>

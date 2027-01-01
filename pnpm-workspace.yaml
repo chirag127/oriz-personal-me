@@ -2,11 +2,16 @@
 packages: []
 overrides:
   '@chirag127/oriz-astro': file:vendor/chirag127-oriz-astro-0.1.0-light-default.tgz
+  '@chirag127/oriz-auth': file:vendor/chirag127-oriz-auth-0.1.0.tgz
   '@chirag127/oriz-theme': file:vendor/chirag127-oriz-theme-0.1.0.tgz
   '@chirag127/oriz-core': file:vendor/chirag127-oriz-core-0.1.0.tgz
   '@chirag127/oriz-browser': file:vendor/chirag127-oriz-browser-0.1.0-light-default.tgz
   '@chirag127/oriz-search': file:vendor/chirag127-oriz-search-0.1.0.tgz
   '@chirag127/oriz-ui': file:vendor/chirag127-oriz-ui-0.1.0.tgz
+packageExtensions:
+  '@firebase/database@1.1.7':
+    dependencies:
+      '@firebase/app': 0.16.8
 linkWorkspacePackages: false
 nodeLinker: isolated
 hoist: false

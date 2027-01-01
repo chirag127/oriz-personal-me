@@ -2,18 +2,8 @@
 import Layout from '~/layouts/Layout.astro'
 import PosterGrid from '~/components/PosterGrid.astro'
 import { readingBooks } from '~/lib/library'
-import { readFileSync, existsSync } from 'fs'
-import { join } from 'path'
-
-let books: any[] = []
-const dataPath = join(process.cwd(), 'public/data/moonreader-books.json')
-try {
-  if (existsSync(dataPath)) books = JSON.parse(readFileSync(dataPath, 'utf-8'))
-} catch {}
 
 const reading = readingBooks()
-const inProgress = books.filter((b: any) => b.progress_pct > 0 && b.progress_pct < 100)
-const completed  = books.filter((b: any) => b.progress_pct === 100)
 ---
 
 <Layout title="Reading" active="/library/books/">
@@ -25,54 +15,6 @@ const completed  = books.filter((b: any) => b.progress_pct === 100)
 
   <PosterGrid items={reading} empty="No books in progress in the latest snapshots." />
 
-  {(inProgress.length > 0 || completed.length > 0) && (
-    <>
-      <h2 class="section-heading">Moon+ Reader progress (separate snapshot)</h2>
-      {inProgress.length > 0 && (
-        <section>
-          <h2 class="section-heading">In Progress</h2>
-          <ol class="book-list">
-            {inProgress.map((b: any, i: number) => (
-              <li class="book-row">
-                <span class="rank">{i + 1}</span>
-                <div class="book-info">
-                  <span class="book-title">{b.title}</span>
-                  <div class="progress-wrap">
-                    <div class="progress-bar">
-                      <div class="progress-fill" style={`width:${b.progress_pct}%`}></div>
-                    </div>
-                    <span class="progress-label">{b.progress_pct}% · p{b.current_page}/{b.total_pages}</span>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {completed.length > 0 && (
-        <section class="completed-section">
-          <h2 class="section-heading">Completed</h2>
-          <ol class="book-list">
-            {completed.map((b: any, i: number) => (
-              <li class="book-row">
-                <span class="rank">{i + 1}</span>
-                <div class="book-info">
-                  <span class="book-title">{b.title}</span>
-                  <div class="progress-wrap">
-                    <div class="progress-bar">
-                      <div class="progress-fill progress-fill--done" style="width:100%"></div>
-                    </div>
-                    <span class="progress-label">100% · {b.total_pages}p</span>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-    </>
-  )}
 </Layout>
 
 <style>
@@ -80,19 +22,4 @@ const completed  = books.filter((b: any) => b.progress_pct === 100)
   .page-header h1 { font-size: 1.5rem; margin: 0.25rem 0; }
   .kicker { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted-foreground); text-transform: uppercase; margin-bottom: 0.25rem; }
   .muted { color: var(--muted-foreground); font-size: 0.85rem; }
-  .section-heading { font-size: 0.85rem; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.08em; margin: 1.5rem 0 0.5rem; }
-  .completed-section { margin-top: 2rem; }
-  .book-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
-  .book-row { display: flex; align-items: flex-start; gap: 0.75rem; padding: 6px 8px; border-radius: 5px; }
-  .book-row:hover { background: rgba(255,255,255,0.03); }
-  .rank { font-family: var(--font-mono, monospace); font-size: 0.7rem; color: var(--muted-foreground); width: 2rem; text-align: right; flex-shrink: 0; padding-top: 2px; }
-  .book-info { flex: 1; min-width: 0; }
-  .book-title { display: block; font-size: 0.8125rem; color: var(--foreground); margin-bottom: 4px; }
-  .progress-wrap { display: flex; align-items: center; gap: 0.5rem; }
-  .progress-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; max-width: 180px; }
-  .progress-fill { height: 100%; background: #818cf8; border-radius: 2px; transition: width 0.3s; }
-  .progress-fill--done { background: #34d399; }
-  .progress-label { font-size: 0.7rem; color: var(--muted-foreground); white-space: nowrap; }
-  .empty-state { color: var(--muted-foreground); font-size: 0.85rem; padding: 1rem 0; }
-  .empty-state code { font-family: var(--font-mono, monospace); background: rgba(255,255,255,0.06); padding: 1px 4px; border-radius: 3px; }
 </style>

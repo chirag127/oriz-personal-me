@@ -7,25 +7,19 @@ let wakatime: any = {}
 let lastfmUser: any = {}
 let lastfmTopArtists: any[] = []
 let traktStats: any = {}
-let habiticaUser: any = {}
 let ghUser: any = {}
 let npmPackages: any[] = []
 let lbPlaying: any = null
 let traktMovies: any[] = []
-let fitDaily: any = {}
-let togglSummary: any = {}
 
 try { wakatime = JSON.parse(readFileSync(join(process.cwd(), 'public/data/wakatime-stats-7d.json'), 'utf-8')) } catch {}
 try { lastfmUser = JSON.parse(readFileSync(join(process.cwd(), 'public/data/lastfm-user.json'), 'utf-8')) } catch {}
 try { lastfmTopArtists = JSON.parse(readFileSync(join(process.cwd(), 'public/data/lastfm-top-artists.json'), 'utf-8')) } catch {}
 try { traktStats = JSON.parse(readFileSync(join(process.cwd(), 'public/data/trakt-stats.json'), 'utf-8')) } catch {}
-try { habiticaUser = JSON.parse(readFileSync(join(process.cwd(), 'public/data/habitica-user.json'), 'utf-8')) } catch {}
 try { ghUser = JSON.parse(readFileSync(join(process.cwd(), 'public/data/github-user.json'), 'utf-8')) } catch {}
 try { npmPackages = JSON.parse(readFileSync(join(process.cwd(), 'public/data/npm-packages.json'), 'utf-8')) } catch {}
 try { lbPlaying = JSON.parse(readFileSync(join(process.cwd(), 'public/data/lb-playing-now.json'), 'utf-8')) } catch {}
 try { traktMovies = JSON.parse(readFileSync(join(process.cwd(), 'public/data/trakt-movies-enriched.json'), 'utf-8')) } catch {}
-try { fitDaily = JSON.parse(readFileSync(join(process.cwd(), 'public/data/fit-daily.json'), 'utf-8')) } catch {}
-try { togglSummary = JSON.parse(readFileSync(join(process.cwd(), 'public/data/toggl-summary.json'), 'utf-8')) } catch {}
 
 // WakaTime
 const topLang = wakatime.languages?.[0]?.name || '—'
@@ -43,28 +37,6 @@ const moviesWatched = traktStats.movies?.watched || 0
 // GitHub
 const ghRepos = ghUser.public_repos || 0
 
-// Habitica
-const habiticaLevel = habiticaUser?.data?.stats?.lvl || 0
-const habiticaClass = habiticaUser?.data?.stats?.class || ''
-const habiticaClassIcon: Record<string, string> = { warrior: '⚔', rogue: '🗡', mage: '✦', healer: '✚' }
-const habiticaIcon = habiticaClassIcon[habiticaClass] || '⚔'
-const habiticaHp = Math.round(habiticaUser?.data?.stats?.hp || 0)
-const habiticaMaxHp = Math.round(habiticaUser?.data?.stats?.maxHealth || 50)
-
-// Steps — last_7_days[-1] (most recent day)
-const last7 = fitDaily.last_7_days || []
-const todaySteps = last7.length > 0 ? (last7[last7.length - 1].steps || 0) : 0
-const stepsDisplay = Number(todaySteps).toLocaleString()
-
-// Toggl — total seconds from summary groups
-let togglSeconds = 0
-if (togglSummary.groups) {
-  togglSummary.groups.forEach((g: any) => {
-    g.sub_groups?.forEach((sg: any) => { togglSeconds += sg.seconds || 0 })
-  })
-}
-const togglHours = (togglSeconds / 3600).toFixed(1)
-
 // Top languages for bar chart (top 6)
 const topLangs = (wakatime.languages || []).slice(0, 6)
 
@@ -73,13 +45,13 @@ const topArtistBar = lastfmTopArtists.slice(0, 6)
 const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcount) : 1
 ---
 
-<Layout title="Dashboard" description="Live personal stats — coding, music, movies, health">
+<Layout title="Dashboard" description="Saved public snapshots — coding, music, GitHub, and movies">
 
-  <div class="page-updated">DATA · 2026-07-08</div>
+  <div class="page-updated">SAVED SNAPSHOTS</div>
 
   <div class="kicker">ME · STATS</div>
   <h1 class="page-title">Life Dashboard</h1>
-  <p class="page-subtitle">Live data from all trackers.</p>
+  <p class="page-subtitle">Saved public snapshots of coding, music, GitHub, and movies. These figures reflect each source at collection time, not live activity.</p>
 
   <!-- Row 1: 4 tiles -->
   <div class="bento-row-4 animate-in">
@@ -88,10 +60,10 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
     <a href="/wakatime" class="card bento-tile bento-coding">
       <div class="tile-top">
         <span class="tile-icon" aria-hidden="true">⌨</span>
-        <span class="tile-label">CODING THIS WEEK</span>
+        <span class="tile-label">CODING · SAVED WEEK</span>
       </div>
       <div class="stat-number coding">{codingHours}</div>
-      <div class="stat-label">hrs past 7 days</div>
+      <div class="stat-label">saved 7-day window</div>
     </a>
 
     <!-- Last.fm scrobbles -->
@@ -126,48 +98,13 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
 
   </div>
 
-  <!-- Row 2: 3 tiles -->
-  <div class="bento-row-3 animate-in">
-
-    <!-- Habitica level + class -->
-    <a href="/productivity" class="card bento-tile bento-health">
-      <div class="tile-top">
-        <span class="tile-icon" aria-hidden="true">{habiticaIcon}</span>
-        <span class="tile-label">HABITICA</span>
-      </div>
-      <div class="stat-number health">Lv {habiticaLevel}</div>
-      <div class="stat-label">{habiticaClass || 'hero'} · {habiticaHp}/{habiticaMaxHp} HP</div>
-    </a>
-
-    <!-- Steps today -->
-    <a href="/health" class="card bento-tile bento-health">
-      <div class="tile-top">
-        <span class="tile-icon" aria-hidden="true">⊛</span>
-        <span class="tile-label">STEPS TODAY</span>
-      </div>
-      <div class="stat-number health">{stepsDisplay}</div>
-      <div class="stat-label">avg {Number(fitDaily.avg_steps_last_30d || 0).toLocaleString()} / 30d</div>
-    </a>
-
-    <!-- Toggl time -->
-    <a href="/productivity" class="card bento-tile bento-social">
-      <div class="tile-top">
-        <span class="tile-icon" aria-hidden="true">◷</span>
-        <span class="tile-label">TOGGL TRACKED</span>
-      </div>
-      <div class="stat-number social">{togglHours}h</div>
-      <div class="stat-label">time tracked total</div>
-    </a>
-
-  </div>
-
-  <!-- Row 3: 2 wide tiles -->
+  <!-- Row 2: 2 wide tiles -->
   <div class="bento-row-2 animate-in">
 
     <!-- Top coding language bar -->
     <div class="card bento-wide bento-wide--coding">
       <div class="wide-header">
-        <div class="kicker kicker--inline">TOP LANGUAGES · LAST 7 DAYS</div>
+        <div class="kicker kicker--inline">TOP LANGUAGES · SAVED 7 DAYS</div>
         <span class="wide-total">{codingHours} total</span>
       </div>
       {topLangs.length > 0 ? (
@@ -214,17 +151,16 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
 
   </div>
 
-  <!-- Now playing -->
+  <!-- Saved listening snapshot -->
   {lbPlaying?.playing_now && (
     <section class="section-block animate-in">
-      <div class="kicker">NOW PLAYING</div>
+      <div class="kicker">PLAYING WHEN SAVED</div>
       <div class="card now-playing-card">
-        <div class="np-dot"><span class="glow-dot"></span></div>
         <div class="np-info">
           <div class="np-track">{lbPlaying.track_metadata?.track_name}</div>
           <div class="np-artist">{lbPlaying.track_metadata?.artist_name} · {lbPlaying.track_metadata?.release_name}</div>
         </div>
-        <span class="badge badge--emerald">LIVE</span>
+        <span class="badge badge--emerald">SNAPSHOT</span>
       </div>
     </section>
   )}
@@ -232,7 +168,7 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
   <!-- Last movie watched -->
   {traktMovies.length > 0 && (
     <section class="section-block animate-in">
-      <div class="kicker">LAST MOVIE WATCHED</div>
+      <div class="kicker">LAST MOVIE IN SNAPSHOT</div>
       <div class="card last-movie-card">
         {traktMovies[0]._tmdb?.poster && (
           <img
@@ -304,7 +240,6 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
 
   /* ── Bento rows ───────────────────────────── */
   .bento-row-4,
-  .bento-row-3,
   .bento-row-2 {
     display: grid;
     gap: 1rem;
@@ -312,17 +247,14 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
   }
 
   .bento-row-4 { grid-template-columns: repeat(4, 1fr); }
-  .bento-row-3 { grid-template-columns: repeat(3, 1fr); }
   .bento-row-2 { grid-template-columns: repeat(2, 1fr); }
 
   @media (max-width: 900px) {
     .bento-row-4 { grid-template-columns: repeat(2, 1fr); }
-    .bento-row-3 { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 560px) {
     .bento-row-4,
-    .bento-row-3,
     .bento-row-2 { grid-template-columns: 1fr; }
   }
 
@@ -367,7 +299,6 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
 
   .stat-number.coding { color: var(--foreground); }
   .stat-number.music { color: var(--foreground); }
-  .stat-number.health { color: var(--foreground); }
   .stat-number.social { color: var(--foreground); }
 
   .stat-label {
@@ -380,10 +311,9 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
   /* tile accent borders */
   .bento-coding { border-left: 2px solid rgba(99,102,241,0.4); }
   .bento-music  { border-left: 2px solid rgba(139,92,246,0.4); }
-  .bento-health { border-left: 2px solid rgba(16,185,129,0.4); }
   .bento-social { border-left: 2px solid rgba(245,158,11,0.4); }
 
-  /* ── Wide tiles (Row 3) ───────────────────── */
+  /* ── Wide tiles (Row 2) ───────────────────── */
   .bento-wide {
     padding: 1.25rem;
   }
@@ -479,8 +409,6 @@ const maxArtistPlays = topArtistBar.length > 0 ? Number(topArtistBar[0].playcoun
     gap: 1rem;
     margin-top: 1rem;
   }
-
-  .np-dot { flex-shrink: 0; }
 
   .np-info { flex: 1; min-width: 0; }
 

@@ -1,190 +1,183 @@
-# CV -- Chirag Singhal
+# Chirag Singhal
 
-**Location:** India
-**Email:** hi@chirag127.com
-**GitHub:** https://github.com/chirag127
-**LinkedIn:** https://www.linkedin.com/in/chirag127/
-**Portfolio:** https://chirag127.com
+**Software Engineer | Full-Stack Applications, Applied AI & SAP CPQ**
 
-## Professional Summary
+India · hi@chirag127.com
 
-Software engineer working across backend development, full-stack applications, and applied AI. Experience supporting SAP CPQ and Lead-to-Cash at Tata Consultancy Services and developing food-commerce software at QRsay.com. Open-source contributions span database operations, asynchronous event handling, transcript recovery, provider compatibility, and regression testing. Personal projects include browser extensions, publishing tools, and agent-plugin generation.
+[Portfolio](https://chirag127.com/) · [GitHub](https://github.com/chirag127) · [LinkedIn](https://www.linkedin.com/in/chirag127/)
 
-## Work Experience
+## Professional summary
 
-### Tata Consultancy Services -- India
+Software Engineer with experience in Python and Node.js backend development, full-stack applications, and API integrations. Professional work spans SAP CPQ and Lead-to-Cash workflows, food-commerce applications, order synchronization, payment webhooks, and validation automation. Project work includes browser extensions, publishing integrations, documentation retrieval, and model-provider adapters. Open-source contributions focus on concrete reliability problems: asynchronous cancellation, transcript recovery, transactional retention, checkpoint persistence, and cross-platform process cleanup. Combines React and TypeScript interface development with backend diagnosis and targeted regression coverage, with particular attention to failure behavior and maintainable integration boundaries.
 
-**Software Engineer**
-Jun 2025 - Present
+## Technical skills
 
-- Support SAP CPQ (Configure, Price, Quote) and Lead-to-Cash workflows, diagnosing configuration, pricing, and quote-lifecycle issues in an Agile team.
-- Work with product configuration, bill of materials, pricing, opportunity management, quote information, deal reviews, contracting, provisioning, and cloud order management.
-- Build documentation-search tooling using hybrid retrieval for onboarding material.
-- Automate pricing and configuration validation with Python and contribute to regression testing and CI/CD workflows.
-- Build React dashboards that expose backend configuration state.
+- **Languages:** Python, TypeScript, JavaScript, Java, SQL.
+- **Backend and integration:** Node.js, REST APIs, payment webhooks, asynchronous event handling.
+- **Data:** PostgreSQL, MongoDB, Redis, query development, indexing, caching.
+- **Web and interfaces:** React, Astro, HTML, CSS, browser APIs, browser-extension development, reusable UI components.
+- **Cloud and delivery:** AWS, Microsoft Azure, Cloudflare Workers, Git, Docker, GitHub Actions, CI/CD.
+- **Applied AI and developer tools:** Large language model (LLM) integrations, generative AI applications, retrieval-augmented generation (RAG), hybrid documentation retrieval, model-provider adapters, Model Context Protocol (MCP), transcript-based applications.
+- **Machine learning:** Project experience with classification training and inference modules in the sponsorblock-ai project.
+- **Reliability and testing:** Regression testing, isolated test fixtures, asynchronous cancellation, atomic persistence, failure handling, lifecycle cleanup.
 
-### QRsay.com -- Remote
+## Professional experience
 
-**Software Developer, Full Stack**
-Jul 2023 - May 2025
+### Tata Consultancy Services — Software Engineer
+**June 2025–present · India**
 
-- Built and maintained a food-commerce platform with Python, Node.js, and MongoDB.
-- Designed an event-driven order pipeline using Apache Kafka to synchronize orders across outlets.
-- Integrated Razorpay payments with HMAC-verified webhooks.
-- Worked on database queries, indexing, Redis caching, and modular React components.
+Work on SAP CPQ and Lead-to-Cash workflows, combining Python automation, regression testing, and internal application development.
 
-## SAP CPQ Competencies
+- Diagnose SAP CPQ configuration, pricing, and quote-lifecycle issues within Lead-to-Cash workflows. Work across the configuration and quoting behavior relevant to reported problems rather than treating interface symptoms in isolation.
+- Develop Python automation for pricing and configuration validation, turning repeatable checks into reusable investigation and regression scripts.
+- Contribute regression checks and CI/CD workflows around application changes, connecting validation work with the delivery process.
+- Build documentation-search tooling using hybrid retrieval for onboarding material, making relevant technical guidance searchable.
+- Build React dashboards that expose backend configuration state through a web interface for configuration analysis and validation.
 
-- Product configuration, configurable attributes, compatibility rules, and product hierarchies.
-- Pricing rules, quote design, proposal documents, and deal-review workflows.
-- Configuration validation, regression checks, Python automation, and API integration.
-- Diagnosis of quoting, contracting, provisioning, and Lead-to-Cash workflow issues.
+### QRsay.com — Software Developer, Full Stack
+**July 2023–May 2025 · Remote**
 
-## Projects
+Built and maintained food-commerce software across Python and Node.js services, MongoDB data access, and React interfaces.
 
-### BookmarkMind
+- Developed backend and frontend functionality for food-commerce workflows, working across service integrations, application data, and modular interface components.
+- Developed a Kafka-based order pipeline to synchronize orders across outlets, connecting order-processing flows through event-based integration.
+- Integrated Razorpay payments with HMAC-verified webhooks, implementing payment-event handling with verification of incoming webhook signatures.
+- Worked on database queries and indexing alongside Redis caching, addressing data-access behavior within the application backend.
+- Built and maintained modular React components as part of the same full-stack application, connecting frontend behavior with backend services and stored data.
 
-**JavaScript, Manifest V3, Browser APIs, Provider Integration**
+## Selected projects
 
-- Browser extension for bookmark categorization, saved-link chat, and model comparison.
-- Uses a shared provider adapter and model-discovery layer, with snapshot restoration for bookmark organization.
-- Includes tests for provider adapters and settings-export secrecy.
-- Fixed explicitly configured keyless local-provider selection and added offline regression tests for provider ordering, authentication failures, rate-limit cooldown, and fallback.
-- [Repository](https://github.com/chirag127/bookmark-mind-bs-ext)
+### Oriz — Web interfaces and browser tools
+[Website](https://oriz.in/) · [Repository](https://github.com/chirag127/oriz-site)
 
-### Publish Everywhere (formerly OmniDistribute)
+- Built web tooling with Astro, React, TypeScript, and Cloudflare Workers, spanning browser tools and data applications.
+- Worked on reusable UI packages for the site's interfaces, keeping shared presentation and interaction components separate from individual tools.
 
-**TypeScript, Publishing Integrations, State Persistence**
+### chirag127.com — Personal Platform & Knowledge Hub
+[Website](https://chirag127.com/) · [Repository](https://github.com/chirag127/oriz-personal-me)
 
-- Markdown publishing tool with platform integrations and retry handling.
-- Implemented checkpoint persistence using an exclusive temporary file, flush, and rename rather than overwriting state in place.
-- Made corrupt or unreadable state and failed checkpoint saves stop publishing instead of silently starting a fresh run.
-- Added regression coverage for interrupted writes, failed replacements, and Blogger publish/update checkpoint failures.
-- [Repository](https://github.com/chirag127/publish-everywhere) | [Contribution](https://github.com/chirag127/publish-everywhere/commit/183c113ef075a751ee3324bd2bbc835b932c42e4)
+- Built a personal platform and knowledge hub with Astro, React, and TypeScript on Cloudflare Workers, bringing professional work, personal interests, and activity into one site.
+- Unified career information and a resume with searchable project and contribution directories, connecting professional experience with software projects and open-source work.
+- Organized a media library spanning books, music, film, TV, anime, and manga, alongside a personal timeline and interests.
+- Built coding and activity dashboards from saved snapshots, presenting recorded activity rather than claiming live metrics.
+- Added light and dark themes and optional resume-grounded AI Q&A to support browsing and questions about professional experience.
 
-### Agent Plugins
+### OMP Live — Provider-neutral voice extension
+[Repository](https://github.com/chirag127/omp-live)
 
-**TypeScript, Code Generation, Plugin Validation**
+- Developed a provider-neutral voice extension in TypeScript with transport cancellation, timeouts, frame-size limits, and backpressure limits.
+- Added simulated socket and controller tests covering malformed frames, sanitized errors, duplicate calls, resumption, and uncertain sends.
 
-- Implemented a TypeScript generator and checks for agent-plugin formats, including validation and regeneration checks.
-- Organizes eight plugin source repositories for research, code navigation, formatting, build/test workflows, parallel workflows, UI guidance, knowledge tooling, and mixture-of-agents workflows.
-- Uses isolated fixtures and fake runners in generator/CI tests.
-- [Repository](https://github.com/chirag127/agent-plugins) | [Contribution](https://github.com/chirag127/agent-plugins/commit/fdf05b91621b671fbc55aabf5df45f495892797b)
+### LDC — Portfolio Analytics & Research Workspace
+[Repository](https://github.com/chirag127/ldc)
 
-### YouTube AI Navigator
+- Built a native JavaScript portfolio dashboard for unofficial LenDenClub research, using Apache ECharts with accessible charts and companion tables.
+- Implemented snapshot imports and reconciliation alongside cash-flow analysis for reviewing recorded portfolio activity.
+- Developed a Python local bridge backed by SQLite, with source-inferred API client and MCP integrations for local research workflows.
+- Added offline and mock regression tests covering client behavior, malformed responses, cancellation, pagination limits, and concurrent authentication refresh without requiring live upstream access.
 
-**JavaScript, Manifest V3, Gemini Integration**
+### BookmarkMind — Browser extension and model-provider integrations
+[Repository](https://github.com/chirag127/bookmark-mind-bs-ext)
 
-- Browser-extension project for YouTube summaries, transcript/segment navigation, and SponsorBlock integration.
-- Contains Gemini clients, HTTP request handling, and rate-limit infrastructure.
-- [Browser-extension repository](https://github.com/chirag127/youtube-ai-navigator-bs-ext) | [Userscript repository](https://github.com/chirag127/youtube-ai-navigator-userscript)
+- Developed bookmark categorization, chat over saved links, and model-comparison features, using shared provider adapters across the extension's AI integrations.
+- Worked on snapshot handling alongside the bookmark and provider workflows, keeping saved application state part of the extension's functionality.
+- Fixed handling of explicitly selected keyless local providers so that local-provider selection did not depend on credentials intended for other providers.
+- Added offline regression coverage for provider ordering, authentication failures, cooldowns, and fallback behavior. The tests exercise integration decisions without requiring live model-provider responses.
 
-### Olivia — Archived
+### Publish Everywhere — Markdown publishing integrations
+[Repository](https://github.com/chirag127/publish-everywhere)
 
-**Python, Speech Recognition, Voice Commands**
+- Developed Markdown-based publishing integrations with checkpoint persistence to record publishing progress across platform interactions.
+- Implemented checkpoint writes through temporary files, flush, and rename rather than overwriting saved state in place.
+- Made corrupt saved state and failed checkpoint saves stop publishing, avoiding continued work when publishing progress could no longer be recorded reliably.
+- Added regression coverage for interrupted writes and failed replacements, focusing on the boundary between external publishing actions and local progress records.
 
-- Voice-assistant project with local transcription through faster-whisper, microphone capture through sounddevice, and speech output through pyttsx3/SAPI5.
-- Separates speech handling from the assistant command loop; local transcription requires the model to be available on the machine.
-- [Repository](https://github.com/chirag127/olivia)
+### Agent Plugins — TypeScript generation and validation
+[Repository](https://github.com/chirag127/agent-plugins)
 
-### sponsorblock-ai — Archived
+- Worked on a TypeScript generator and validation covering eight plugin sources, with explicit checks around the generated plugin material.
+- Used isolated fake-runner fixtures to exercise generator behavior without depending on external runner execution. This kept validation focused on controlled inputs and observable generated results.
 
-**Python, Classification, Training and Inference Pipelines**
+### YouTube AI Navigator — Transcript-based browser extension
+[Repository](https://github.com/chirag127/youtube-ai-navigator-bs-ext)
 
-- Sponsor-segment classification project with model architecture, training, inference, and SponsorBlock submission modules.
-- Includes inference tests and a ModernBERT training notebook; no accuracy or successful-training metric is claimed.
-- [Repository](https://github.com/chirag127/sponsorblock-ai)
+- Worked on Gemini-assisted transcript and segment features for navigating YouTube content through a browser extension.
+- Integrated SponsorBlock-related segment functionality with rate limiting, addressing request behavior as part of the external-service integration.
 
-### Clear-Thought MCP Server — Archived
+## Archived projects
 
-**TypeScript, Model Context Protocol, Streamable HTTP**
+Earlier project work, now archived.
 
-- Registered 12 structured-thinking tools using the MCP SDK and implemented session-based Streamable HTTP alongside stdio.
-- Updated integration-test compatibility for the SDK migration.
-- [Repository](https://github.com/chirag127/Clear-Thought-MCP-server) | [Contribution](https://github.com/chirag127/Clear-Thought-MCP-server/commit/ff2aaaaae051c6c54c37cc7f337bbebdcacf6c47)
+### Olivia — Python voice-assistant components
+[Repository](https://github.com/chirag127/olivia)
 
-### ORIZ
+- Worked with faster-whisper, sounddevice, and pyttsx3 for speech transcription, audio input, and speech output within a Python application.
 
-**Astro, React, TypeScript, Cloudflare Workers**
+### sponsorblock-ai — Classification modules
+[Repository](https://github.com/chirag127/sponsorblock-ai)
 
-- Personal web-tool portfolio with reusable interface packages, browser-side tools, and data-oriented applications.
-- [Repository](https://github.com/chirag127/oriz-site)
+- Developed classifier training and inference modules.
 
-### Data and Market-Research Projects
+### Clear-Thought — MCP server
+[Repository](https://github.com/chirag127/Clear-Thought-MCP-server)
 
-- **ORIZ Portfolio Lab:** TypeScript/Astro/React portfolio-allocation interface and financial calculations. [Repository](https://github.com/chirag127/oriz-portfolio-lab)
-- **ORIZ IPO:** Python IPO Grey Market Premium collection and ranking tooling. [Repository](https://github.com/chirag127/oriz-money-ipo)
-- **ORIZ MMI:** Tickertape Market Mood Index collection and dashboard project. [Repository](https://github.com/chirag127/oriz-money-mmi)
-- **ORIZ Nifty Signal:** Python valuation/sentiment research using index valuation inputs. [Repository](https://github.com/chirag127/oriz-money-nifty-signal)
-- **FII/DII Activity API:** Python tooling for Indian institutional-flow data. [Repository](https://github.com/chirag127/fii-dii-activity-api)
+- Worked on an MCP server exposing 12 tools, including SDK session handling and Streamable HTTP and standard-input/output transports.
 
-## Selected Merged Open Source Contributions
+## Selected upstream contributions
+
+The following merged contributions address specific behavior in upstream projects. Each link identifies the corresponding pull request.
 
 ### Screenpipe
 
-- Replaced per-segment speaker-backfill queries with a bounded CTE/window-function update and deterministic nearest-speaker selection; added reference-result, query-plan, and concurrent-writer regression coverage. [PR #5114](https://github.com/screenpipe/screenpipe/pull/5114)
-- Batched audio-retention deletion into parameter-bound groups within the existing transaction rather than issuing statements per ID. [PR #4876](https://github.com/screenpipe/screenpipe/pull/4876)
-
-### Orca
-
-- Fixed stalled OpenCode transcript polling after bursts exceeding its recovery window, retaining pageable history and subsequent incremental appends. Added SQLite/fake-timer regression coverage. [PR #46771](https://github.com/stablyai/orca/pull/46771)
+- Replaced per-segment speaker-backfill queries with a bounded CTE/window-function update. Added deterministic nearest-speaker selection and tests covering the selection behavior. [PR #5114](https://github.com/screenpipe/screenpipe/pull/5114)
+- Implemented batched, parameterized audio-retention work within a transaction, replacing fragmented retention operations with a bounded database operation. [PR #4876](https://github.com/screenpipe/screenpipe/pull/4876)
 
 ### OpenCode
 
-- Fixed shared async-event cancellation after source completion so cancelled subscribers do not drain buffered events or receive terminal errors; preserved uncancelled subscribers. [PR #65441](https://github.com/anomalyco/opencode/pull/65441)
+- Fixed shared asynchronous-event cancellation so cancelled subscribers do not drain buffered events or receive terminal errors. The change addresses cancellation behavior at the subscriber boundary. [PR #65441](https://github.com/anomalyco/opencode/pull/65441)
+
+### Orca
+
+- Fixed stalled transcript polling after bursts exceeded its recovery window. Added regression coverage for pageable history and incremental updates to exercise transcript recovery. [PR #46771](https://github.com/stablyai/orca/pull/46771)
 
 ### Paseo
 
-- Fixed a terminal lifecycle race where an old disposer could remove a cleared and rebound terminal registration. [PR #10433](https://github.com/getpaseo/paseo/pull/10433)
+- Fixed a terminal-disposer lifecycle race, addressing cleanup behavior when terminal lifecycle events overlap. [PR #10433](https://github.com/getpaseo/paseo/pull/10433)
 
 ### OpenCode Workflows
 
-- Implemented opt-in retries with fresh child sessions, capped exponential backoff, cumulative usage accounting, and persisted failed-attempt history while respecting stop and budget conditions. [PR #22](https://github.com/rphang/opencode-workflows/pull/22)
+- Added opt-in retries using a fresh child for each attempt, capped backoff, usage-budget handling, and retry history. This made retry behavior explicit rather than applying it unconditionally. [PR #22](https://github.com/rphang/opencode-workflows/pull/22)
 
 ### Microsoft SkillOpt
 
-- Extended the OpenAI-compatible Qwen backend with configurable completion-token fields and explicit temperature omission, with optimizer/target-specific configuration and regressions. [PR #128](https://github.com/microsoft/SkillOpt/pull/128)
+- Added a configurable token field and omission of the temperature parameter to accommodate differing model-provider request requirements. [PR #128](https://github.com/microsoft/SkillOpt/pull/128)
 
 ### OpenWhispr
 
-- Made Windows archive-extraction failures terminate and reject correctly, with corrupt-archive coverage. [PR #3676](https://github.com/OpenWhispr/openwhispr/pull/3676)
-- Fixed cross-platform process termination by propagating platform selection and handling Windows children without a PID. [PR #3682](https://github.com/OpenWhispr/openwhispr/pull/3682)
-
-### ScreenMind
-
-- Hardened agent path/filename handling and prevented unauthenticated replacement of an existing dashboard PIN during setup; added regression coverage. [PR #33](https://github.com/ayushh0110/ScreenMind/pull/33)
-
-### DSH Free Search
-
-- Added configurable OpenAI-compatible search endpoints and model selection, citation extraction, URL normalization, and sanitized failure messages. [PR #183](https://github.com/DDDMUC/dsh-free-search/pull/183)
+- Improved handling of archive failures so failures in the archive path were addressed explicitly. [PR #3676](https://github.com/OpenWhispr/openwhispr/pull/3676)
+- Worked on cross-platform process termination, addressing cleanup behavior across operating systems. [PR #3682](https://github.com/OpenWhispr/openwhispr/pull/3682)
 
 ### OmniRoute
 
-- Added in-flight coalescing and short-lived response caching for model-catalog requests, with tests for shared and distinct request keys. [PR #6440](https://github.com/cheaper-inference/OmniRoute/pull/6440)
-- Corrected English-language service/API error messages while preserving status codes and control flow. [PR #20756](https://github.com/cheaper-inference/OmniRoute/pull/20756)
+- Implemented request coalescing and catalog caching, addressing repeated work around shared requests and catalog retrieval. [PR #6440](https://github.com/cheaper-inference/OmniRoute/pull/6440)
+- Changed error messages to English while preserving response status, separating message presentation from the existing status behavior. [PR #20756](https://github.com/cheaper-inference/OmniRoute/pull/20756)
 
-### Career Ops and AdGuard
+### Career Ops
 
-- Fixed HTML-to-text keyword matching for script/style closing tags with whitespace or attributes and added three regression tests. [Career Ops #9393](https://github.com/career-ops-hq/career-ops/pull/9393)
-- Contributed a site-specific extended-CSS annoyance filter. [AdGuard Filters #93898](https://github.com/AdguardTeam/AdguardFilters/pull/93898)
-
-## Skills
-
-- **Languages:** Python, TypeScript, JavaScript, SQL, HTML, CSS.
-- **Web development:** React, Astro, Node.js, REST APIs, browser-extension APIs.
-- **Data and integrations:** MongoDB, Redis caching, SQL queries, Apache Kafka order flows, Razorpay webhooks.
-- **AI tooling:** MCP integration, provider adapters, structured requests, documentation retrieval.
-- **Testing and reliability:** Unit and integration tests, mocked providers, asynchronous cancellation, regression testing, state persistence, Git, GitHub, CI/CD.
-- **Domain experience:** SAP CPQ configuration, pricing validation, quote lifecycle, and Lead-to-Cash support.
+- Fixed keyword matching against HTML text, including closing-tag edge cases that affected how text was interpreted for matching. [PR #9393](https://github.com/career-ops-hq/career-ops/pull/9393)
 
 ## Education
 
-- **B.Tech, Computer Science and Engineering**, Dr. A.P.J. Abdul Kalam Technical University (AKTU), 2020–2024.
-- **CBSE Class XII, Science**, 2020; reported score: 97%.
+**Bachelor of Technology, Computer Science and Engineering**
+Raj Kumar Goel Institute of Technology (RKGIT), affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU) · **2020–2024**
 
-## Honors and Learning
+**Class XII — CBSE, Science**
+Dehradun Public School · **2020 · 97%**
 
-- B.Tech CSE branch Rank 1 / college topper..
-- JEE Advanced 2020: All India Rank 11870.
-- Claude Certified Associate — Foundations, Anthropic (2026),
-- Udemy Business learning via TCS in Python, MCP, generative AI, machine learning, responsible AI, Agile, and communication.
+**Class X — CBSE**
+Dehradun Public School · **2018 · 92%**
+
+## Academic honors
+
+- Branch rank 1 / college topper.
+- JEE All India Rank 11,870 — 2020.

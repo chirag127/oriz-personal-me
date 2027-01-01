@@ -1,14 +1,14 @@
 # chirag127.com — Chirag Singhal
 
-> Software engineer working across backend development, full-stack applications, and applied AI. Professional facts below come from the reviewed résumé; personal media data is a snapshot, not a live guarantee.
+> Software Engineer working across backend development, full-stack applications, and applied AI. Explore professional experience, projects, and contributions below. Personal media data is a snapshot, not a live guarantee.
 
 ## Read first
 - [Résumé](https://chirag127.com/resume/): current professional summary, experience, projects, and selected merged contributions.
-- [Full professional text](https://chirag127.com/llms-full.txt): reviewed résumé and site context, not a complete export of every page.
+- [Full professional text](https://chirag127.com/llms-full.txt): résumé and site context, not a complete export of every page.
 - [About](https://chirag127.com/about/): education and background.
 - [Career](https://chirag127.com/work/career/): employment history.
 - [Projects](https://chirag127.com/work/projects/): personal projects; archived work is labeled.
-- [Skills](https://chirag127.com/work/skills/): skills connected to employment or reviewed source.
+- [Skills](https://chirag127.com/work/skills/): technical skills across professional experience and projects.
 - [Open source](https://chirag127.com/work/open-source/): selected contributions and public repositories.
 - [Contact](https://chirag127.com/contact/): hi@chirag127.com.
 
@@ -19,7 +19,7 @@
 - [AI guide](https://chirag127.com/twin/): optional third-party AI using public reference context, not a trained replica of the owner.
 
 ## Boundaries
-Employment, education, honors, and learning are self-reported. No employer, university, or certification issuer attestation was performed. Reviewed public source is not proof of executed upstream tests, live provider compatibility, impact metrics, or sole authorship. Hiring availability, rates, and start dates are not established; ask by email.
+For hiring availability, rates, and start dates, contact Chirag by email.
 
 Public pages require no account. Owner-only account, financial, and API surfaces are not public content and are not included here. The site uses Astro and React with Cloudflare Workers; this guide does not expose private records.
 

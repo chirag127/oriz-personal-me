@@ -10,7 +10,6 @@ const projects = [...new Set(CONTRIBUTIONS.map((contribution) => contribution.pr
     <div class="kicker">WORK · OPEN SOURCE</div>
     <h1>Open Source</h1>
     <p class="muted">Selected merged contributions covering database operations, asynchronous events, transcript recovery, provider compatibility and regression testing.</p>
-    <p class="review-note">The linked patches were reviewed on December 28, 2026. Attribution identifies the contributor, not sole authorship of upstream products. Test descriptions refer to repository content; upstream tests and benchmarks were not run during the review.</p>
   </div>
 
   <form class="discovery" id="contribution-discovery" role="search" aria-label="Filter contributions" hidden>
@@ -36,7 +35,7 @@ const projects = [...new Set(CONTRIBUTIONS.map((contribution) => contribution.pr
     ))}
   </div>
 
-  <p class="page-foot">Browse <a href="/work/projects/">personal projects</a> separately, or visit <a href="https://github.com/chirag127" target="_blank" rel="noopener noreferrer">my GitHub profile</a>. Repository totals, followers and stars are not measures of authorship or impact.</p>
+  <p class="page-foot">Browse <a href="/work/projects/">personal projects</a> separately, or visit <a href="https://github.com/chirag127" target="_blank" rel="noopener noreferrer">my GitHub profile</a>.</p>
 </Layout>
 
 <script>
@@ -56,7 +55,6 @@ const projects = [...new Set(CONTRIBUTIONS.map((contribution) => contribution.pr
   .discovery button { cursor: pointer; }
   .discovery p { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--muted-foreground); }
   [hidden] { display: none !important; }
-  .review-note { font-size: 0.85rem; line-height: 1.6; color: var(--muted-foreground); }
   .contributions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .contribution { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; }
   .contribution-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }

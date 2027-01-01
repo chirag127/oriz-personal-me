@@ -1,5 +1,5 @@
 ---
-// /account/ (was /sign-in/, which 301s here). Owner only, behind Cloudflare Access. Public pages never need it.
+// Public account shell; the API authorizes private records independently of sign-in.
 import Layout from '~/layouts/Layout.astro'
 import Account from '~/components/Account'
 ---
@@ -7,7 +7,7 @@ import Account from '~/components/Account'
   <header class="mb-6 grid gap-2">
     <h1 class="text-3xl font-semibold tracking-tight">Account</h1>
     <p class="max-w-prose text-muted-foreground">
-      Owner access. Cloudflare Access protects this page. Public pages stay free and need no account.
+      Sign in with Google to check owner access. Signing in does not grant private access. Public pages stay free and need no account.
     </p>
   </header>
   <section class="max-w-md">

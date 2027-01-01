@@ -1,0 +1,9 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "members", "fieldPath": "*", "indexes": [] },
+    { "collectionGroup": "datasets", "fieldPath": "*", "indexes": [] },
+    { "collectionGroup": "recipients", "fieldPath": "*", "indexes": [] },
+    { "collectionGroup": "settings", "fieldPath": "*", "indexes": [] }
+  ]
+}

@@ -14,11 +14,48 @@ import Bookmarks from './src/components/Bookmarks';
 import TwinPage from './src/components/TwinPage';
 import TwinWidget from './src/components/TwinChat';
 import AskPortfolio from './src/components/AskPortfolio';
+import NetWorthIsland from './src/components/NetWorthIsland';
+import PrivateDatasets from './src/components/PrivateDatasets';
+import Account from './src/components/Account';
 const mode = new URL(location.href).searchParams.get('mode');
-const Component = mode === 'twin' ? TwinPage : mode === 'floating' ? TwinWidget : mode === 'ask' ? AskPortfolio : Bookmarks;
-createRoot(document.getElementById('root')).render(<Component />);
+const Component = mode === 'account' ? Account : mode === 'twin' ? TwinPage : mode === 'floating' ? TwinWidget : mode === 'ask' ? AskPortfolio : mode === 'networth' ? NetWorthIsland : Bookmarks;
+createRoot(document.getElementById('root')).render(mode === 'datasets' ? <PrivateDatasets datasets={[{id:'fit-daily',label:'Daily activity'},{id:'fit-sleep',label:'Sleep summaries'}]} /> : <Component />);
 `
-const result = await build({ absWorkingDir: root, stdin: { contents: entry, loader: 'tsx', resolveDir: root }, bundle: true, write: false, platform: 'browser', format: 'esm', jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{}' }, alias: { '~': resolve(root, 'src') } })
+// Auth substitution exists only in this synthetic fixture bundle, never in the site.
+const fixtureAuth = {
+  name: 'synthetic-auth',
+  setup(build) {
+    build.onResolve({ filter: /(?:^~\/lib\/|^\.\/)auth-client$/ }, () => ({ path: 'auth', namespace: 'synthetic' }))
+    build.onLoad({ filter: /.*/, namespace: 'synthetic' }, () => ({ contents: `
+      export const authConfigured = true;
+      let user = { uid: 'synthetic-owner', email: 'synthetic@example.test', emailVerified: true };
+      const listeners = new Set();
+      window.fixtureAuth = (next) => { user = next; for (const listener of listeners) listener(user); };
+      export const subscribeAuth = (listener) => { listeners.add(listener); listener(user); return () => listeners.delete(listener); };
+      export const signIn = async () => { throw new Error('Synthetic popup blocked'); };
+      export const signOut = async () => window.fixtureAuth(null);
+    `, loader: 'js' }))
+  },
+}
+// Inject private-reader interfaces into this isolated bundle. These routes contain
+// synthetic values only and are not production API implementations.
+const fixturePrivate = {
+  name: 'synthetic-private-readers',
+  setup(build) {
+    build.onResolve({ filter: /^~\/lib\/private-(?:artifact|bookmarks)$/ }, ({ path }) => ({ path, namespace: 'synthetic-private' }))
+    build.onLoad({ filter: /.*/, namespace: 'synthetic-private' }, () => ({ contents: `
+      async function read(path) {
+        const response = await fetch('/fixture-private/' + path);
+        return { status: response.status, data: response.ok ? await response.json() : null };
+      }
+      export const getPrivateMembership = () => read('membership');
+      export const getPrivateArtifact = (datasetId) => read('datasets/' + encodeURIComponent(datasetId));
+      export const getPrivateBookmarks = () => read('bookmarks');
+      export const savePrivateBookmarks = async (pins) => (await fetch('/fixture-private/bookmarks', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pins }) })).ok;
+    `, loader: 'js' }))
+  },
+}
+const result = await build({ absWorkingDir: root, stdin: { contents: entry, loader: 'tsx', resolveDir: root }, bundle: true, write: false, platform: 'browser', format: 'esm', jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{}' }, alias: { '~': resolve(root, 'src') }, plugins: [fixtureAuth, fixturePrivate] })
 const bundle = result.outputFiles[0].text
 createServer((req, res) => {
   if (req.url === '/fixture.js') {

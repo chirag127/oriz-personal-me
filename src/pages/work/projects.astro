@@ -5,11 +5,11 @@ import { RESUME_PROJECTS } from '~/data/profile'
 const technologies = [...new Set(RESUME_PROJECTS.flatMap((project) => project.tech))].sort((a, b) => a.localeCompare(b))
 ---
 
-<Layout title="Projects" description="Chirag Singhal — reviewed browser extensions, publishing tools, agent tooling and data projects." active={Astro.url.pathname}>
+<Layout title="Projects" description="Chirag Singhal — browser extensions, publishing tools, agent tooling and data projects." active={Astro.url.pathname}>
   <div class="page-header">
     <div class="kicker">WORK · PROJECTS</div>
     <h1>Projects</h1>
-    <p class="muted">Selected public projects, reviewed on December 28, 2026. Descriptions reflect source review, not live-provider testing or measured impact. Archived projects are labeled explicitly.</p>
+    <p class="muted">Selected public projects spanning browser extensions, publishing tools, agent tooling and data. Explore projects by technology or status, including archived work.</p>
   </div>
 
   <form class="discovery" id="project-discovery" role="search" aria-label="Filter projects" hidden>
@@ -34,12 +34,15 @@ const technologies = [...new Set(RESUME_PROJECTS.flatMap((project) => project.te
         <ul class="chips" aria-label={`${project.name} technologies`}>
           {project.tech.map((technology) => <li class="chip">{technology}</li>)}
         </ul>
-        <a href={project.url} target="_blank" rel="noopener noreferrer">Repository ↗</a>
+        <div class="project-links">
+          {'website' in project && <a href={project.website} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} website`}>Website ↗</a>}
+          <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} repository`}>Repository ↗</a>
+        </div>
       </article>
     ))}
   </div>
 
-  <p class="page-foot">For specific upstream changes, see <a href="/work/open-source/">selected merged contributions</a>. The <a href="https://github.com/chirag127?tab=repositories" target="_blank" rel="noopener noreferrer">full GitHub inventory</a> also includes forks and historical work; it is not an authorship or proficiency measure.</p>
+  <p class="page-foot">Explore <a href="/work/open-source/">selected merged contributions</a> or browse the <a href="https://github.com/chirag127?tab=repositories" target="_blank" rel="noopener noreferrer">full GitHub inventory</a> for more projects, forks and historical work.</p>
 </Layout>
 
 <script>
@@ -66,7 +69,8 @@ const technologies = [...new Set(RESUME_PROJECTS.flatMap((project) => project.te
   .archive-label { border: 1px solid var(--border); border-radius: 0.25rem; padding: 0.1rem 0.4rem; font-size: 0.75rem; color: var(--muted-foreground); }
   .project-card p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--muted-foreground); }
   .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
-  .project-card a { margin-top: auto; color: var(--primary); font-size: 0.85rem; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: auto; }
+  .project-card a { color: var(--primary); font-size: 0.85rem; }
   .page-foot { margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1rem; color: var(--muted-foreground); font-size: 0.85rem; line-height: 1.6; }
   @media (max-width: 700px) { .projects-grid { grid-template-columns: 1fr; } }
 </style>

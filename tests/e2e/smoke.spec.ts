@@ -158,7 +158,7 @@ test('pages use the kit shell: plain header, kit sidebar, MIT footer', async ({ 
 })
 
 test('the Cloudflare beacon never loads on owner pages', async ({ request }) => {
-  for (const path of ['/account/', '/networth/']) {
+  for (const path of ['/account/', '/networth/', '/health/', '/journal/', '/productivity/', '/google/', '/library/', '/library/videos/']) {
     const html = await (await request.get(path)).text()
     expect(html, path).not.toMatch(/cloudflareinsights|data-cf-beacon/)
   }
@@ -171,71 +171,28 @@ test('net worth page ships no figures', async ({ request }) => {
   expect(data.status()).toBe(404)
 })
 
-test('the Me site has no Firebase sign-in left', async ({ request }) => {
-  for (const path of ['/', '/account/', '/networth/']) {
-    const html = await (await request.get(path)).text()
-    expect(html, path).not.toMatch(/firebase|identitytoolkit|securetoken|Sign in to Oriz/i)
+test('public pages leave Firebase and private APIs idle until explicit intent', async ({ page }) => {
+  const authRequests: string[] = []
+  page.on('request', (request) => {
+    if (/identitytoolkit\.googleapis|securetoken\.googleapis|firestore\.googleapis|firebaseauth\.com|firebaseapp\.com\/__\/auth|\/private-artifacts\//.test(request.url())) authRequests.push(request.url())
+  })
+  for (const path of ['/', '/work/', '/library/', '/health/']) {
+    await page.goto(path)
+    await page.waitForLoadState('networkidle')
   }
-  const old = await request.get('/sign-in/')
-  expect(old.status()).toBe(404)
+  expect(authRequests).toEqual([])
+  await page.goto('/account/')
+  await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible()
+  await expect(page.getByText('Sign in with Google on this site.', { exact: false }).first()).toBeVisible()
 })
 
-// Access answers /account/ and /networth/ with a cross-origin login redirect for visitors. If the service worker
-// precached them, its install would fail for every visitor.
+// Auth and private surfaces stay network-only; snapshots never enter the offline cache.
 test('the service worker does not precache owner pages', async ({ request }) => {
   const sw = await (await request.get('/sw.js')).text()
   expect(sw).not.toMatch(/url:\s*[`"'](account|networth)(\/|[`"'])/)
 })
 
-// /api/me/* is behind Cloudflare Access. A visitor gets 401 (or an Access redirect); only the owner gets 200.
-test('the home bookmarks widget stays hidden on a 401', async ({ page }) => {
-  let asked = 0
-  await page.route('**/api/me/bookmarks', (r) => {
-    asked++
-    return r.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"unauthorized"}' })
-  })
-  await page.goto('/')
-  await expect.poll(() => asked).toBeGreaterThan(0)
-  await page.waitForLoadState('networkidle')
-  await expect(page.locator('[data-me-bookmarks]')).toHaveCount(0)
-  await expect(page.getByText('Your channel')).toHaveCount(0)
-})
-
-test('the home bookmarks widget shows for the owner (API 200) and saves pins with PUT', async ({ page }) => {
-  const puts: unknown[] = []
-  await page.route('**/api/me/bookmarks', (r) => {
-    if (r.request().method() === 'PUT') {
-      puts.push(r.request().postDataJSON())
-      return r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' })
-    }
-    return r.fulfill({ status: 200, contentType: 'application/json', body: '{"pins":["/now/"],"updatedAt":""}' })
-  })
-  await page.goto('/')
-  const box = page.locator('[data-me-bookmarks]')
-  await expect(box).toBeVisible()
-  await expect(box.getByLabel('Now')).toBeChecked()
-  await box.getByLabel('Music').check()
-  await expect.poll(() => puts.length).toBe(1)
-  expect(puts[0]).toEqual({ pins: ['/now/', '/library/music/'] })
-})
-
-test('net worth shows a private notice on 401 and the dashboard on 200', async ({ page }) => {
-  await page.route('**/api/me/networth', (r) => r.fulfill({ status: 401, contentType: 'application/json', body: '{}' }))
-  await page.goto('/networth/')
-  await expect(page.getByText('Owner access only')).toBeVisible()
-  await expect(page.locator('.nw-total-val')).toHaveCount(0)
-
-  await page.unroute('**/api/me/networth')
-  const data = {
-    generated: 'dummy',
-    total: 3,
-    i2i: { totalAmountInvested: 1, totalCredit: 0, fundAvailable: 0, currentValue: 1, totalReceivedTillDate: 0, activeLoans: 0, closedLoans: 0, totalLoans: 0, totalInvestmentActiveOnLoan: 0, avgIntRate: '0' },
-    indmoney: { total_networth: 2, mf: 0, savings_account: 0, gold: 0, silver: 0, liabilities: 0 },
-  }
-  await page.route('**/api/me/networth', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ data, updatedAt: '' }) }))
-  await page.reload()
-  await expect(page.locator('.nw-total-val')).toHaveText('₹3')
-})
+// Authenticated rendering and auth-transition races are exercised by the isolated async-state fixture.
 
 test('the build has no old /me/ base and canonical URLs point at chirag127.com', async ({ request }) => {
   const out = execFileSync(process.execPath, ['scripts/check-base.mjs', 'dist'], { encoding: 'utf8' })

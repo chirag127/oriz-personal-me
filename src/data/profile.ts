@@ -6,7 +6,7 @@
  */
 
 export const SUMMARY =
-  'Software engineer working across backend development, full-stack applications and applied AI. I support SAP CPQ and Lead-to-Cash at Tata Consultancy Services, following food-commerce development at QRsay.com. My public work includes browser extensions, publishing tools, agent-plugin generation and contributions to database operations, asynchronous event handling and provider compatibility.'
+  'Software Engineer building full-stack web applications, backend services, APIs, and applied AI tools with Python, Node.js, React, and TypeScript. Experience spans SAP CPQ and Lead-to-Cash workflows, automation, data integration, regression testing, and open-source engineering. Applied AI work includes LLM integrations, generative AI applications, retrieval-augmented generation (RAG), and model-provider adapters.'
 
 export interface Role {
   title: string
@@ -25,7 +25,7 @@ export const ROLES: Role[] = [
     start: 'Jun 2025',
     end: 'Present',
     points: [
-      'Support SAP CPQ (Configure, Price, Quote) and Lead-to-Cash workflows, diagnosing configuration, pricing and quote-lifecycle issues in an Agile team.',
+      'Work on SAP CPQ (Configure, Price, Quote) and Lead-to-Cash workflows, diagnosing configuration, pricing and quote-lifecycle issues in an Agile team.',
       'Work with product configuration, bill of materials, pricing, opportunity management, quote information, deal reviews, contracting, provisioning and cloud order management.',
       'Build documentation-search tooling using hybrid retrieval for onboarding material.',
       'Automate pricing and configuration validation with Python and contribute to regression testing and CI/CD workflows.',
@@ -50,55 +50,61 @@ export const ROLES: Role[] = [
 export const CPQ_COMPETENCIES = [
   { area: 'Product configuration', text: 'Configurable attributes, compatibility rules, product hierarchies and bill of materials.' },
   { area: 'Pricing and quoting', text: 'Pricing rules, quote design, proposal documents and deal-review workflows.' },
-  { area: 'Lead-to-Cash support', text: 'Diagnosis of quoting, contracting, provisioning and cloud order-management issues.' },
+  { area: 'Lead-to-Cash workflows', text: 'Diagnosis of quoting, contracting, provisioning and cloud order-management issues.' },
   { area: 'Automation', text: 'Configuration validation, regression checks, Python automation and API integration.' },
   { area: 'Knowledge systems', text: 'Documentation-search tooling using hybrid retrieval for onboarding material.' },
 ] as const
 
 export const RESUME_PROJECTS = [
+  { name: 'ORIZ', url: 'https://github.com/chirag127/oriz-site', website: 'https://oriz.in/', tech: ['Astro', 'React', 'TypeScript', 'Cloudflare Workers'], archived: false, text: 'Personal web-tool portfolio with reusable interface packages, browser-side tools and data-oriented applications.' },
+  { name: 'chirag127.com', url: 'https://github.com/chirag127/oriz-personal-me', website: 'https://chirag127.com/', tech: ['Astro', 'React', 'TypeScript', 'Cloudflare Workers'], archived: false, text: 'Personal platform and knowledge hub with career and resume content, searchable project and contribution directories, a media library, personal timeline and interests, snapshot-based activity and coding dashboards, and optional resume-grounded AI Q&A.' },
+  { name: 'OMP Live', url: 'https://github.com/chirag127/omp-live', tech: ['TypeScript', 'Real-time AI'], archived: false, text: 'Provider-neutral real-time AI voice extension with cancellation, timeouts, frame-size and backpressure limits. Simulated transport and controller tests cover malformed frames, sanitized errors, duplicate calls and session resumption.' },
+  { name: 'LDC', url: 'https://github.com/chirag127/ldc', tech: ['JavaScript', 'Python', 'SQLite', 'Apache ECharts', 'MCP'], archived: false, text: 'Unofficial LenDenClub portfolio analytics and research workspace with snapshot imports, reconciliation, cash-flow analysis, and accessible Apache ECharts charts and tables. Includes a Python/SQLite bridge, an MCP adapter, and offline tests.' },
   { name: 'BookmarkMind', url: 'https://github.com/chirag127/bookmark-mind-bs-ext', tech: ['JavaScript', 'Manifest V3', 'Browser APIs', 'Provider adapters'], archived: false, text: 'Browser extension for bookmark categorization, saved-link chat and model comparison. Includes a shared provider adapter, model discovery, snapshot restoration and settings-export secrecy tests.' },
   { name: 'Publish Everywhere', url: 'https://github.com/chirag127/publish-everywhere', tech: ['TypeScript', 'Publishing integrations', 'State persistence'], archived: false, text: 'Formerly OmniDistribute. Markdown publishing tool with platform integrations and retry handling. Checkpoint writes use an exclusive temporary file, flush and rename; corrupt state or failed saves stop publishing.' },
   { name: 'Agent Plugins', url: 'https://github.com/chirag127/agent-plugins', tech: ['TypeScript', 'Code generation', 'Plugin validation'], archived: false, text: 'TypeScript generator for agent-plugin formats, with validation and regeneration checks. Organizes eight plugin source repositories; generator and CI tests use isolated fixtures and fake runners.' },
-  { name: 'YouTube AI Navigator', url: 'https://github.com/chirag127/youtube-ai-navigator-bs-ext', tech: ['JavaScript', 'Manifest V3', 'Gemini integration'], archived: false, text: 'Browser-extension project for summaries, transcript and segment navigation, and SponsorBlock integration. Includes Gemini clients, HTTP request handling and rate-limit infrastructure; live interoperability was not tested in the review.' },
-  { name: 'ORIZ', url: 'https://github.com/chirag127/oriz-site', tech: ['Astro', 'React', 'TypeScript', 'Cloudflare Workers'], archived: false, text: 'Personal web-tool portfolio with reusable interface packages, browser-side tools and data-oriented applications.' },
-  { name: 'ORIZ Portfolio Lab', url: 'https://github.com/chirag127/oriz-portfolio-lab', tech: ['TypeScript', 'Astro', 'React'], archived: false, text: 'Portfolio-allocation interface and financial calculations. The reviewed implementation is TypeScript/Astro/React; no validated investment returns are claimed.' },
-  { name: 'ORIZ IPO', url: 'https://github.com/chirag127/oriz-money-ipo', tech: ['Python', 'Data collection'], archived: false, text: 'IPO Grey Market Premium collection and ranking tooling. Data accuracy and delivery schedules were not tested in the review.' },
-  { name: 'ORIZ MMI', url: 'https://github.com/chirag127/oriz-money-mmi', tech: ['Data collection', 'Dashboards'], archived: false, text: 'Tickertape Market Mood Index collection and dashboard project. Data accuracy and delivery schedules were not tested in the review.' },
-  { name: 'ORIZ Nifty Signal', url: 'https://github.com/chirag127/oriz-money-nifty-signal', tech: ['Python', 'Market research'], archived: false, text: 'Valuation and sentiment research using index valuation inputs. No investment-performance claim is made.' },
-  { name: 'FII/DII Activity API', url: 'https://github.com/chirag127/fii-dii-activity-api', tech: ['Python', 'Data tooling'], archived: false, text: 'Tooling for Indian institutional-flow data. Data accuracy and delivery schedules were not tested in the review.' },
+  { name: 'YouTube AI Navigator', url: 'https://github.com/chirag127/youtube-ai-navigator-bs-ext', tech: ['JavaScript', 'Manifest V3', 'Gemini integration'], archived: false, text: 'Browser-extension project for summaries, transcript and segment navigation, and SponsorBlock integration. Includes Gemini clients, HTTP request handling and rate-limit infrastructure.' },
+  { name: 'ORIZ Portfolio Lab', url: 'https://github.com/chirag127/oriz-portfolio-lab', tech: ['TypeScript', 'Astro', 'React'], archived: false, text: 'Portfolio-allocation interface and financial calculations built with TypeScript, Astro and React.' },
+  { name: 'ORIZ IPO', url: 'https://github.com/chirag127/oriz-money-ipo', tech: ['Python', 'Data collection'], archived: false, text: 'IPO Grey Market Premium collection and ranking tooling.' },
+  { name: 'ORIZ MMI', url: 'https://github.com/chirag127/oriz-money-mmi', tech: ['Data collection', 'Dashboards'], archived: false, text: 'Tickertape Market Mood Index collection and dashboard project.' },
+  { name: 'ORIZ Nifty Signal', url: 'https://github.com/chirag127/oriz-money-nifty-signal', tech: ['Python', 'Market research'], archived: false, text: 'Valuation and sentiment research using index valuation inputs.' },
+  { name: 'FII/DII Activity API', url: 'https://github.com/chirag127/fii-dii-activity-api', tech: ['Python', 'Data tooling'], archived: false, text: 'Tooling for Indian institutional-flow data.' },
   { name: 'Olivia', url: 'https://github.com/chirag127/olivia', tech: ['Python', 'Speech recognition', 'Voice commands'], archived: true, text: 'Archived voice-assistant project using faster-whisper, sounddevice and pyttsx3/SAPI5. Speech handling is separate from the command loop; local transcription requires available model files.' },
-  { name: 'sponsorblock-ai', url: 'https://github.com/chirag127/sponsorblock-ai', tech: ['Python', 'Classification', 'Training and inference'], archived: true, text: 'Archived sponsor-segment classification project with training, inference and submission modules, inference tests and a ModernBERT notebook. No accuracy or successful-training metric is claimed.' },
+  { name: 'sponsorblock-ai', url: 'https://github.com/chirag127/sponsorblock-ai', tech: ['Python', 'Classification', 'Training and inference'], archived: true, text: 'Archived sponsor-segment classification project with training, inference and submission modules, inference tests and a ModernBERT notebook.' },
   { name: 'Clear-Thought MCP Server', url: 'https://github.com/chirag127/Clear-Thought-MCP-server', tech: ['TypeScript', 'MCP SDK', 'Streamable HTTP'], archived: true, text: 'Archived MCP server with 12 registered structured-thinking tools and session-based Streamable HTTP alongside stdio. Includes integration-test compatibility updates for the SDK migration.' },
 ] as const
 
 export const SKILL_GROUPS = [
-  { title: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'] },
+  { title: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'HTML', 'CSS'] },
   { title: 'Web development', items: ['React', 'Astro', 'Node.js', 'REST APIs', 'Browser-extension APIs'] },
-  { title: 'Data and integrations', items: ['MongoDB', 'Redis caching', 'SQL queries', 'Apache Kafka order flows', 'Razorpay webhooks'] },
-  { title: 'AI tooling', items: ['MCP integration', 'Provider adapters', 'Structured requests', 'Documentation retrieval'] },
-  { title: 'Testing and reliability', items: ['Unit and integration tests', 'Mocked providers', 'Asynchronous cancellation', 'Regression testing', 'State persistence', 'Git', 'GitHub', 'CI/CD'] },
-  { title: 'SAP CPQ and Lead-to-Cash', items: ['Configuration', 'Pricing validation', 'Quote lifecycle', 'Lead-to-Cash support'] },
+  { title: 'Data and integrations', items: ['PostgreSQL', 'MongoDB', 'Redis caching', 'SQL queries', 'Apache Kafka order flows', 'Razorpay webhooks'] },
+  { title: 'Cloud and delivery', items: ['AWS', 'Microsoft Azure', 'Cloudflare Workers', 'Docker', 'Git', 'GitHub Actions', 'CI/CD'] },
+  { title: 'Applied AI and developer tools', items: ['LLM integrations', 'Generative AI applications', 'Retrieval-augmented generation (RAG)', 'Hybrid documentation retrieval', 'MCP integration', 'Provider adapters', 'Structured requests'] },
+  { title: 'Machine learning project experience', items: ['Classification training and inference modules — archived sponsorblock-ai project'] },
+  { title: 'Testing and reliability', items: ['Unit and integration tests', 'Mocked providers', 'Asynchronous cancellation', 'Regression testing', 'State persistence'] },
+  { title: 'SAP CPQ and Lead-to-Cash', items: ['Configuration', 'Pricing validation', 'Quote lifecycle', 'Lead-to-Cash workflows'] },
 ] as const
 
 export const EDUCATION = [
-  { title: 'B.Tech, Computer Science and Engineering', org: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU)', years: '2020 to 2024', note: 'Self-reported CSE branch Rank 1 / college topper, recorded in the existing résumé.' },
-  { title: 'CBSE Class XII, Science', org: 'CBSE', years: '2020', note: 'Self-reported score: 97%.' },
+  { title: 'B.Tech, Computer Science and Engineering', org: 'Raj Kumar Goel Institute of Technology (RKGIT), affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU)', years: '2020 to 2024', note: 'CSE branch Rank 1 / college topper.' },
+  { title: 'CBSE Class XII, Science', org: 'Dehradun Public School', years: '2020', note: 'Score: 97%.' },
+  { title: 'CBSE Class X', org: 'Dehradun Public School', years: '2018', note: 'Score: 92%.' },
 ] as const
 
 export const HONOURS = [
-  'JEE Advanced 2020: All India Rank 11870 (self-reported).',
-  'Claude Certified Associate — Foundations, Anthropic (2026), listed in personal résumé records; issuer verification was not performed.',
-  'B.Tech CSE branch Rank 1 / college topper (self-reported).',
+  'JEE Advanced 2020: All India Rank 11870.',
+  'Claude Certified Associate — Foundations, Anthropic (2026).',
+  'B.Tech CSE branch Rank 1 / college topper.',
 ] as const
 
 export const CREDENTIALS = [
-  { title: 'Claude Certified Associate — Foundations', issuer: 'Anthropic', year: '2026', note: 'Listed in personal résumé records. Issuer verification was not performed; no verification link is available in the reviewed evidence.' },
+  { title: 'Claude Certified Associate — Foundations', issuer: 'Anthropic', year: '2026', note: 'Foundational knowledge of Claude.' },
 ] as const
 
 export const LEARNING = {
   provider: 'Udemy Business via TCS',
   topics: ['Python', 'MCP', 'Generative AI', 'Machine learning', 'Responsible AI', 'Agile', 'Communication'],
-  note: 'Self-reported learning from existing personal résumé records. Course completion and issuer attestation were not independently verified.',
+  note: 'Learning across software development, applied AI and professional skills.',
 } as const
 
 export const CONTRIBUTIONS = [

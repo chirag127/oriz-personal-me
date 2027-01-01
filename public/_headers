@@ -1,0 +1,91 @@
+# Auth and private surfaces must not persist in browser caches or disclose referrers.
+/account
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/account/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/networth
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/networth/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/health
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/health/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/journal
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/journal/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/productivity
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/productivity/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/google
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/google/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/videos
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/videos/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/library
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/library/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/auth
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/auth/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/sign-in
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/sign-in/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/signup
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/signup/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/settings
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/settings/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/me
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/me/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/private-artifacts
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/private-artifacts/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/data
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/data/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer

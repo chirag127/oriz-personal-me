@@ -3,17 +3,17 @@ import Layout from '~/layouts/Layout.astro'
 import { CREDENTIALS, HONOURS, LEARNING } from '~/data/profile'
 ---
 
-<Layout title="Certifications and Learning" description="Chirag Singhal — self-reported credentials, honors and learning, with verification limits." active="/work/certifications/">
+<Layout title="Certifications and Learning" description="Chirag Singhal — certifications, honors and professional learning." active="/work/certifications/">
   <div class="page-header">
     <div class="kicker">WORK · CERTIFICATIONS AND LEARNING</div>
     <h1>Certifications and Learning</h1>
-    <p class="muted">Personal résumé records, not independently verified credentials. No issuer attestation was performed during the review.</p>
+    <p class="muted">Certifications, honors and ongoing professional learning.</p>
   </div>
 
   <div class="credentials">
     {CREDENTIALS.map((credential) => (
       <article class="card credential">
-        <div class="credential-meta"><span class="record-label">Self-reported</span><span>{credential.year}</span></div>
+        <div class="credential-meta"><span>{credential.year}</span></div>
         <h2>{credential.title}</h2>
         <p>{credential.issuer}</p>
         <p>{credential.note}</p>
@@ -22,7 +22,7 @@ import { CREDENTIALS, HONOURS, LEARNING } from '~/data/profile'
   </div>
 
   <section class="honors" aria-labelledby="honors-h">
-    <h2 id="honors-h">Honors and résumé records</h2>
+    <h2 id="honors-h">Honors</h2>
     <ul>{HONOURS.map((honor) => <li>{honor}</li>)}</ul>
   </section>
 
@@ -39,7 +39,6 @@ import { CREDENTIALS, HONOURS, LEARNING } from '~/data/profile'
   .credentials { display: grid; gap: 1rem; max-width: 820px; }
   .credential, .learning { padding: 1.25rem; }
   .credential-meta { display: flex; gap: 1rem; align-items: center; color: var(--muted-foreground); font-size: 0.8rem; margin-bottom: 0.75rem; }
-  .record-label { border: 1px solid var(--border); border-radius: 0.25rem; padding: 0.1rem 0.4rem; }
   .credential h2, .honors h2, .learning h2 { font-family: var(--font-display); font-size: 1.1rem; color: var(--foreground); margin: 0 0 0.75rem; }
   .credential p, .learning p, .honors li { font-size: 0.9rem; line-height: 1.6; color: var(--muted-foreground); }
   .honors { margin: 2rem 0; max-width: 820px; }

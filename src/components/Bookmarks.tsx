@@ -1,7 +1,8 @@
-// Owner's pinned pages, stored in D1 through /api/me/bookmarks (behind Cloudflare Access).
-// Visitors see nothing: the whole section renders only after the API answers 200.
+// Bookmarks are read and written directly through membership-protected Firestore.
+// Visitors see nothing: the section renders only after an authorized read.
 import { useEffect, useRef, useState } from 'react'
-import { meGet, mePut } from '~/lib/me-api'
+import { getPrivateBookmarks, savePrivateBookmarks } from '~/lib/private-bookmarks'
+import { subscribeAuth } from '~/lib/auth-client'
 
 const PAGES = [
   { href: '/work/projects/', label: 'Projects' },
@@ -12,34 +13,49 @@ const PAGES = [
 ]
 
 export default function Bookmarks() {
-  const [pins, setPins] = useState<string[] | null>(null)
+  const [bookmarks, setBookmarks] = useState<{ uid: string; pins: string[]; generation: number } | null>(null)
   const [note, setNote] = useState('Saved to your private store.')
   const [saving, setSaving] = useState(false)
   const savingRef = useRef(false)
+  const generation = useRef(0)
+  const [enabled, setEnabled] = useState(false)
 
   useEffect(() => {
-    let live = true
-    meGet<{ pins?: unknown }>('bookmarks').then((r) => {
-      if (!live || r.status !== 200) return
-      const list = Array.isArray(r.data?.pins) ? r.data.pins.filter((x): x is string => typeof x === 'string') : []
-      setPins(list)
+    if (!enabled) return
+    const unsubscribe = subscribeAuth((user) => {
+      const current = ++generation.current
+      setBookmarks(null)
+      setNote('Saved to your private store.')
+      savingRef.current = false
+      setSaving(false)
+      if (!user) return
+      void getPrivateBookmarks().then((r) => {
+        if (current !== generation.current || r.status !== 200) return
+        const list = Array.isArray(r.data?.pins) ? r.data.pins.filter((x): x is string => typeof x === 'string') : []
+        setBookmarks({ uid: user.uid, pins: list, generation: current })
+      })
     })
     return () => {
-      live = false
+      ++generation.current
+      unsubscribe()
     }
-  }, [])
+  }, [enabled])
 
-  if (!pins) return null
+  if (!enabled) return <button type="button" className="min-h-11 rounded-md border px-4 text-sm" onClick={() => setEnabled(true)}>Load private bookmarks</button>
+  if (!bookmarks) return null
+  const { pins } = bookmarks
 
   async function toggle(href: string) {
-    if (!pins || savingRef.current) return
+    if (!bookmarks || bookmarks.generation !== generation.current || savingRef.current) return
+    const current = bookmarks.generation
     savingRef.current = true
     setSaving(true)
     const next = pins.includes(href) ? pins.filter((p) => p !== href) : [...pins, href]
-    setPins(next)
+    setBookmarks({ ...bookmarks, pins: next })
     setNote('Saving…')
-    const saved = await mePut('bookmarks', { pins: next })
-    if (!saved) setPins(pins)
+    const saved = await savePrivateBookmarks(next, bookmarks.uid)
+    if (current !== generation.current) return
+    if (!saved) setBookmarks(bookmarks)
     setNote(saved ? 'Saved to your private store.' : 'Saving failed. Try again.')
     savingRef.current = false
     setSaving(false)
@@ -47,7 +63,7 @@ export default function Bookmarks() {
 
   return (
     <section className="section-block" data-me-bookmarks>
-      <h2 className="kicker">Your channel · owner only</h2>
+      <h2 className="kicker">Your channel · private bookmarks</h2>
       <div className="card pin-card">
         <p className="pin-note">Pinned pages. Only you see this section.</p>
         <div className="grid gap-2">

@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Administrative documents (no client writes):
+    // members/{uid}: enabled boolean; enrollment only, never a dataset grant.
+    // access/{uid}/datasets/{datasetId}: version string, artifactPath string.
+    // keys/{datasetId}/versions/{version}/recipients/{uid}: key (base64 AES-256).
+    // users/{uid}/settings/bookmarks: pins (0..100 safe root-relative paths,
+    // each <=500 characters), updatedAt (server timestamp). No extra fields.
+    // Bookmark updates must be at least one second apart; reads are not rate-limited.
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid &&
+        request.auth.token.email_verified == true;
+    }
+    function isMember(uid) {
+      return isOwner(uid) &&
+        get(/databases/$(database)/documents/members/$(uid)).data.enabled == true;
+    }
+    // Validate bounded chunks to stay within the rules expression limit.
+    function validPinChunk(pins) {
+      let joined = pins.join('|');
+      // Exact round-trip equality requires string items and forbids embedded
+      // separators, so the regex validates each original pin independently.
+      return joined.split('[|]') == pins &&
+        joined.matches('^/([A-Za-z0-9_-][A-Za-z0-9_/-]{0,498})?([|]/([A-Za-z0-9_-][A-Za-z0-9_/-]{0,498})?){0,9}$');
+    }
+    function validPinGroup(pins, start) {
+      let end = pins.size() < start + 10 ? pins.size() : start + 10;
+      return pins.size() <= start || validPinChunk(pins[start:end]);
+    }
+    function validPins(pins) {
+      return pins is list && pins.size() <= 100 &&
+        validPinGroup(pins, 0) && validPinGroup(pins, 10) &&
+        validPinGroup(pins, 20) && validPinGroup(pins, 30) &&
+        validPinGroup(pins, 40) && validPinGroup(pins, 50) &&
+        validPinGroup(pins, 60) && validPinGroup(pins, 70) &&
+        validPinGroup(pins, 80) && validPinGroup(pins, 90);
+    }
+    function isValidBookmarks(data) {
+      return data.keys().hasAll(['pins', 'updatedAt']) &&
+        data.keys().hasOnly(['pins', 'updatedAt']) &&
+        data.updatedAt is timestamp && data.updatedAt == request.time && validPins(data.pins);
+    }
+    match /members/{uid} {
+      // Missing and disabled enrollment can be distinguished without listing members.
+      allow get: if isOwner(uid);
+    }
+    match /access/{uid}/datasets/{datasetId} {
+      allow get: if isMember(uid);
+    }
+    match /keys/{datasetId}/versions/{version}/recipients/{uid} {
+      allow get: if isMember(uid) &&
+        get(/databases/$(database)/documents/access/$(uid)/datasets/$(datasetId)).data.version == version;
+    }
+    match /users/{uid}/settings/bookmarks {
+      allow get: if isMember(uid);
+      allow create: if isMember(uid) && isValidBookmarks(request.resource.data);
+      allow update: if isMember(uid) && isValidBookmarks(request.resource.data) &&
+        request.time >= resource.data.updatedAt + duration.value(1, 's');
+    }
+    // All list/delete operations, administrative writes and unmatched paths are denied.
+  }
+}

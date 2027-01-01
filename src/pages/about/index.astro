@@ -2,15 +2,29 @@
 import Layout from '~/layouts/Layout.astro'
 import { SITE } from '~/lib/site'
 ---
-<Layout title="About" description="Chirag Singhal — software engineer, backend & applied AI, open-source builder." active="/about/">
+<Layout title="About" description="Chirag Singhal — Software Engineer | Full-Stack Applications & Applied AI." active="/about/">
 
   <!-- Header -->
   <header style="margin-bottom:2.5rem">
     <span class="kicker">About</span>
     <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:600;letter-spacing:-0.02em;color:var(--fg);margin:0 0 1.25rem">Chirag Singhal</h1>
-    <p style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;color:var(--muted-foreground);line-height:1.7;max-width:60ch;margin:0">
-      Software engineer at TCS in India, supporting SAP CPQ / Lead-to-Cash workflows. My work spans backend development, full-stack applications, and applied AI. Personal projects include browser extensions, publishing tools, agent-plugin generation, and the <strong style="color:var(--fg)">ORIZ</strong> web-tool portfolio.
-    </p>
+    <div style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;color:var(--muted-foreground);line-height:1.7;max-width:60ch">
+      <p style="margin:0 0 1.25rem">
+        I’m Chirag Singhal, a Software Engineer at TCS in India, focused on full-stack development and applied AI. I work across backend services, React interfaces, automation, and integrations, connecting the parts that make an application useful in practice. My interest in AI is grounded in software engineering: bringing retrieval and agent-based tools into workflows while keeping the surrounding application understandable and dependable.
+      </p>
+      <p style="margin:0 0 1.25rem">
+        Since June 2025, my work at TCS has included SAP CPQ and Lead-to-Cash workflows, Python validation automation, React dashboards, and hybrid documentation retrieval. These areas bring together business processes, application logic, and information access. They also shape how I think about applied AI: as one part of a working system, alongside clear interfaces, reliable data handling, and checks that help people understand the results.
+      </p>
+      <p style="margin:0 0 1.25rem">
+        Previously, at QRsay from July 2023 to May 2025, I worked on full-stack applications using Python, Node.js, MongoDB, and React. That work included Kafka-based order workflows, Razorpay integrations with verified webhooks, and Redis. It gave me experience connecting user-facing features with backend processing and external services, where correctness depends on more than the interface alone. My broader technical experience also includes AWS and PostgreSQL.
+      </p>
+      <p style="margin:0 0 1.25rem">
+        Outside work, I develop personal projects including BookmarkMind, Publish Everywhere, Agent Plugins, and <strong style="color:var(--fg)">ORIZ</strong>. These give me room to explore ideas around saved information, publishing, agent-plugin generation, and practical web tools. I also contribute upstream, with work spanning database batching, asynchronous cancellation, transcript recovery, and provider compatibility—changes focused on the behavior and reliability of existing software.
+      </p>
+      <p style="margin:0">
+        Across these projects, I value clear boundaries, maintainable code, and attention to how a feature behaves beyond its happy path. I prefer choosing tools around the problem rather than forcing every problem into the same stack. My aim is to build software that is useful, explainable, and straightforward to improve as requirements change.
+      </p>
+    </div>
   </header>
 
   <!-- Education -->
@@ -28,20 +42,33 @@ import { SITE } from '~/lib/site'
           <span style="font-family:var(--font-display);font-size:1rem;font-weight:600;letter-spacing:-0.01em;color:var(--fg)">B.Tech, Computer Science &amp; Engineering</span>
           <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground)">2020 – 2024</span>
         </div>
-        <div style="font-family:var(--font-ui);font-size:0.8rem;color:var(--primary);margin-bottom:0.35rem">Dr. A.P.J. Abdul Kalam Technical University (AKTU)</div>
+        <div style="font-family:var(--font-ui);font-size:0.8rem;color:var(--primary);margin-bottom:0.35rem">Raj Kumar Goel Institute of Technology (RKGIT), affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU)</div>
         <p style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;font-size:0.9rem;color:var(--muted-foreground);max-width:60ch;margin:0">
-          <strong style="color:var(--fg)">CSE branch rank 1 / college topper</strong> — as recorded in the résumé.
+          <strong style="color:var(--fg)">CSE branch rank 1 / college topper</strong>
+        </p>
+      </div>
+
+      <div style="position:relative;padding:0 0 2rem 1.5rem">
+        <span style="position:absolute;left:-0.4375rem;top:0.35rem;width:0.5rem;height:0.5rem;border-radius:50%;background:var(--muted-foreground);flex-shrink:0"></span>
+        <div style="display:flex;align-items:baseline;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.25rem">
+          <span style="font-family:var(--font-display);font-size:1rem;font-weight:600;letter-spacing:-0.01em;color:var(--fg)">Class XII — Science (CBSE)</span>
+          <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground)">2020</span>
+        </div>
+        <div style="font-family:var(--font-ui);font-size:0.8rem;color:var(--primary);margin-bottom:0.35rem">Dehradun Public School (DDPS)</div>
+        <p style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;font-size:0.9rem;color:var(--muted-foreground);max-width:60ch;margin:0">
+          97%
         </p>
       </div>
 
       <div style="position:relative;padding:0 0 0 1.5rem">
         <span style="position:absolute;left:-0.4375rem;top:0.35rem;width:0.5rem;height:0.5rem;border-radius:50%;background:var(--muted-foreground);flex-shrink:0"></span>
         <div style="display:flex;align-items:baseline;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.25rem">
-          <span style="font-family:var(--font-display);font-size:1rem;font-weight:600;letter-spacing:-0.01em;color:var(--fg)">Class 12 — Science (CBSE)</span>
-          <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground)">2020</span>
+          <span style="font-family:var(--font-display);font-size:1rem;font-weight:600;letter-spacing:-0.01em;color:var(--fg)">Class X (CBSE)</span>
+          <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground)">2018</span>
         </div>
+        <div style="font-family:var(--font-ui);font-size:0.8rem;color:var(--primary);margin-bottom:0.35rem">Dehradun Public School (DDPS)</div>
         <p style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;font-size:0.9rem;color:var(--muted-foreground);max-width:60ch;margin:0">
-          Reported score: 97%.
+          92%
         </p>
       </div>
 
@@ -57,15 +84,15 @@ import { SITE } from '~/lib/site'
     <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;max-width:60ch">
       <li style="display:flex;align-items:baseline;gap:1rem">
         <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground);flex-shrink:0;width:2.5rem">2026</span>
-        <span style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;font-size:0.95rem;color:var(--fg)">Claude Certified Associate — Foundations (Anthropic; résumé-listed, issuer not verified)</span>
+        <span style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;font-size:0.95rem;color:var(--fg)">Claude Certified Associate — Foundations (Anthropic)</span>
       </li>
       <li style="display:flex;align-items:baseline;gap:1rem">
         <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground);flex-shrink:0;width:2.5rem">2024</span>
-        <span style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;font-size:0.95rem;color:var(--fg)">B.Tech CSE completed; branch rank 1 / college topper (self-reported)</span>
+        <span style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;font-size:0.95rem;color:var(--fg)">B.Tech CSE completed; branch rank 1 / college topper</span>
       </li>
       <li style="display:flex;align-items:baseline;gap:1rem">
         <span style="font-family:var(--font-ui);font-size:0.72rem;color:var(--muted-foreground);flex-shrink:0;width:2.5rem">2020</span>
-        <span style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;font-size:0.95rem;color:var(--fg)">JEE Advanced AIR 11870 (self-reported)</span>
+        <span style="font-family:Charter,'Bitstream Charter',Cambria,Georgia,serif;font-size:0.95rem;color:var(--fg)">JEE Advanced AIR 11870</span>
       </li>
     </ul>
   </section>

@@ -34,6 +34,13 @@ import { Content as Resume } from '../../../resume/cv.md'
     .resume-print { max-width: none; color: #111; background: #fff; font-size: 10.5pt; line-height: 1.4; }
     .resume-print :global(h1), .resume-print :global(h2), .resume-print :global(h3), .resume-print :global(a) { color: #111; }
     .resume-print :global(h2) { border-color: #555; }
+    .resume-print :global(a[href^="https://"])::after,
+    .resume-print :global(a[href^="http://"])::after {
+      content: " (" attr(href) ")";
+      font-size: 9pt;
+      font-weight: normal;
+      overflow-wrap: anywhere;
+    }
     .resume-print :global(h1) { font-size: 20pt; }
     .resume-print :global(h2), .resume-print :global(h3) { break-after: avoid; }
     .resume-print :global(li) { break-inside: avoid; }
